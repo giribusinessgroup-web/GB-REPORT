@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Replace with the owner's login email (same as OWNER_EMAILS in src/firebase-config.js).
+    function isOwner() { return request.auth != null && request.auth.token.email == 'REPLACE_WITH_OWNER_EMAIL'; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isManager() { return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+
+    match /users/{uid} {
+      allow read: if isOwner() || (request.auth != null && request.auth.uid == uid);
+      allow write: if isOwner();
+    }
+    match /reports/{id} {
+      // Owner sees and edits everything. A manager only reads/writes their own branch.
+      allow get: if isOwner() || (isManager() && id.matches(me().branch + '_.*'));
+      allow list: if isOwner() || (isManager() && resource.data.branchId == me().branch);
+      allow create, update: if isOwner() || (isManager() && request.resource.data.branchId == me().branch && id == me().branch + '_' + request.resource.data.date);
+      allow delete: if isOwner();
+    }
+  }
+}

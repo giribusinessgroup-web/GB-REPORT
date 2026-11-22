@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GB Report App</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F7F4EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GB Report">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#F7F4EF; --card:#FFFFFF; --ink:#1F1B19; --muted:#8C847E; --line:#ECE6DE;
+  --red:#B3262B; --red-soft:#F8E9E8; --gold:#E0A800; --gold-soft:#FDF5DD;
+  --ok:#2F7D4A; --ok-soft:#E8F4EC; --warn:#C0392B; --warn-soft:#FCEBE8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.35;background:#E9E5DF}
+
+/* ---------- iPhone 17 Pro Max preview frame (desktop / side panel) ---------- */
+.stage{display:flex;align-items:flex-start;justify-content:center;padding:10px 0 20px}
+.phone{width:440px;height:956px;border-radius:68px;background:#1b1b1d;padding:12px;position:relative;
+  box-shadow:0 0 0 2px #3a3a3d,0 0 0 5px #8f8a84,0 30px 60px rgba(0,0,0,.25);transform-origin:top center;flex:none}
+.screen{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:var(--bg)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:50}
+.status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 44px;font-weight:600;font-size:16px;z-index:40;pointer-events:none;background:rgba(247,244,239,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.status .ic{display:flex;gap:6px;align-items:center}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:150px;height:5px;border-radius:3px;background:#111;z-index:60;pointer-events:none}
+.scroll{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:58px 0 120px}
+.scroll::-webkit-scrollbar{display:none}
+.frame-note{text-align:center;font-size:12px;color:#8a837c;padding-top:10px}
+
+/* real phone: no frame */
+body.native{background:var(--bg)}
+body.native .stage{padding:0;display:block}
+body.native .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--bg);transform:none!important}
+body.native .screen{border-radius:0}
+body.native .island,body.native .status,body.native .home-ind,body.native .frame-note{display:none}
+body.native .scroll{padding-top:env(safe-area-inset-top)}
+
+/* ---------- App ---------- */
+.app-head{display:flex;align-items:center;gap:12px;padding:10px 20px 6px}
+.app-head img{width:52px;height:auto}
+.app-head h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.02em}
+.app-head .sub{font-size:13px;color:var(--muted)}
+.meta{display:flex;gap:8px;padding:6px 16px 4px}
+.pill{flex:1;display:flex;flex-direction:column;background:var(--card);border-radius:12px;padding:8px 12px}
+.pill span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pill select,.pill input{border:none;background:transparent;font:inherit;font-weight:600;color:var(--ink);padding:2px 0;width:100%;-webkit-appearance:none;appearance:none}
+.pill select:focus,.pill input:focus{outline:none}
+
+.hero{margin:10px 16px 0;background:var(--card);border-radius:16px;padding:16px}
+.hero .lbl{font-size:13px;color:var(--muted)}
+.hero .big{font-size:36px;font-weight:700;letter-spacing:-.02em;color:var(--red);font-variant-numeric:tabular-nums}
+.hero .row{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--muted)}
+.hero .row b{display:block;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.status-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:10px;padding:4px 10px;margin-top:10px}
+.status-chip.ok{background:var(--ok-soft);color:var(--ok)}
+.status-chip.bad{background:var(--warn-soft);color:var(--warn)}
+
+.sec-t{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:22px 32px 6px;display:flex;justify-content:space-between}
+.group{margin:0 16px;background:var(--card);border-radius:12px;overflow:hidden}
+.item{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .k{flex:1;font-size:16px}
+.item .k small{display:block;font-size:12px;color:var(--muted)}
+.item input{border:none;background:transparent;font:inherit;text-align:right;color:var(--ink);width:120px;padding:12px 0;font-variant-numeric:tabular-nums}
+.item input:focus{outline:none;color:var(--red)}
+.item input::placeholder{color:#C9C2BA}
+.item input.cnt{width:56px;text-align:center;background:#F5F1EB;border-radius:8px;padding:8px 0;margin-right:8px}
+.colhead{min-height:30px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:#FCFAF7}
+.colhead .ch-c{width:56px;text-align:center;margin-right:8px}.colhead .ch-a{width:110px;text-align:right}
+.cnt-v{width:56px;text-align:center;margin-right:8px;color:var(--ink)!important}
+.item input.name{text-align:left;flex:1;width:auto;min-width:0}
+.item .v{font-weight:600;font-variant-numeric:tabular-nums}
+.item.total{background:#FCFAF7}
+.item.total .k{font-weight:600}
+.item.total .v{color:var(--red)}
+.yen{color:var(--muted);margin-right:-6px}
+.flag{font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px}
+.flag.ok{background:var(--ok-soft);color:var(--ok)}
+.flag.bad{background:var(--warn-soft);color:var(--warn)}
+.x{border:none;background:none;color:#C9C2BA;font-size:20px;padding:0 0 0 4px;cursor:pointer}
+.add{display:block;width:100%;text-align:left;border:none;background:none;color:var(--red);font:inherit;padding:13px 16px;cursor:pointer}
+.hint{font-size:12px;color:var(--muted);margin:6px 32px 0}
+.switch{position:relative;width:51px;height:31px;flex:none}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;background:#E4DFD8;border-radius:16px;transition:.2s;cursor:pointer}
+.switch span:before{content:"";position:absolute;width:27px;height:27px;left:2px;top:2px;background:#fff;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.15);transition:.2s}
+.switch input:checked+span{background:var(--ok)}
+.switch input:checked+span:before{transform:translateX(20px)}
+
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:none}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;margin-top:1px}
+.dot.ok{background:var(--ok)} .dot.bad{background:var(--warn)} .dot.info{background:var(--gold)}
+.check .t{font-size:15px;font-weight:500}
+.check .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.sample{margin:10px 16px 0;font-size:12px;color:#7a5d00;background:var(--gold-soft);border-radius:10px;padding:8px 12px}
+
+/* bottom bar */
+.tabbar{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(26px + env(safe-area-inset-bottom));background:rgba(247,244,239,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;gap:8px;z-index:30}
+.tabbar button{flex:1;border:none;border-radius:12px;padding:12px 0;font:inherit;font-size:15px;font-weight:600;background:var(--card);color:var(--ink);cursor:pointer}
+.tabbar button.primary{background:var(--red);color:#fff;flex:1.4}
+
+/* sheet + toast */
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.3);z-index:70;display:none}
+.sheet-bg.open{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:16px 16px 0 0;max-height:75%;overflow:auto;padding:10px 0 34px}
+.grab{width:36px;height:5px;border-radius:3px;background:#D5CEC6;margin:0 auto 8px}
+.sheet h3{margin:4px 20px 10px;font-size:20px}
+.sheet textarea{width:calc(100% - 32px);margin:0 16px;min-height:260px;border:none;border-radius:12px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;background:#fff;color:var(--ink)}
+.sheet .btns{display:flex;gap:8px;margin:12px 16px 0}
+.sheet .btns button{flex:1;border:none;border-radius:12px;padding:12px;font:inherit;font-weight:600;background:#fff;cursor:pointer}
+.sheet .btns button.primary{background:var(--red);color:#fff}
+.toast{position:absolute;left:50%;top:64px;transform:translate(-50%,-10px);background:rgba(31,27,25,.92);color:#fff;padding:8px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:80;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.seg{display:flex;margin:8px 16px 0;background:#ECE7E0;border-radius:10px;padding:2px}
+.seg button{flex:1;border:none;background:none;font:inherit;font-size:14px;font-weight:600;padding:7px 0;border-radius:8px;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.state{margin:8px 16px 0;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--muted)}
+.state .dotc{width:8px;height:8px;border-radius:50%;background:#C9C2BA}
+.state.sent .dotc{background:var(--ok)} .state.sent{color:var(--ok)}
+.state.local .dotc{background:var(--gold)}
+.br{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.br:last-child{border-bottom:none}
+.br .nm{flex:1;font-weight:600;font-size:15px}
+.br .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.br .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.br .amt small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.br.missing .nm{color:var(--muted)}
+.tot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 16px 0}
+.tot-grid div{background:#fff;border-radius:12px;padding:10px 12px;font-size:12px;color:var(--muted)}
+.tot-grid b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tot-grid b.red{color:var(--red)}
+.daynav{display:flex;align-items:center;gap:8px;margin:10px 16px 0}
+.daynav button{border:none;background:#fff;border-radius:10px;width:40px;height:38px;font-size:18px;cursor:pointer}
+.daynav input{flex:1;border:none;background:#fff;border-radius:10px;height:38px;font:inherit;font-weight:600;text-align:center;padding:0 8px}
+.hidden{display:none!important}
+.login{position:absolute;inset:0;background:var(--bg);z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.login img{width:140px;margin-bottom:12px}
+.login h2{margin:0 0 4px;font-size:24px}.login p{margin:0 0 20px;color:var(--muted);font-size:14px;text-align:center}
+.login .group{width:100%;max-width:380px;margin:0}
+.login input{width:100%;text-align:left}
+.login button{width:100%;max-width:380px;margin-top:14px;border:none;border-radius:12px;padding:14px;font:inherit;font-weight:600;background:var(--red);color:#fff;cursor:pointer}
+.login .err{color:var(--warn);font-size:13px;min-height:18px;margin-top:10px;text-align:center}
+.who{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}
+.who button{border:none;background:none;color:var(--red);font:inherit;font-size:12px;padding:0;cursor:pointer}
+.ro input{pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="native">
+
+<div class="stage"><div class="phone" id="phone"><div class="screen">
+  <div class="island"></div>
+  <div class="status"><span id="clock">9:41</span><span class="ic">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .8C5.2.8 2.7 1.9.8 3.7L2 4.9c1.6-1.5 3.7-2.4 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4.2c-1.9 0-3.6.7-4.8 1.9l1.2 1.2c1-.9 2.2-1.4 3.6-1.4zm0 3.4c.5 0 1 .2 1.3.5L8 11.2 6.7 9.8c.3-.3.8-.5 1.3-.5z"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2"/><rect x="24.5" y="4.5" width="1.5" height="4" rx=".7" opacity=".4"/></svg>
+  </span></div>
+
+  <div class="scroll" id="scroll">
+    <div class="app-head">
+      <img src="logo.png" alt="GB Group">
+      <div><h1>Daily Report</h1><div class="sub">Giri Business Group</div></div>
+      <div class="who" id="who"></div>
+    </div>
+    <div class="seg hidden" id="seg"><button class="on" data-view="report">Report</button><button data-view="owner">Owner</button></div>
+    <div id="viewReport">
+    <div class="meta">
+      <label class="pill"><span>Branch</span>
+        <select id="branch"></select></label>
+      <label class="pill" style="flex:.8"><span id="dayLbl">Date</span><input type="date" id="date"></label>
+    </div>
+    
+
+    <div class="state" id="state"><span class="dotc"></span><span id="stateTxt">Not submitted yet</span></div>
+    <div class="hero">
+      <div class="lbl">Total sales today</div>
+      <div class="big" id="heroSales">¥0</div>
+      <div class="row">
+        <div>Cash deposited<b id="heroDep">¥0</b></div>
+        <div>Cashless<b id="heroCl">¥0</b></div>
+        <div style="text-align:right">Month to date<b id="heroMtd">¥0</b></div>
+      </div>
+      <div id="heroChip"></div>
+    </div>
+
+    <div class="sec-t">Food expenses · record only <span id="foodHdr"></span></div>
+    <div class="group" id="foodGroup"></div>
+
+    <div class="sec-t">Non-food expenses · record only <span id="otherHdr"></span></div>
+    <div class="group" id="otherGroup"></div>
+
+    <div class="sec-t">Sales</div>
+    <div class="group">
+      <div class="item"><span class="k">Lunch</span><span class="yen">¥</span><input data-k="lunch" inputmode="numeric" placeholder="0"></div>
+      <div class="item"><span class="k">Dinner</span><span class="yen">¥</span><input data-k="dinner" inputmode="numeric" placeholder="0"></div>
+      <div class="item total"><span class="k">Total sales</span><span class="v" id="salesE">¥0</span></div>
+    </div>
+
+    <div class="sec-t">Sales type <span id="typeFlag"></span></div>
+    <div class="group">
+      <div class="item"><span class="k">Eat-in</span><span class="yen">¥</span><input data-k="eatin" inputmode="numeric" placeholder="0"></div>
+      <div class="item"><span class="k">Takeout</span><span class="yen">¥</span><input data-k="takeout" inputmode="numeric" placeholder="0"></div>
+      <div class="item total"><span class="k">Total</span><span class="v" id="typeTotal">¥0</span></div>
+    </div>
+
+    <div class="sec-t">Month to date</div>
+    <div class="group">
+      <div class="item"><span class="k">Sales until yesterday</span><span class="yen">¥</span><input data-k="tillYesterday" inputmode="numeric" placeholder="0"></div>
+      <div class="item total"><span class="k">Sales until today</span><span class="v" id="tillToday">¥0</span></div>
+    </div>
+
+    <div class="sec-t">Cashless</div>
+    <div class="group" id="clGroup"></div>
+
+    <div id="cashSec"><div class="sec-t">Cash</div>
+    <div class="group">
+      <div class="item"><span class="k">Deposited to AEON</span><span class="yen">¥</span><input data-k="deposit" inputmode="numeric" placeholder="0"></div>
+    </div></div>
+
+    <div class="sec-t">Delivery</div>
+    <div class="group" id="delGroup"></div>
+
+    <div class="sec-t">Discounts</div>
+    <div class="group">
+      <div class="item"><span class="k">¥500 coupons<small id="couponAmt">¥0</small></span><input data-k="coupon" inputmode="numeric" placeholder="0" style="width:60px"><span class="yen" style="margin:0">pcs</span></div>
+      <div class="item"><span class="k">% discount amount</span><span class="yen">¥</span><input data-k="pctDiscount" inputmode="numeric" placeholder="0"></div>
+    </div>
+
+    <div class="sec-t">Funds</div>
+    <div class="group">
+      <div class="item"><span class="k">Money in bank</span><span class="yen">¥</span><input data-k="bank" inputmode="numeric" placeholder="0"></div>
+      <div class="item"><span class="k">Cash in store<small>Beyond the ¥50,000 register cash</small></span><span class="yen">¥</span><input data-k="storeExtra" inputmode="numeric" placeholder="0"></div>
+      <div class="item total"><span class="k">Total funds</span><span class="v" id="fundsTotal">¥0</span></div>
+    </div>
+
+    <div class="sec-t">Checks</div>
+    <div class="group" id="checks"></div>
+
+    <div class="sec-t">Cash reconciliation</div>
+    <div class="group" id="recon"></div>
+    <p class="hint">Expected cash = total sales − cashless − delivery. Food and non-food expenses are recorded for reference only.</p>
+    </div>
+
+    <div id="viewOwner" class="hidden">
+      <div class="daynav"><button id="dPrev" aria-label="Previous day">‹</button><input type="date" id="oDate"><button id="dNext" aria-label="Next day">›</button></div>
+      <div class="tot-grid">
+        <div>Total sales<b class="red" id="oSales">¥0</b></div>
+        <div>Reports in<b id="oCount">0 / 0</b></div>
+        <div>Cash deposited<b id="oDep">¥0</b></div>
+        <div>Cashless<b id="oCl">¥0</b></div>
+        <div>Delivery<b id="oDel">¥0</b></div>
+        <div>Checks needing attention<b id="oBad">0</b></div>
+      </div>
+      <div class="sec-t">Deposit branches</div>
+      <div class="group" id="oListA"></div>
+      <div class="sec-t">Owner-managed branches</div>
+      <div class="group" id="oListB"></div>
+      <p class="hint" id="oNote">Tap a branch to open its report.</p>
+      <div style="margin:14px 16px 0"><button class="add" style="background:#fff;border-radius:12px;text-align:center" id="oShare">Copy all-branch summary</button></div>
+      <div style="margin:10px 16px 0"><button class="add" style="background:#fff;border-radius:12px;text-align:center" id="oManagers">Manage branch managers</button></div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <button id="btnList">History</button>
+    <button id="btnCopy">Share</button>
+    <button class="primary" id="btnSave">Submit</button>
+  </div>
+  <div class="login hidden" id="login">
+    <img src="logo.png" alt="GB Group"><h2>GB Report App</h2><p id="loginMsg">Sign in with the account the owner gave you.</p>
+    <div class="group"><div class="item"><input id="lEmail" type="email" autocomplete="username" placeholder="Email"></div><div class="item"><input id="lPw" type="password" autocomplete="current-password" placeholder="Password"></div></div>
+    <button id="lGo">Sign in</button><div class="err" id="lErr"></div>
+  </div>
+  <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
+  <div class="toast" id="toast"></div>
+  <div class="home-ind"></div>
+</div></div></div>
+
+
+<script>
+const BRANCHES=[
+  {id:"otaru",name:"DIYO Wing Bay Otaru",dep:true},{id:"teine",name:"DIYO Teine",dep:true},
+  {id:"ishikari",name:"DIYO Ishikari",dep:true},{id:"kushiro",name:"DIYO Kushiro",dep:true},
+  {id:"batachi",name:"BATACHI Iwamizawa",dep:true},
+  {id:"shinhassamu",name:"DIYO Shin-Hassamu",dep:false},{id:"iwamizawa",name:"DIYO Iwamizawa",dep:false},
+  {id:"surya",name:"SURYA Zenibako",dep:false}];
+const CASHLESS=[["paypay","PayPay"],["credit","Credit card"],["qr","QR code"],["emoney","E-money"]];
+const DELIVERY=[["demaecan","Demaecan"],["uber","Uber Eats"],["rocket","Rocket Now"]];
+const LKEY="gb_dr_local_v4", PREF="gb_dr_pref_v4";
+const yen=n=>(n<0?"−¥":"¥")+Math.abs(Math.round(n||0)).toLocaleString("en-US");
+const num=v=>{const n=parseFloat(String(v??"").replace(/[^\d.\-]/g,""));return isNaN(n)?0:n};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=v=>{if(v===undefined||v===null||v==="")return "";const n=num(v);return n?n.toLocaleString("en-US"):String(v)};
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const bizDay=()=>{const d=new Date();if(d.getHours()<5)d.setDate(d.getDate()-1);return iso(d)}; // before 5am counts as previous business day
+const addDays=(ds,n)=>{const d=new Date(ds+"T12:00");d.setDate(d.getDate()+n);return iso(d)};
+const B=id=>BRANCHES.find(b=>b.id===id)||BRANCHES[0];
+const docId=(b,d)=>b+"_"+d;
+
+/* ---------- clock (status bar hidden in app) ---------- */
+/* ---------- storage layer: shared db, else this device ---------- */
+let mode="loading",profile=null,me=null,isOwner=false;
+const local={all(){try{return JSON.parse(localStorage.getItem(LKEY)||"{}")}catch{return{}}},
+  put(o){try{localStorage.setItem(LKEY,JSON.stringify(o));return true}catch{return false}}};
+const cloud=()=>mode==="db"?window.GB.store:null;
+const store={
+  async get(id){return cloud()?cloud().get(id):(local.all()[id]||null)},
+  async set(id,data){if(cloud())return cloud().set(id,data);const o=local.all();o[id]=data;if(!local.put(o))throw new Error("storage")},
+  async byBranch(b){return cloud()?cloud().byBranch(b):Object.values(local.all()).filter(r=>r.branchId===b)},
+  async byDate(d){return cloud()?cloud().byDate(d):Object.values(local.all()).filter(r=>r.date===d)}
+};
+
+/* ---------- report state ---------- */
+const pref=(()=>{try{return JSON.parse(localStorage.getItem(PREF)||"{}")}catch{return{}}})();
+const savePref=()=>{try{localStorage.setItem(PREF,JSON.stringify(pref))}catch{}};
+const blank=(b,d)=>({branchId:b,date:d,f:{},cl:{},del:{},food:[{n:"",a:""}],other:[{n:"",a:""}]});
+let state=blank(pref.branch||"otaru",bizDay()), submitted=null, dirty=false;
+
+function build(){
+  $("branch").innerHTML=`<optgroup label="Deposit branches">${BRANCHES.filter(b=>b.dep).map(b=>`<option value="${b.id}">${b.name}</option>`).join("")}</optgroup><optgroup label="Owner-managed">${BRANCHES.filter(b=>!b.dep).map(b=>`<option value="${b.id}">${b.name}</option>`).join("")}</optgroup>`;
+  $("clGroup").innerHTML=`<div class="item colhead"><span class="k"></span><span class="ch-c">Count</span><span class="ch-a">Amount</span></div>`+CASHLESS.map(([k,l])=>`<div class="item"><span class="k">${l}</span><input class="cnt" data-cl="${k}" data-f="c" inputmode="numeric" placeholder="0"><span class="yen">¥</span><input data-cl="${k}" data-f="a" inputmode="numeric" placeholder="0" style="width:100px"></div>`).join("")+
+    `<div class="item total"><span class="k">Total</span><span class="v cnt-v" id="clCount">0</span><span class="v" id="clTotal" style="width:110px;text-align:right">¥0</span></div>`;
+  $("delGroup").innerHTML=DELIVERY.map(([k,l])=>`<div class="item"><span class="k">${l}</span><span class="yen">¥</span><input data-del="${k}" data-f="d" inputmode="numeric" placeholder="0"></div>`).join("")+
+    `<div class="item total"><span class="k">Today total</span><span class="v" id="delDay">¥0</span></div><div class="item"><span class="k">Month total</span><span class="yen">¥</span><input data-k="delMonth" inputmode="numeric" placeholder="0"></div>`;
+}
+function lines(kind){
+  $(kind+"Group").innerHTML=state[kind].map((r,i)=>`<div class="item"><input class="name" data-line="${kind}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Item"><span class="yen">¥</span><input data-line="${kind}" data-i="${i}" data-f="a" value="${esc(fmt(r.a))}" inputmode="numeric" placeholder="0" style="width:76px"><button class="x" data-rm-line="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")+
+    `<button class="add" data-add="${kind}">+ Add expense</button><div class="item total"><span class="k">${kind==="food"?"Food":"Non-food"} expenses total</span><span class="v" id="${kind}Total">¥0</span></div>`;
+}
+function fill(){
+  $("branch").value=state.branchId;$("date").value=state.date;
+  document.querySelectorAll("#viewReport [data-k]").forEach(e=>e.value=fmt(state.f[e.dataset.k]));
+  document.querySelectorAll("[data-cl]").forEach(e=>e.value=fmt((state.cl[e.dataset.cl]||{})[e.dataset.f]));
+  document.querySelectorAll("[data-del]").forEach(e=>e.value=fmt((state.del[e.dataset.del]||{})[e.dataset.f]));
+  lines("food");lines("other");calc();showState();
+}
+function totals(st=state){
+  const F=k=>num(st.f[k]),t={};
+  t.E=F("lunch")+F("dinner");t.type=F("eatin")+F("takeout");t.mtd=F("tillYesterday")+t.E;
+  t.clCount=CASHLESS.reduce((s,[k])=>s+num((st.cl[k]||{}).c),0);
+  t.cl=CASHLESS.reduce((s,[k])=>s+num((st.cl[k]||{}).a),0);
+  t.food=st.food.reduce((s,r)=>s+num(r.a),0);t.other=st.other.reduce((s,r)=>s+num(r.a),0);
+  t.delDay=DELIVERY.reduce((s,[k])=>s+num((st.del[k]||{}).d),0);t.delMonth=F("delMonth");
+  t.coupon=F("coupon")*500;t.disc=t.coupon+F("pctDiscount");
+  t.dep=F("deposit");t.funds=F("bank")+F("storeExtra");
+  t.expected=t.E-t.cl-t.delDay;t.gap=t.dep-t.expected;
+  t.typeOk=t.type===t.E;t.depApplies=B(st.branchId).dep;
+  t.issues=(t.typeOk?0:1)+(t.depApplies&&t.gap!==0?1:0);
+  return t;
+}
+const flag=(ok,txt)=>`<span class="flag ${ok?"ok":"bad"}">${txt}</span>`;
+function calc(){
+  const t=totals(),dep=t.depApplies;
+  $("salesE").textContent=yen(t.E);$("typeTotal").textContent=yen(t.type);$("tillToday").textContent=yen(t.mtd);
+  $("clTotal").textContent=yen(t.cl);$("clCount").textContent=t.clCount;
+  $("foodTotal").textContent=yen(t.food);$("otherTotal").textContent=yen(t.other);$("foodHdr").textContent=yen(t.food);$("otherHdr").textContent=yen(t.other);
+  $("delDay").textContent=yen(t.delDay);$("couponAmt").textContent=yen(t.coupon)+" off";$("fundsTotal").textContent=yen(t.funds);
+  $("heroSales").textContent=yen(t.E);$("heroDep").textContent=dep?yen(t.dep):"—";$("heroCl").textContent=yen(t.cl);$("heroMtd").textContent=yen(t.mtd);
+  const d=new Date(state.date+"T00:00");$("dayLbl").textContent=isNaN(d)?"Date":d.toLocaleDateString("en-US",{weekday:"long"});
+  $("cashSec").classList.toggle("hidden",!dep);
+  $("typeFlag").innerHTML=(t.type||t.E)?flag(t.typeOk,t.typeOk?"Matches total":"Off by "+yen(t.type-t.E)):"";
+  const C=[{s:t.typeOk?"ok":"bad",t:"Eat-in + takeout = total sales",d:`${yen(t.type)} vs ${yen(t.E)}`+(t.typeOk?"":` · off by ${yen(t.type-t.E)}`)}];
+  if(dep)C.push({s:t.gap===0?"ok":"bad",t:"Deposit matches expected cash",d:`Deposited ${yen(t.dep)} · expected ${yen(t.expected)}`+(t.gap===0?"":` · ${t.gap>0?"over":"short"} ${yen(Math.abs(t.gap))}`)});
+  else C.push({s:"info",t:"Cash handling set by owner",d:"No AEON deposit check for this branch."});
+  $("checks").innerHTML=C.map(c=>`<div class="check"><div class="dot ${c.s}">${c.s==="ok"?"✓":c.s==="bad"?"!":"i"}</div><div><div class="t">${c.t}</div><div class="d">${c.d}</div></div></div>`).join("");
+  $("heroChip").innerHTML=`<span class="status-chip ${t.issues?"bad":"ok"}">${t.issues?`⚠ ${t.issues} check${t.issues>1?"s need":" needs"} attention`:"✓ All checks passed"}</span>`;
+  $("recon").innerHTML=dep?[["Total sales",t.E],["Cashless",-t.cl],["Delivery",-t.delDay],["Expected cash",t.expected,1],["Deposited",t.dep],["Difference",t.gap,1]]
+    .map(([k,v,s])=>`<div class="item ${s?"total":""}"><span class="k">${k}</span><span class="v">${yen(v)}</span></div>`).join(""):`<div class="item"><span class="k" style="color:var(--muted)">Not used for this branch</span></div>`;
+}
+function showState(){
+  const el=$("state");el.className="state"+(submitted&&!dirty?" sent":"")+(mode==="local"?" local":"");
+  const where=mode==="local"?" (this device only)":"";
+  $("stateTxt").textContent=mode==="loading"?"Connecting…":submitted?(dirty?"Changed since submit, tap Submit to update":`Submitted ${new Date(submitted).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${where}`):"Not submitted yet"+where;
+  $("btnSave").textContent=submitted?"Update":"Submit";
+}
+
+/* load a branch+date: saved report, else blank with sales-until-yesterday carried over */
+let loadSeq=0;
+async function load(b,d){
+  const seq=++loadSeq;pref.branch=b;savePref();
+  state=blank(b,d);submitted=null;dirty=false;fill();
+  try{
+    const r=await store.get(docId(b,d));if(seq!==loadSeq)return;
+    if(r){state={...blank(b,d),...r.form,branchId:b,date:d};submitted=r.submittedAt;}
+    else if(d.slice(8)==="01"){state.f.tillYesterday="0";}
+    else{const prev=await store.get(docId(b,addDays(d,-1)));if(seq!==loadSeq)return;
+      if(prev&&prev.totals&&prev.date.slice(0,7)===d.slice(0,7))state.f.tillYesterday=String(prev.totals.mtd);}
+    fill();
+  }catch(e){toast("Could not load report");}
+}
+
+document.addEventListener("input",e=>{
+  const el=e.target,ds=el.dataset;if(!el.closest("#viewReport"))return;
+  if(el.id==="branch"||el.id==="date")return;
+  if(ds.k)state.f[ds.k]=el.value;
+  else if(ds.cl)(state.cl[ds.cl]??={})[ds.f]=el.value;
+  else if(ds.del)(state.del[ds.del]??={})[ds.f]=el.value;
+  else if(ds.line)state[ds.line][+ds.i][ds.f]=el.value;
+  else return;
+  dirty=true;calc();showState();
+});
+$("branch").addEventListener("change",e=>load(e.target.value,state.date));
+$("date").addEventListener("change",e=>{if(e.target.value)load(state.branchId,e.target.value)});
+document.addEventListener("focusout",e=>{const el=e.target;if(el.matches("input[inputmode=numeric]")&&el.value)el.value=fmt(el.value)});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.add){state[b.dataset.add].push({n:"",a:""});lines(b.dataset.add);calc();}
+  if(b.dataset.rmLine){const k=b.dataset.rmLine;state[k].splice(+b.dataset.i,1);if(!state[k].length)state[k].push({n:"",a:""});lines(k);dirty=true;calc();showState();}
+  if(b.dataset.view)setView(b.dataset.view);
+});
+
+let saving=false;
+$("btnSave").onclick=async()=>{
+  if(saving)return;const t=totals();
+  if(!t.E){toast("Enter today's sales first");return;}
+  saving=true;$("btnSave").textContent="Sending…";
+  const now=new Date().toISOString();
+  const form={f:state.f,cl:state.cl,del:state.del,food:state.food.filter(r=>r.n||r.a),other:state.other.filter(r=>r.n||r.a)};
+  const rec={branchId:state.branchId,branch:B(state.branchId).name,date:state.date,form,
+    totals:{sales:t.E,lunch:num(state.f.lunch),dinner:num(state.f.dinner),eatin:num(state.f.eatin),takeout:num(state.f.takeout),mtd:t.mtd,cashless:t.cl,cashlessCount:t.clCount,delivery:t.delDay,deliveryMonth:t.delMonth,deposit:t.dep,expected:t.expected,gap:t.gap,food:t.food,other:t.other,discount:t.disc,bank:num(state.f.bank),storeExtra:num(state.f.storeExtra),issues:t.issues},
+    submittedAt:now,submittedBy:me||null,submittedByName:(profile&&(profile.name||profile.email))||""};
+  try{await store.set(docId(state.branchId,state.date),rec);submitted=now;dirty=false;toast(mode==="db"?"Sent to owner ✓":"Saved on this device ✓");}
+  catch(e){toast(e&&String(e.code).includes("permission")?"No permission for this branch":"Could not send, check internet");}
+  saving=false;showState();
+};
+$("btnList").onclick=async()=>{
+  sheet(`<h3>${esc(B(state.branchId).name)}</h3><div class="group" id="hist"><div class="item"><span class="k" style="color:var(--muted)">Loading…</span></div></div><div class="btns"><button data-close>Close</button></div>`);
+  try{const rs=(await store.byBranch(state.branchId)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,62);
+    $("hist").innerHTML=rs.length?rs.map(r=>`<div class="item" style="cursor:pointer" data-go="${esc(r.date)}"><span class="k">${esc(r.date)}<small>${r.totals.issues?"⚠ check":"✓ OK"}</small></span><span class="v">${yen(r.totals.sales)}</span></div>`).join(""):`<div class="item"><span class="k" style="color:var(--muted)">No reports yet</span></div>`;
+  }catch{$("hist").innerHTML=`<div class="item"><span class="k">Could not load</span></div>`}
+};
+$("btnCopy").onclick=()=>shareText(summary());
+function shareText(txt){sheet(`<h3>Share</h3><textarea readonly id="sumTxt">${esc(txt)}</textarea><div class="btns"><button data-close>Close</button><button class="primary" id="doCopy">Copy text</button></div>`);
+  $("doCopy").onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast("Copied ✓")}catch{$("sumTxt").select();toast("Text selected, copy it manually")}}}
+$("sheetBg").addEventListener("click",e=>{
+  const b=e.target.closest("button"),go=e.target.closest("[data-go]");
+  if(e.target.id==="sheetBg"||(b&&b.hasAttribute("data-close")))return closeSheet();
+  if(go){closeSheet();load(state.branchId,go.dataset.go);}
+});
+function sheet(h){$("sheet").innerHTML='<div class="grab"></div>'+h;$("sheetBg").classList.add("open")}
+function closeSheet(){$("sheetBg").classList.remove("open")}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800)}
+function summary(){
+  const t=totals(),F=k=>num(state.f[k]);
+  return [`DAILY REPORT · ${B(state.branchId).name}`,`${state.date.replace(/-/g,"/")} (${$("dayLbl").textContent})`,``,
+  `Total sales: ${yen(t.E)}`,`  Lunch ${yen(F("lunch"))} / Dinner ${yen(F("dinner"))}`,`  Eat-in ${yen(F("eatin"))} / Takeout ${yen(F("takeout"))}`,`Month to date: ${yen(t.mtd)}`,``,
+  `Cashless: ${yen(t.cl)} (${t.clCount})`,...CASHLESS.map(([k,l])=>`  ${l} ${yen(num((state.cl[k]||{}).a))}`),
+  `Delivery: today ${yen(t.delDay)} / month ${yen(t.delMonth)}`,`Food expenses ${yen(t.food)} / Non-food ${yen(t.other)}`,`Discounts ${yen(t.disc)}`,``,
+  ...(t.depApplies?[`Deposited to AEON: ${yen(t.dep)}`,`Expected cash: ${yen(t.expected)} → difference ${yen(t.gap)}`]:[])].join("\n");
+}
+
+/* ---------- owner dashboard ---------- */
+let oUnsub=null,oRows=[],oDate=bizDay();
+function setView(v){
+  document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+  $("viewReport").classList.toggle("hidden",v!=="report");$("viewOwner").classList.toggle("hidden",v!=="owner");
+  document.querySelector(".tabbar").classList.toggle("hidden",v!=="report");
+  $("scroll").scrollTop=0;if(v==="owner")watchDate(oDate);
+}
+function watchDate(d){
+  oDate=d;$("oDate").value=d;if(oUnsub){oUnsub();oUnsub=null}
+  oRows=[];renderOwner(true);
+  if(cloud()){const timer=setTimeout(()=>{$("oNote").textContent="Can't reach the server yet. Data may be out of date."},10000);
+    oUnsub=cloud().watchDate(d,(rows,fromCache)=>{if(!fromCache){clearTimeout(timer);$("oNote").textContent="Tap a branch to open its report. Updates live."}oRows=rows;renderOwner()},()=>{clearTimeout(timer);$("oNote").textContent="Could not load reports."});}
+  else store.byDate(d).then(r=>{oRows=r;renderOwner()});
+}
+async function renderOwner(loading){
+  const by=Object.fromEntries(oRows.map(r=>[r.branchId,r]));
+  const sum=k=>oRows.reduce((s,r)=>s+num(r.totals&&r.totals[k]),0);
+  $("oSales").textContent=yen(sum("sales"));$("oDep").textContent=yen(sum("deposit"));$("oCl").textContent=yen(sum("cashless"));$("oDel").textContent=yen(sum("delivery"));
+  $("oCount").textContent=`${oRows.length} / ${BRANCHES.length}`;const bad=oRows.filter(r=>r.totals&&r.totals.issues).length;
+  $("oBad").textContent=bad;$("oBad").style.color=bad?"var(--warn)":"";
+  const row=b=>{const r=by[b.id];if(!r)return `<div class="br missing" data-ob="${b.id}"><div class="dot" style="background:#D9D2CA">–</div><div class="nm">${b.name}<small>${loading?"Loading…":"Not submitted"}</small></div></div>`;
+    const t=r.totals,who=r.submittedByName||"";
+    const tm=new Date(r.submittedAt).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+    const chk=t.issues?(b.dep&&t.gap!==0?`Cash ${t.gap>0?"over":"short"} ${yen(Math.abs(t.gap))}`:"Sales type mismatch"):"All checks OK";
+    return `<div class="br" data-ob="${b.id}"><div class="dot ${t.issues?"bad":"ok"}">${t.issues?"!":"✓"}</div><div class="nm">${b.name}<small>${esc(chk)} · ${tm}${who?" · "+esc(who):""}</small></div><div class="amt">${yen(t.sales)}<small>${b.dep?"Dep "+yen(t.deposit):"MTD "+yen(t.mtd)}</small></div></div>`};
+  $("oListA").innerHTML=BRANCHES.filter(b=>b.dep).map(row).join("");$("oListB").innerHTML=BRANCHES.filter(b=>!b.dep).map(row).join("");
+}
+$("viewOwner").addEventListener("click",e=>{const r=e.target.closest("[data-ob]");if(!r)return;setView("report");load(r.dataset.ob,oDate)});
+$("dPrev").onclick=()=>watchDate(addDays(oDate,-1));$("dNext").onclick=()=>watchDate(addDays(oDate,1));
+$("oDate").addEventListener("change",e=>{if(e.target.value)watchDate(e.target.value)});
+$("oShare").onclick=()=>{
+  const by=Object.fromEntries(oRows.map(r=>[r.branchId,r]));const sum=k=>oRows.reduce((s,r)=>s+num(r.totals[k]),0);
+  shareText([`ALL BRANCHES · ${oDate.replace(/-/g,"/")}`,`Total sales ${yen(sum("sales"))} · Deposited ${yen(sum("deposit"))}`,``,
+   ...BRANCHES.map(b=>{const r=by[b.id];if(!r)return `${b.name}: NOT SUBMITTED`;const t=r.totals;return `${b.name}: ${yen(t.sales)}`+(b.dep?` · dep ${yen(t.deposit)}${t.gap?` (${t.gap>0?"over":"short"} ${yen(Math.abs(t.gap))})`:" ✓"}`:"")})].join("\n"));
+};
+
+/* ---------- managers (owner) ---------- */
+$("oManagers").onclick=async()=>{
+  if(!cloud()){toast("Needs the online database");return}
+  sheet(`<h3>Branch managers</h3><div class="group" id="mList"><div class="item"><span class="k" style="color:var(--muted)">Loading…</span></div></div>
+   <div class="sec-t">Add manager</div><div class="group">
+   <div class="item"><input class="name" id="mName" placeholder="Name"></div>
+   <div class="item"><input class="name" id="mEmail" type="email" placeholder="Login email"></div>
+   <div class="item"><input class="name" id="mPw" placeholder="Password (min 6 characters)"></div>
+   <div class="item"><span class="k">Branch</span><select id="mBranch" style="border:none;background:none;font:inherit">${BRANCHES.map(b=>`<option value="${b.id}">${b.name}</option>`).join("")}</select></div></div>
+   <div class="btns"><button data-close>Close</button><button class="primary" id="mAdd">Add manager</button></div>`);
+  const refresh=async()=>{try{const ms=await window.GB.managers.list();$("mList").innerHTML=ms.length?ms.map(m=>`<div class="item"><span class="k">${esc(m.name||m.email)}<small>${esc(m.email)} · ${esc(B(m.branch).name)}</small></span><button class="x" style="font-size:14px" data-mrm="${esc(m.uid)}">Remove</button></div>`).join(""):`<div class="item"><span class="k" style="color:var(--muted)">No managers yet</span></div>`}catch{$("mList").innerHTML=`<div class="item"><span class="k">Could not load</span></div>`}};
+  refresh();
+  $("mList").onclick=async e=>{const b=e.target.closest("[data-mrm]");if(!b)return;if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again";return}await window.GB.managers.remove(b.dataset.mrm);refresh()};
+  $("mAdd").onclick=async()=>{const em=$("mEmail").value,pw=$("mPw").value;if(!em||pw.length<6){toast("Email and 6+ character password");return}
+    $("mAdd").textContent="Adding…";try{await window.GB.managers.add(em,pw,$("mBranch").value,$("mName").value);toast("Manager added ✓");$("mEmail").value=$("mPw").value=$("mName").value="";refresh()}catch(e){toast(String(e.code||"").includes("email-already")?"Email already used":"Could not add manager")}$("mAdd").textContent="Add manager"};
+};
+
+/* ---------- start ---------- */
+build();fill();
+function applyProfile(p){
+  profile=p;me=p?p.uid:null;isOwner=!!p&&p.role==="owner";
+  $("seg").classList.toggle("hidden",!isOwner);
+  $("branch").disabled=!isOwner&&!!(p&&p.branch);
+  $("who").innerHTML=p?`${esc(p.name||p.email)}<br><button id="btnOut">Sign out</button>`:"";
+  if(p)$("btnOut").onclick=()=>window.GB.signOut();
+}
+function start(){
+  if(!window.GB||!window.GB.configured){mode="local";$("seg").classList.remove("hidden");load(state.branchId,state.date);return}
+  window.GB.onAuth(p=>{
+    if(!p){mode="loading";$("login").classList.remove("hidden");applyProfile(null);return}
+    if(p.role==="none"){$("login").classList.remove("hidden");$("loginMsg").textContent="This account has no branch yet. Ask the owner to add you.";window.GB.signOut();return}
+    $("login").classList.add("hidden");mode="db";applyProfile(p);setView("report");
+    load(isOwner?(pref.branch||"otaru"):p.branch,bizDay());
+  });
+}
+$("lGo").onclick=async()=>{$("lErr").textContent="";$("lGo").textContent="Signing in…";
+  try{await window.GB.signIn($("lEmail").value,$("lPw").value)}catch(e){$("lErr").textContent="Wrong email or password"}$("lGo").textContent="Sign in"};
+if(window.GB)start();else addEventListener("gb-ready",start,{once:true});
+</script>
+<script src="backend.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>

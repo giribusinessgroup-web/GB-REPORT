@@ -1,0 +1,17 @@
+{
+  "name": "gb-report-app",
+  "version": "1.0.0",
+  "description": "GB Report App - installable daily sales report (PWA + Firebase)",
+  "scripts": {
+    "build": "esbuild src/backend.js --bundle --minify --format=iife --target=es2019 --outfile=www/backend.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "firebase": "^10.14.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
