@@ -367,7 +367,6 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
       <div class="row"><span class="k">Login ID</span><span class="v" id="accId"></span></div>
       <div class="row"><span class="k">AEON deposit check</span><span class="v" id="accDep"></span></div>
       <div class="row"><span class="k">Sent to owner<small id="syncTxt">Checking…</small></span></div></div>
-    <div class="card"><div class="row" style="border-top:none;cursor:pointer" id="clearData"><span class="k" style="color:var(--bad)">Clear all reports on this device</span></div></div>
     <div class="submitbar"><button class="btn sec" id="logout">Sign out</button></div>
     <div class="card hidden" id="loginAdmin"><div class="card-h"><h3>Branch logins</h3></div><div id="loginRows"></div></div>
     <p class="hint" id="accHint">Logins are created and reset by the owner. Each report is saved on this phone and sent online to the owner.</p>
@@ -1003,11 +1002,10 @@ $("loginRows")&&$("loginRows").addEventListener("click",async e=>{const btn=e.ta
   try{await GB.createLogin(b,pw);msg.textContent="Created ✓ Give the manager: ID "+b+" and this password.";msg.style.color="var(--ok)"}
   catch(err){const c=err&&err.code||"";msg.textContent=/already-in-use/.test(c)?"This login already exists. To change its password, delete it in Firebase (Authentication → Users) and create it again here.":/admin-restricted|operation-not-allowed/.test(c)?"Creating logins is switched off in Firebase (Authentication → Settings → User actions).":"Could not create: "+(err.message||c);msg.style.color="var(--bad)"}
   finally{btn.disabled=false}});
-function renderAccount(){renderLogins();$("clearData").classList.toggle("hidden",isOwner());
+function renderAccount(){renderLogins();
   if(isOwner()){$("accBranch").textContent="All 8 branches";$("accId").textContent="owner";$("accDep").textContent="AEON/OBC deposit · Non AEON register";$("syncTxt").textContent="Owner view";return}
   cloudSyncAll();const B=BRANCHES[session.branch];$("accBranch").textContent=B.name;$("accId").textContent=session.id;$("accDep").textContent=B.dep?"On":"Off (owner-managed)"}
 if($("resetDemo"))$("resetDemo").onclick=()=>{if(isOwner()){Object.keys(BRANCHES).forEach(seedDemo);toast("Test data reloaded");return}seedDemo(session.branch);toast("Test data reloaded");openDate(bizDay())};
-$("clearData").onclick=()=>{const el=$("clearData").querySelector(".k");if(el.dataset.sure!=="1"){el.dataset.sure="1";el.textContent="Tap again to confirm";return}save(session.branch,{});el.dataset.sure="";el.textContent="Clear all reports on this device";toast("Reports cleared");openDate(bizDay())};
 
 /* ================= navigation ================= */
 const TITLES={Today:"Daily report",History:"History",Stats:"Analytics",Reports:"Reports",Account:"Account"};
