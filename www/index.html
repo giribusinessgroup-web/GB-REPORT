@@ -483,9 +483,11 @@ function regInfo(all,date,t){
   const expected=opening+t.cash-t.food-t.other-t.bankDeposit;
   return {prev,opening,expected,gap:t.counted===null?null:t.counted-expected};
 }
+const pctOdd=f=>{const c=num(f.pctCount),a=num(f.pctDiscount);return c>=20&&(c===a||c*10>a)};
 function issuesFor(all,date,t){
   t=t||all[date].totals;const B=BRANCHES[session.branch],a=[];
   if(!t.typeOk)a.push("Sales type off by "+yen(t.type-t.regSales));
+  const ff=(all[date]&&all[date].form&&all[date].form.f)||(cur&&cur.date===date&&cur.form.f)||{};if(pctOdd(ff))a.push("% discount count looks like the yen amount");
   if(B.dep){if(t.gap!==0)a.push(`Cash ${t.gap>0?"over":"short"} ${yen(Math.abs(t.gap))}`)}
   else{const r=regInfo(all,date,t);if(r.gap===null)a.push("Register cash not counted");else if(r.gap!==0)a.push(`Register ${r.gap>0?"over":"short"} ${yen(Math.abs(r.gap))}`)}
   return a;
@@ -869,12 +871,13 @@ function renderStats(){
     if(clc.length)add(x,`Cashless count missing: ${clc.join(", ")}`,"Enter the number of payments");
     if(dp){if(!num(f.deposit)&&t.cash)add(x,"AEON deposit not entered","Enter the deposit amount");else if(t.gap)add(x,`Cash ${t.gap>0?"over":"short"} ${yen(Math.abs(t.gap))}`,"Check deposit, cashless and delivery");}
     else{const R=regInfo(all,x,t);if(R.gap===null)add(x,"Register total (B) not entered","Count the register");else if(R.gap)add(x,`Register ${R.gap>0?"over":"short"} ${yen(Math.abs(R.gap))}`,"Check count, expenses, furikomi and cashless");}
+    if(pctOdd(f))add(x,`% discount count ${num(f.pctCount)} pcs looks like the amount ${yen(num(f.pctDiscount))}`,"Enter the number of discounts, not the yen amount");
     r.form.food.concat(r.form.other).forEach(it=>{if(num(it.a)&&!it.n)add(x,`Expense ${yen(num(it.a))} has no name`,"Add the item name")});
   }}
   probs.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
   const SHOW=40,shown=probs.slice(-SHOW);
   h+=`<div class="card sec" style="--c:${probs.length?"#B42318":"#1E7B46"};--ct:${probs.length?"#FBEAE8":"#E8F4EC"}"><div class="card-h"><h3><svg class="si" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>${probs.length?'<path d="M12 8v5M12 16h.01"/>':'<path d="M9 12l2 2 4-4"/>'}</svg>${probs.length?`${probs.length} correction${probs.length>1?"s":""} needed`:"All data matches ✓"}</h3></div>`+
-    (probs.length?(probs.length>SHOW?`<div class="row"><span class="k" style="color:var(--muted);font-size:13px">Showing the latest ${SHOW}. Pick a shorter period to see the rest.</span></div>`:"")+shown.map(([x,what,fix,pb])=>`<div class="check" style="cursor:pointer" data-fix="${x}" data-fb="${pb}"><div class="dot bad">${I.alert}</div><div style="flex:1"><b>${grpMode?esc(BRANCHES[pb].name)+" · ":""}${fmtD(x,{weekday:"short",day:"numeric",month:"short",...(longR?{year:"numeric"}:{})})} · ${esc(what)}</b><span>${esc(fix)} →</span></div></div>`).join(""):
+    (probs.length?(probs.length>SHOW?`<div class="row"><span class="k" style="color:var(--muted);font-size:13px">Showing the latest ${SHOW}. Pick a shorter period to see the rest.</span></div>`:"")+shown.map(([x,what,fix,pb])=>`<div class="check" style="cursor:pointer" data-fix="${x}" data-fb="${pb}"><div class="dot bad">${I.alert}</div><div style="flex:1"><div style="color:#B42318;font-weight:700;font-size:15px">${esc(BRANCHES[pb].name)}</div><b>${fmtD(x,{weekday:"short",day:"numeric",month:"short",...(longR?{year:"numeric"}:{})})} · ${esc(what)}</b><span>${esc(fix)} →</span></div></div>`).join(""):
      `<div class="check"><div class="dot ok">${I.check}</div><div><b>Every report in this period is complete and balanced</b><span>${grpMode?NB+" branches · ":""}Sales type, cashless, ${mixed?"AEON deposit and register cash":d?"AEON deposit":"register cash"} all match</span></div></div>`)+`</div>`;
   const hsA=!rs.length?"idle":probs.length?"bad":"ok";
   h=h.replace("__STATE__",hsA).replace("__STT__",hsA==="ok"?I.check+"Total sales correct · all data matches":hsA==="bad"?I.alert+`${probs.length} correction${probs.length>1?"s":""} needed · see bottom`:"No reports in this period");
