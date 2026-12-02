@@ -297,43 +297,43 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
     <div class="card sec" style="--c:#2E7D4F;--ct:#EAF5EE"><div class="card-h"><h3><span class="sn">1</span><svg class="si" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/></svg>Food expenses<span class="note rec">Record only</span></h3><span class="aside num" id="foodHdr">¥0</span></div><div id="foodGroup"></div></div>
     <div class="card sec" style="--c:#5B6472;--ct:#EEF0F3"><div class="card-h"><h3><span class="sn">2</span><svg class="si" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>Non-food expenses<span class="note rec">Record only</span></h3><span class="aside num" id="otherHdr">¥0</span></div><div id="otherGroup"></div></div>
 
-    <div class="card sec" style="--c:#A8232A;--ct:#FBEDED"><div class="card-h"><h3><span class="sn">3</span><svg class="si" viewBox="0 0 24 24"><path d="M6 4l6 8 6-8M12 12v8M8 13h8M8 17h8"/></svg>Sales</h3></div>
+    <div class="card sec" style="--c:#A8232A;--ct:#FBEDED"><div class="card-h"><h3><span class="sn">4</span><svg class="si" viewBox="0 0 24 24"><path d="M6 4l6 8 6-8M12 12v8M8 13h8M8 17h8"/></svg>Sales</h3></div>
       <div class="row"><span class="k">Lunch</span><label class="in"><span>¥</span><input data-k="lunch" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Dinner</span><label class="in"><span>¥</span><input data-k="dinner" inputmode="numeric" placeholder="—"></label></div>
       <div class="row sum"><span class="k">Total sales</span><span class="v" id="salesE">¥0</span></div>
     </div>
 
-    <div class="card sec" style="--c:#C2610C;--ct:#FDF1E6"><div class="card-h"><h3><span class="sn">4</span><svg class="si" viewBox="0 0 24 24"><path d="M12 3v18M4 8h6M4 16h6M14 8h6M14 16h6"/></svg>Sales type</h3><span id="typeFlag"></span></div>
+    <div class="card sec" style="--c:#C2610C;--ct:#FDF1E6"><div class="card-h"><h3><span class="sn">5</span><svg class="si" viewBox="0 0 24 24"><path d="M12 3v18M4 8h6M4 16h6M14 8h6M14 16h6"/></svg>Sales type</h3><span id="typeFlag"></span></div>
       <div class="row"><span class="k">Eat-in</span><label class="in"><span>¥</span><input data-k="eatin" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Takeout<small id="toNote">Including delivery</small></span><label class="in"><span>¥</span><input data-k="takeout" inputmode="numeric" placeholder="—"></label></div>
       <div class="row" id="typeDelRow"><span class="k">Delivery<small>From the Delivery section</small></span><span class="v" id="typeDel">¥0</span></div>
       <div class="row sum"><span class="k">Total</span><span class="v" id="typeTotal">¥0</span></div>
     </div>
 
-    <div class="card sec" style="--c:#2a6fc7;--ct:#EAF2FC"><div class="card-h"><h3><span class="sn">5</span><svg class="si" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Cashless payments</h3></div>
+    <div class="card sec" style="--c:#2a6fc7;--ct:#EAF2FC"><div class="card-h"><h3><span class="sn">6</span><svg class="si" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Cashless payments</h3></div>
       <div class="colh"><span class="k"></span><span style="width:56px;text-align:center">Count</span><span style="width:134px;text-align:right">Amount</span></div>
       <div id="clGroup"></div>
       <div class="row sum"><span class="k">Total</span><span class="v" id="clCount" style="width:56px;text-align:center;color:var(--ink)">0</span><span class="v" id="clTotal" style="width:134px;text-align:right">¥0</span></div>
     </div>
 
-    <div class="card sec" style="--c:#0F8B7E;--ct:#E6F5F3"><div class="card-h"><h3><span class="sn">6</span><svg class="si" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9l-1-3H7"/></svg>Delivery<span class="note hidden" id="delNote">Record only</span></h3></div>
+    <div class="card sec" style="--c:#0F8B7E;--ct:#E6F5F3"><div class="card-h"><h3><span class="sn">7</span><svg class="si" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9l-1-3H7"/></svg>Delivery<span class="note hidden" id="delNote">Record only</span></h3></div>
       <div id="delGroup"></div>
       <div class="row sum" style="border-radius:0"><span class="k">Today total</span><span class="v" id="delDay">¥0</span></div>
       <div class="row"><span class="k">Month total<small>Auto from saved reports</small></span><span class="v" id="delMonth">¥0</span></div>
     </div>
 
-    <div class="card sec" style="--c:#B7860B;--ct:#FCF5E3" id="cashCard"><div class="card-h"><h3><span class="sn">7</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Cash deposit</h3></div>
+    <div class="card sec" style="--c:#B7860B;--ct:#FCF5E3" id="cashCard"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Cash deposit</h3></div>
       <div class="row"><span class="k">Deposited to AEON</span><label class="in"><span>¥</span><input data-k="deposit" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Expected cash<small>Sales − cashless − delivery</small></span><span class="v" id="expected">¥0</span></div>
       <div class="row sum"><span class="k">Difference</span><span class="v" id="gap">¥0</span></div>
     </div>
 
-    <div class="card sec hidden" style="--c:#3D4FB8;--ct:#ECEEFB" id="bankCard"><div class="card-h"><h3><span class="sn">7</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Furikomi · bank deposit (F)</h3></div>
+    <div class="card sec hidden" style="--c:#3D4FB8;--ct:#ECEEFB" id="bankCard"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Furikomi · bank deposit (F)</h3></div>
       <div class="row"><span class="k">Amount deposited<small>Put 0 if no deposit today</small></span><label class="in"><span>¥</span><input data-k="bankDeposit" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Last deposit</span><span class="v" id="lastDep" style="font-weight:500;color:var(--ink2)">—</span></div>
     </div>
 
-    <div class="card sec hidden" style="--c:#B7860B;--ct:#FCF5E3" id="regCard"><div class="card-h"><h3><span class="sn">7</span><svg class="si" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="2.5"/><path d="M6 7V5h12v2"/></svg>Register cash</h3><span class="aside num" id="regHdr"></span></div>
+    <div class="card sec hidden" style="--c:#B7860B;--ct:#FCF5E3" id="regCard"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="2.5"/><path d="M6 7V5h12v2"/></svg>Register cash</h3><span class="aside num" id="regHdr"></span></div>
       <div class="row hidden" id="openRow"><span class="k">Yesterday total (A)<small>First report only</small></span><label class="in"><span>¥</span><input data-k="opening" inputmode="numeric" placeholder="0"></label></div>
       <div class="row"><span class="k">Cash in register<small>Notes + coins at closing</small></span><label class="in"><span>¥</span><input data-k="counted" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Coins in stock<small>Coin stock kept separately</small></span><label class="in"><span>¥</span><input data-k="coinStock" inputmode="numeric" placeholder="—"></label></div>
@@ -346,14 +346,18 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
       <div class="row sum"><span class="k">Difference</span><span class="v" id="rGap">¥0</span></div>
     </div>
 
-    <div class="card sec" style="--c:#7A4BC2;--ct:#F3EEFB"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Discounts</h3></div>
+    <div class="card sec" style="--c:#7A4BC2;--ct:#F3EEFB"><div class="card-h"><h3><span class="sn">9</span><svg class="si" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Discounts</h3></div>
       <div class="row"><span class="k">¥500 coupon cards<small>Number of cards × ¥500</small></span><label class="in cnt"><input data-k="coupon" inputmode="numeric" placeholder="—"></label><span style="color:var(--muted);font-size:13px">cards</span><span class="v" id="couponAmt" style="min-width:86px;text-align:right;font-weight:700">¥0</span></div>
       <div class="row"><span class="k">% discount<small>Amount only</small></span><label class="in"><span>¥</span><input data-k="pctDiscount" inputmode="numeric" placeholder="—"></label></div>
     </div>
 
-    <div class="card sec" style="--c:#6B5B4B;--ct:#F4F0EB"><div class="card-h"><h3><span class="sn">9</span><svg class="si" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Month to date</h3></div>
+    <div class="card sec" style="--c:#6B5B4B;--ct:#F4F0EB"><div class="card-h"><h3><span class="sn">10</span><svg class="si" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Month to date</h3></div>
       <div class="row"><span class="k">Sales until yesterday<small>Auto from saved reports</small></span><span class="v" id="tillY">¥0</span></div>
       <div class="row sum"><span class="k">Sales until today</span><span class="v" id="tillToday">¥0</span></div>
+    </div>
+    <div class="card sec" style="--c:#8A5A2B;--ct:#F6EEE6"><div class="card-h"><h3><span class="sn">3</span><svg class="si" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/></svg>Receipt details<span class="note">Required · from Z receipt</span></h3></div>
+      <div class="row"><span class="k">Z number<small>Register Z report No.</small></span><label class="in cnt"><input data-k="zno" style="width:96px" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">Total items sold<small>点 on the Z receipt</small></span><label class="in cnt"><input data-k="items" style="width:64px" inputmode="numeric" placeholder="—"></label><span style="color:var(--muted);font-size:13px">items</span></div>
     </div>
 
         <div class="card sec" style="--c:#1E7B46;--ct:#E8F4EC"><div class="card-h"><h3><span class="sn"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span><svg class="si" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Checks</h3></div><div id="checks"></div></div>
@@ -498,7 +502,8 @@ function regInfo(all,date,t){
 // every cashless count/amount and every delivery app must be filled (0 if none)
 const blank=v=>v===undefined||v===null||String(v).trim()==="";
 const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
-const reqKeys=()=>Object.assign({},REQ_K,(BRANCHES[session&&session.branch]||{}).dep?REQ_DEP:REQ_REG);
+const REQ_Z={zno:"Z number",items:"Total items sold"};
+const reqKeys=()=>Object.assign({},REQ_K,(BRANCHES[session&&session.branch]||{}).dep?REQ_DEP:REQ_REG,REQ_Z);
 const expBlank=rows=>!rows.some(r=>!blank(r.a));
 function reqMissing(f){const m=[];for(const [k,l] of Object.entries(reqKeys()))if(blank(f.f[k]))m.push(l);
   f.food.concat(f.other).forEach(r=>{if(r.n&&blank(r.a))m.push(r.n+" amount")}); // expenses may stay empty
@@ -617,7 +622,7 @@ function openDate(date){
   cur={date,form:r?JSON.parse(JSON.stringify(r.form)):blankForm(),submittedAt:r?r.submittedAt:null,dirty:false,dateOk:!!r};
   if(!cur.form.food.length)cur.form.food.push({n:"",a:""});if(!cur.form.other.length)cur.form.other.push({n:"",a:""});
   $("date").value=date;
-  document.querySelectorAll("#vToday [data-k]").forEach(e=>e.value=fmt(cur.form.f[e.dataset.k]));
+  document.querySelectorAll("#vToday [data-k]").forEach(e=>e.value=e.dataset.k==="zno"?(cur.form.f.zno??""):fmt(cur.form.f[e.dataset.k]));
   document.querySelectorAll("[data-cl]").forEach(e=>e.value=fmt((cur.form.cl[e.dataset.cl]||{})[e.dataset.f]));
   document.querySelectorAll("[data-del]").forEach(e=>e.value=fmt((cur.form.del[e.dataset.del]||{})[e.dataset.f]));
   lines("food");lines("other");markEnter();
@@ -681,7 +686,7 @@ document.addEventListener("input",e=>{
   if(ds.k)f.f[ds.k]=el.value;else if(ds.cl)(f.cl[ds.cl]??={})[ds.f]=el.value;else if(ds.del)(f.del[ds.del]??={})[ds.f]=el.value;else if(ds.line)f[ds.line][+ds.i][ds.f]=el.value;else return;
   cur.dirty=true;render();
 });
-document.addEventListener("focusout",e=>{const el=e.target;if(el.matches("input[inputmode=numeric]")&&el.value)el.value=fmt(el.value)});
+document.addEventListener("focusout",e=>{const el=e.target;if(el.matches("input[inputmode=numeric]")&&el.value&&el.dataset.k!=="zno")el.value=fmt(el.value)});
 $("date").addEventListener("change",e=>{if(e.target.value){openDate(e.target.value);cur.dateOk=true}});
 // a new report always starts by choosing which business day it is for
 function askDate(){const td=bizDay(),yd=addDays(td,-1),L=d=>dObj(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
@@ -893,6 +898,9 @@ function renderStats(){
   // 6 Discounts
   const cp=rs.reduce((s,r)=>s+num(r.form.f.coupon),0);
   h+=sec("#7A4BC2","#F3EEFB","Discounts","",line("¥500 coupon cards",yen(cp*500),cp.toLocaleString("en-US")+" cards × ¥500")+line("% discount",yen(S("discount")-cp*500))+sumRow("Total discounts",yen(S("discount"))));
+  {const it=rs.reduce((s,r)=>s+num(r.form.f.items),0),zs=rs.filter(r=>!blank(r.form.f.zno)).sort((a,b)=>a.date<b.date?-1:1),one=new Set(rs.map(r=>r.branch)).size===1;
+   const zv=!zs.length?"—":zs.length===1?String(zs[0].form.f.zno):one?`${zs[0].form.f.zno} – ${zs[zs.length-1].form.f.zno}`:"";
+   h+=sec("#8A5A2B","#F6EEE6","Receipt details","From Z receipt",(zv?line(zs.length>1?"Z numbers":"Z number",zv):"")+line("Total items sold",it.toLocaleString("en-US")+" items")+line("Average per item",it?yen(sales/it):"—"));}
   // 7 Summary
   h+=sec("#1E7B46","#E8F4EC","Summary","",line("Lunch + dinner",yen(S("lunch")+S("dinner")),"",false)+line(depB.length?"Eat-in + takeout + delivery":"Eat-in + takeout",yen(S("eatin")+S("takeout")+delInS))+line(showDelIn?"Cash + cashless + delivery":"Cash + cashless",yen(paidTot),mixed?"Delivery: AEON/OBC only":"")+
     `<div class="row sum ${typeOk&&paidTot===sales&&rs.length?"good":rs.length?"wrong":""}" style="min-height:58px"><span class="k" style="font-size:16px">Total sales</span><span class="v" style="font-size:20px">${yen(sales)}</span></div>`);
