@@ -120,6 +120,12 @@ body.native{--top:env(safe-area-inset-top)}
 .check b{display:block;font-size:14px;font-weight:600}
 .check span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .submitbar{margin:4px 16px 0}
+.btn.done,.btn.done:hover{background:#1E8E4E}
+.btn.edit{background:#8B5A2B;margin-top:10px}.btn.edit:hover{background:#73491F}
+.subnote{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#E8F4EC;color:#1E5E3A;font-size:14px;line-height:1.45;text-align:center}
+.subnote mark{background:#1E8E4E;color:#fff;border-radius:8px;padding:2px 8px;font-weight:700;white-space:nowrap}
+#vToday.locked [data-add],#vToday.locked [data-rm],#vToday.locked #startEntry{display:none}
+#vToday.locked input:not([type=date]){color:var(--ink);opacity:.85}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:14px;padding:15px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;background:var(--brand);color:#fff;transition:background .15s}
 .btn:hover{background:var(--brand-d)}
 .btn.sec{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
@@ -321,7 +327,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 
         <div class="card sec" style="--c:#1E7B46;--ct:#E8F4EC"><div class="card-h"><h3><span class="sn"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span><svg class="si" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Checks</h3></div><div id="checks"></div></div>
 
-    <div class="submitbar"><button class="btn" id="btnSubmit">Submit report</button></div>
+    <div class="submitbar"><button class="btn" id="btnSubmit">Submit report</button><div class="subnote hidden" id="subNote"></div><button class="btn edit hidden" id="btnEdit">Edit mistakes</button></div>
     <p class="hint">Submitted reports go to the owner. You can correct a report later from History.</p>
   </div>
 
@@ -612,7 +618,12 @@ function render(){
   if(cur.submittedAt&&!cur.dirty){const rec=load(session.branch)[cur.date],on=rec&&rec.syncedAt&&rec.syncedAt===rec.submittedAt;st.className="badge "+(on||!cdb?"ok":"warn");st.innerHTML=on?I.check+"Submitted · sent to owner":cdb?"Submitted · uploading…":I.check+"Submitted · this device only"}
   else if(cur.submittedAt){st.className="badge warn";st.textContent="Unsaved changes"}
   else{st.className="badge neutral";st.textContent="Draft"}
-  $("btnSubmit").textContent=cur.submittedAt?"Update report":"Submit report";
+  const locked=!!cur.submittedAt&&!cur.dirty&&!cur.editing;
+  $("vToday").classList.toggle("locked",locked);
+  document.querySelectorAll("#vToday input:not([type=date])").forEach(i=>i.readOnly=locked);
+  const sb=$("btnSubmit");sb.classList.toggle("done",locked);sb.innerHTML=locked?I.check+"Submitted":cur.submittedAt?"Submit corrected report":"Submit report";
+  $("btnEdit").classList.toggle("hidden",!locked);$("subNote").classList.toggle("hidden",!locked);
+  if(locked){const at=new Date(cur.submittedAt);$("subNote").innerHTML=`${esc(BRANCHES[session.branch].name)} · Nippo data for <mark>${dObj(cur.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</mark> submitted<br><small>at ${at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})} on ${at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</small>`}
 }
 document.addEventListener("input",e=>{
   const el=e.target,ds=el.dataset;if(!el.closest("#vToday")||el.id==="date")return;
@@ -638,7 +649,9 @@ document.addEventListener("click",e=>{
   if(b.dataset.rm){const k=b.dataset.rm;cur.form[k].splice(+b.dataset.i,1);if(!cur.form[k].length)cur.form[k].push({n:"",a:""});lines(k);markEnter();cur.dirty=true;render();}
   if(b.dataset.tab)tab(b.dataset.tab);
 });
+$("btnEdit").onclick=()=>{cur.editing=true;render();toast("Edit the mistakes, then tap Submit corrected report",3500);const fs=fields();if(fs[0])focusField(fs[0])};
 $("btnSubmit").onclick=()=>{
+  if(cur.submittedAt&&!cur.dirty&&!cur.editing){toast("Already submitted · tap Edit mistakes to change");return}
   const t=calcForm(cur.form);
   if(!t.sales){toast("Enter lunch and dinner sales first");return}
   if(cur.date>bizDay()){toast("Can't submit a future date");return}
@@ -651,7 +664,7 @@ $("btnSubmit").onclick=()=>{
   all[cur.date]={date:cur.date,branch:session.branch,form,totals:t,submittedAt:now};
   if(!save(session.branch,all)){toast("Could not save on this device");return}
   cloudSyncAll();
-  cur.submittedAt=now;cur.dirty=false;render();
+  cur.submittedAt=now;cur.dirty=false;cur.editing=false;render();
   const iss=issuesFor(all,cur.date,t);toast(iss.length?"Submitted · "+iss[0]:"Report submitted ✓");
 };
 
@@ -694,7 +707,7 @@ function finish(){document.activeElement&&document.activeElement.blur();hideKbar
 function hideKbar(){$("kbar").classList.remove("on");document.querySelectorAll(".row.active").forEach(r=>r.classList.remove("active"))}
 $("knext").addEventListener("mousedown",e=>e.preventDefault());$("kprev").addEventListener("mousedown",e=>e.preventDefault());
 $("knext").onclick=()=>go(1);$("kprev").onclick=()=>go(-1);$("kdone").onclick=()=>{document.activeElement&&document.activeElement.blur();hideKbar()};
-document.addEventListener("focusin",e=>{const el=e.target;if(el.matches("#vToday input:not([type=date])")){if(!cur.dateOk&&!cur.submittedAt){el.blur();askDate();return}clearTimeout(kTimer);showKbar(el)}});
+document.addEventListener("focusin",e=>{const el=e.target;if(el.matches("#vToday input:not([type=date])")){if(!cur.dateOk&&!cur.submittedAt){el.blur();askDate();return}if(el.readOnly){el.blur();toast("Submitted · tap Edit mistakes to change");return}clearTimeout(kTimer);showKbar(el)}});
 document.addEventListener("focusout",e=>{if(e.target.matches("#vToday input")){kTimer=setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("#vToday input:not([type=date])"))hideKbar()},120)}});
 document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.line&&e.target.dataset.f==="n"&&document.activeElement===e.target)showKbar(e.target)});
 document.addEventListener("keydown",e=>{const el=e.target;if(e.key==="Enter"&&el.matches("#vToday input:not([type=date])")){e.preventDefault();go(1)}});
