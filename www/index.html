@@ -489,8 +489,7 @@ const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coup
 const reqKeys=()=>Object.assign({},REQ_K,(BRANCHES[session&&session.branch]||{}).dep?REQ_DEP:REQ_REG);
 const expBlank=rows=>!rows.some(r=>!blank(r.a));
 function reqMissing(f){const m=[];for(const [k,l] of Object.entries(reqKeys()))if(blank(f.f[k]))m.push(l);
-  if(expBlank(f.food))m.push("Food expenses");if(expBlank(f.other))m.push("Non-food expenses");
-  f.food.concat(f.other).forEach(r=>{if(r.n&&blank(r.a))m.push(r.n+" amount")});
+  f.food.concat(f.other).forEach(r=>{if(r.n&&blank(r.a))m.push(r.n+" amount")}); // expenses may stay empty
   CASHLESS.forEach(([k,l])=>{const o=f.cl[k]||{};if(blank(o.c))m.push(l+" count");if(blank(o.a))m.push(l+" amount")});DELIVERY.forEach(([k,l])=>{if(blank((f.del[k]||{}).d))m.push(l)});return m}
 function clMismatch(f){return CASHLESS.filter(([k])=>{const o=f.cl[k]||{};return !blank(o.c)&&!blank(o.a)&&(!num(o.c))!==(!num(o.a))}).map(([,l])=>l)}
 function issuesFor(all,date,t){
@@ -597,7 +596,7 @@ function buildStatic(){
 }
 function lines(kind){
   const f=cur.form;
-  $(kind+"Group").innerHTML=f[kind].map((r,i)=>`<div class="row"><label class="in name"><input data-line="${kind}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Item"></label><label class="in" style="width:118px"><span>¥</span><input style="width:76px" data-line="${kind}" data-i="${i}" data-f="a" value="${esc(fmt(r.a))}" inputmode="numeric" placeholder="—"></label><button class="rm" data-rm="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")+
+  $(kind+"Group").innerHTML=f[kind].map((r,i)=>`<div class="row"><label class="in name"><input data-line="${kind}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Item"></label><label class="in" style="width:118px"><span>¥</span><input style="width:76px" data-line="${kind}" data-i="${i}" data-f="a" value="${esc(fmt(r.a))}" inputmode="numeric" placeholder="0"></label><button class="rm" data-rm="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")+
    `<button class="addline" data-add="${kind}"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add expense</button><div class="row sum"><span class="k">Total</span><span class="v" id="${kind}Total">¥0</span></div>`;
 }
 function openDate(date){
@@ -651,7 +650,7 @@ function render(){
   const dOk=cur.dateOk||!!cur.submittedAt;$("dateBox").className="dbox "+(dOk?"set":"need");$("dateCap").textContent=dOk?(cur.date===bizDay()?"Report date · today":"Report date"):"Tap to choose report date";$("dateTxt").textContent=dObj(cur.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
   const showReq=!!t.sales,RK=reqKeys();document.querySelectorAll("#vToday [data-cl],#vToday [data-del],#vToday [data-k],#vToday [data-line][data-f=a]").forEach(i=>{const d=i.dataset;let need=false;
     if(d.cl)need=blank((cur.form.cl[d.cl]||{})[d.f]);else if(d.del)need=blank((cur.form.del[d.del]||{}).d);else if(d.k)need=!!RK[d.k]&&blank(cur.form.f[d.k]);
-    else{const rows=cur.form[d.line],r=rows[+d.i];need=blank(r.a)&&(!!r.n||(+d.i===0&&expBlank(rows)))}
+    else{const rows=cur.form[d.line],r=rows[+d.i];need=blank(r.a)&&!!r.n}
     i.closest(".in").classList.toggle("req",showReq&&need)});
   const locked=!!cur.submittedAt&&!cur.dirty&&!cur.editing;
   $("vToday").classList.toggle("locked",locked);
