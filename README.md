@@ -21,7 +21,7 @@ Daily sales report (営業日報) for Giri Business Group branches. Installs on 
 8. After the owner has created all 8 branch logins in the app (Account tab), switch off Authentication → Settings → User actions → "Enable create (sign-up)" so nobody else can make logins.
 
 ### GitHub Pages
-Repo Settings → Pages → Source: GitHub Actions. Every push to `main` deploys to `https://<username>.github.io/gb-report-app/`.
+Every push to `main` builds the app and publishes it to the `gh-pages` branch, which GitHub Pages serves at https://giribusinessgroup-web.github.io/GB-REPORT/ (Settings → Pages → Deploy from a branch → gh-pages).
 
 ## Develop
 ```
