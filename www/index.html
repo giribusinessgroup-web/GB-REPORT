@@ -122,6 +122,7 @@ body.native{--top:env(safe-area-inset-top)}
 .appbar .dbox{flex:none;padding:7px 11px;gap:7px;border-radius:10px;max-width:56%}.appbar .dbox .ic{width:18px;height:18px}.appbar .dbox small{font-size:10px}.appbar .dbox b{font-size:15px;white-space:nowrap}
 .dbox{flex:1;display:flex;align-items:center;gap:10px;border:none;border-radius:12px;padding:12px 14px;font:inherit;text-align:left;cursor:pointer;color:#fff;transition:background .2s}
 .wdrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}.wdrow .big{font-size:38px}
+.exs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#E8F1FF;color:#1D4ED8}.exs .l{font-weight:700;font-size:15px;color:#1D4ED8;opacity:1}.exs small{font-size:11px;color:#3B5BA9}.exs b{font-size:24px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
 .wd{text-align:right;background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px}.wd .l{font-size:11px;opacity:.9}.wd b{display:block;font-size:22px;font-weight:800;color:#FFD66B;letter-spacing:-.3px}.wd small{font-size:11px;opacity:.85}
 .dbox.own{background:#B42318}
 .dbox.need{background:#B42318;box-shadow:0 4px 14px rgba(180,35,24,.3)}.dbox.set{background:#1E8E4E}
@@ -834,7 +835,7 @@ function renderStats(){
   const nDates=new Set(rs.map(r=>r.date)).size;
   // hero
   const wd=isOwner()&&regB.length>0;
-  h+=`<div class="hero __STATE__">${wd?`<div class="wdrow"><div><div class="l">Total sales without delivery</div><div class="big">${yen(sales)}</div></div><div class="wd"><div class="l">Total sales with delivery</div><b>${yen(sales+delOutS)}</b><small>+ delivery ${yen(delOutS)}</small></div></div>`:`<div class="l">Total sales</div><div class="big">${yen(sales)}</div>`}<div class="stt">__STT__</div><div class="g"><div>${NB>1?"Reports":"Days reported"}<b>${rs.length.toLocaleString("en-US")} / ${NDAYS.toLocaleString("en-US")}</b></div><div>Daily average<b>${yen(nDates?sales/nDates:0)}</b></div><div>${d?"Cash deposited":"Cash sales"}<b>${yen(d?S("deposit"):cash)}</b></div></div></div>`;
+  h+=`<div class="hero __STATE__">${wd?`<div class="wdrow"><div><div class="l">Total sales without delivery</div><div class="big">${yen(sales)}</div></div><div class="wd"><div class="l">Total sales with delivery</div><b>${yen(sales+delOutS)}</b><small>+ delivery ${yen(delOutS)}</small></div></div><div class="exs"><div><div class="l">Exact sales</div><small>Without delivery + 65% of delivery (${yen(Math.round(delOutS*0.65))})</small></div><b>${yen(Math.round(sales+delOutS*0.65))}</b></div>`:`<div class="l">Total sales</div><div class="big">${yen(sales)}</div>`}<div class="stt">__STT__</div><div class="g"><div>${NB>1?"Reports":"Days reported"}<b>${rs.length.toLocaleString("en-US")} / ${NDAYS.toLocaleString("en-US")}</b></div><div>Daily average<b>${yen(nDates?sales/nDates:0)}</b></div><div>${d?"Cash deposited":"Cash sales"}<b>${yen(d?S("deposit"):cash)}</b></div></div></div>`;
   // KPI tiles
   const food=S("food"),other=S("other"),pc=v=>sales?(v/sales*100).toFixed(1)+"% of sales":"—";
   h+=`<div class="kpis">`+[["Cashless",yen(cl),pc(cl)],["Delivery",yen(del),!delInS&&del?"Record only, not in sales":delOutS?yen(delOutS)+" record only":pc(del)],["Food cost",yen(food),pc(food)],["Non-food",yen(other),pc(other)]]
