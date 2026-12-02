@@ -118,7 +118,8 @@ body.native{--top:env(safe-area-inset-top)}
 .hero .g div{font-size:11px;opacity:.85}
 .hero .g b{display:block;font-size:15px;opacity:1;font-variant-numeric:tabular-nums;margin-top:2px}
 .datebar{display:flex;align-items:center;gap:8px;margin:0 16px 12px}
-#vToday>.datebar:first-child{position:sticky;top:-4px;z-index:35;margin:0;padding:6px 16px 10px;background:rgba(245,243,240,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#vToday>.datebar:first-child{justify-content:flex-end;margin-bottom:8px}
+.appbar .dbox{flex:none;padding:7px 11px;gap:7px;border-radius:10px;max-width:56%}.appbar .dbox .ic{width:18px;height:18px}.appbar .dbox small{font-size:10px}.appbar .dbox b{font-size:15px;white-space:nowrap}
 .dbox{flex:1;display:flex;align-items:center;gap:10px;border:none;border-radius:12px;padding:12px 14px;font:inherit;text-align:left;cursor:pointer;color:#fff;transition:background .2s}
 .dbox.need{background:#B42318;box-shadow:0 4px 14px rgba(180,35,24,.3)}.dbox.set{background:#1E8E4E}
 .dbox .ic{width:24px;height:24px;stroke:#fff}
@@ -267,12 +268,12 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
   </div>
 
   <!-- APP BAR -->
-  <div class="appbar" id="appbar"><img src="logo.png" alt=""><div class="tt"><b id="abTitle">Today</b><span id="abSub">—</span></div><span id="abBadge"></span></div>
+  <div class="appbar" id="appbar"><img src="logo.png" alt=""><div class="tt"><b id="abTitle">Today</b><span id="abSub">—</span></div><span id="abBadge"></span><button class="dbox need" id="dateBox"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="dt"><small id="dateCap">Choose report date</small><b id="dateTxt"></b></span></button></div>
 
   <!-- TODAY -->
   <div class="view" id="vToday">
     <div class="datebar">
-      <button class="dbox need" id="dateBox"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="dt"><small id="dateCap">Choose report date</small><b id="dateTxt"></b></span><span class="dchg">Change</span></button><input type="date" id="date" class="hidden">
+      <input type="date" id="date" class="hidden">
       <span class="badge neutral" id="status">Draft</span>
     </div>
     <div class="editing hidden" id="editing"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span id="editingTxt">Editing a past report</span><button id="backToday">Today</button></div>
@@ -649,7 +650,7 @@ function render(){
   if(cur.submittedAt&&!cur.dirty){const rec=load(session.branch)[cur.date],on=rec&&rec.syncedAt&&rec.syncedAt===rec.submittedAt;st.className="badge "+(on||!cdb?"ok":"warn");st.innerHTML=on?I.check+"Submitted · sent to owner":cdb?"Submitted · uploading…":I.check+"Submitted · this device only"}
   else if(cur.submittedAt){st.className="badge warn";st.textContent="Unsaved changes"}
   else{st.className="badge neutral";st.textContent="Draft"}
-  const dOk=cur.dateOk||!!cur.submittedAt;$("dateBox").className="dbox "+(dOk?"set":"need");$("dateCap").textContent=dOk?(cur.date===bizDay()?"Report date · today":"Report date"):"Tap to choose report date";$("dateTxt").textContent=dObj(cur.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  const dOk=cur.dateOk||!!cur.submittedAt;{const bx=$("dateBox"),hid=bx.classList.contains("hidden");bx.className="dbox "+(dOk?"set":"need")+(hid?" hidden":"")}$("dateCap").textContent=dOk?(cur.date===bizDay()?"Report · today":"Report date"):"Tap to choose";$("dateTxt").textContent=dObj(cur.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
   const showReq=!!t.sales,RK=reqKeys();document.querySelectorAll("#vToday [data-cl],#vToday [data-del],#vToday [data-k],#vToday [data-line][data-f=a]").forEach(i=>{const d=i.dataset;let need=false;
     if(d.cl)need=blank((cur.form.cl[d.cl]||{})[d.f]);else if(d.del)need=blank((cur.form.del[d.del]||{}).d);else if(d.k)need=!!RK[d.k]&&blank(cur.form.f[d.k]);
     else{const rows=cur.form[d.line],r=rows[+d.i];need=blank(r.a)&&!!r.n}
@@ -1067,7 +1068,7 @@ function tab(name){
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   
   if(name==="History")renderHistory();if(name==="Reports")renderReports();if(name==="Stats")renderStats();if(name==="Account")renderAccount();
-  $("v"+name).scrollTop=0;
+  $("v"+name).scrollTop=0;$("dateBox").classList.toggle("hidden",name!=="Today"||!session||isOwner());
 }
 document.querySelectorAll(".view").forEach(v=>v.addEventListener("scroll",()=>$("appbar").classList.toggle("scrolled",v.scrollTop>4)));
 /* online copy: real (non-test) reports are copied to the shared store so the owner side can read them */
