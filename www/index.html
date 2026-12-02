@@ -730,7 +730,7 @@ function renderHistory(){
 $("histList").addEventListener("click",e=>{const r=e.target.closest("[data-open]");if(r){tab("Today");openDate(r.dataset.open)}});
 
 /* ================= Analytics ================= */
-let range="day",statDay=null,charts={},grp="T",grpB="",mFrom="",mTo="";
+let statAuto=true,range="day",statDay=null,charts={},grp="T",grpB="",mFrom="",mTo="";
 function statBranches(){return isOwner()?(grpB?[grpB]:GROUPS[grp].list):[session.branch]}
 function fillGrpBranch(){$("grpBranch").innerHTML=`<option value="">All ${GROUPS[grp].list.length} branches</option>`+GROUPS[grp].list.map(b=>`<option value="${b}"${b===grpB?" selected":""}>${BRANCHES[b].name}</option>`).join("");
   document.querySelectorAll("#grpSeg button").forEach(x=>x.classList.toggle("on",x.dataset.g===grp))}
@@ -769,6 +769,8 @@ function renderStats(){
   const P=v=>sales?` <span style="color:var(--muted);font-weight:500;font-size:12px">${(v/sales*100).toFixed(1)}%</span>`:"";
   const clCnt=k=>rs.reduce((s,r)=>s+num(((r.form.cl||{})[k]||{}).c),0);
   let h="";
+  if(isOwner()&&OWN){const L=Object.values(OWN).flatMap(o=>Object.values(o)).filter(r=>r.submittedAt).sort((a,b)=>a.submittedAt<b.submittedAt?1:-1).slice(0,5);
+    if(L.length)h+=sec("#1E8E4E","#E8F4EC","Latest submitted","Tap to open",L.map(r=>{const at=new Date(r.submittedAt);return `<div class="hrow" data-fix="${r.date}" data-fb="${r.branch}"><div class="mid"><b>${esc(BRANCHES[r.branch].name)}</b><span>Report for ${fmtD(r.date,{weekday:"short",day:"numeric",month:"short"})} · sent ${at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})} ${at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span></div><span class="chev">›</span></div>`}).join(""));}
   const multi=days.length>1;
   const sumRow=(k,v,ok)=>`<div class="row sum ${ok===true?"good":ok===false?"wrong":""}"><span class="k">${k}</span><span class="v">${v}</span></div>`;
   const chart=id=>multi?`<div class="chartbox"><canvas id="${id}"></canvas></div>`:"";
@@ -868,10 +870,10 @@ function renderStats(){
   }
 }
 $("range").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;range=b.dataset.r;document.querySelectorAll("#range button").forEach(x=>x.classList.toggle("on",x===b));renderStats()});
-$("statDate").addEventListener("change",e=>{if(e.target.value){statDay=e.target.value;renderStats()}});
+$("statDate").addEventListener("change",e=>{if(e.target.value){statDay=e.target.value;statAuto=false;renderStats()}});
 $("statBody").addEventListener("click",e=>{const r=e.target.closest("[data-fix]"),br=e.target.closest("[data-br]");
   const gr=e.target.closest("[data-grp]");if(gr){grp=gr.dataset.grp;grpB="";renderStats();$("vStats").scrollTop=0;return}
-  if(isOwner()){const b=(r&&r.dataset.fb)||(br&&br.dataset.br);if(b&&!GROUPS[grp].list.includes(b))grp=BRANCHES[b].dep?"B":"A";if(b){grpB=b;if(r){statDay=r.dataset.fix;range="day";document.querySelectorAll("#range button").forEach(x=>x.classList.toggle("on",x.dataset.r==="day"))}renderStats();$("vStats").scrollTop=0}return}
+  if(isOwner()){const b=(r&&r.dataset.fb)||(br&&br.dataset.br);if(b&&!GROUPS[grp].list.includes(b))grp=BRANCHES[b].dep?"B":"A";if(b){grpB=b;if(r){statDay=r.dataset.fix;statAuto=false;range="day";document.querySelectorAll("#range button").forEach(x=>x.classList.toggle("on",x.dataset.r==="day"))}renderStats();$("vStats").scrollTop=0}return}
   if(r){tab("Today");openDate(r.dataset.fix)}});
 $("statBody").addEventListener("click",e=>{if(e.target.closest("#pdfBtn"))makeMonthPdf()});
 /* Reports tab (owner): pick a month, then a branch, a group or all 8 */
@@ -1024,7 +1026,7 @@ async function ownerConnect(){await cdbReady;if(!isOwner())return;
   if(!cdb){ownState="off";liveNote();return}
   ownState="loading";liveNote();const tm=setTimeout(()=>{if(ownState==="loading"){ownState="slow";liveNote()}},10000);
   ownUnsub=cdb.collection("mreports").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const r=d.data();if(!r||!BRANCHES[r.branch]||!r.date||!r.form)return;(m[r.branch]??={})[r.date]=r});
-      OWN=m;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live"}liveNote();
+      OWN=m;if(statAuto)statDay=null;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live"}liveNote();
       if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled],#repBody button[disabled]"))renderStats();
       if(!$("vReports").classList.contains("hidden")&&!document.querySelector("#repBody button[disabled]"))renderReports();},
     e=>{clearTimeout(tm);ownState="off";liveNote()});
@@ -1044,7 +1046,7 @@ function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
   const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelector('.tabs [data-tab="Reports"]').classList.toggle("hidden",!own);
   $("vAccount").querySelector(".sub").textContent=own?"Owner":"Branch manager";
-  if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;if(!ownUnsub)ownerConnect();tab("Stats");liveNote();return}
+  if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();tab("Stats");liveNote();return}
   const B=BRANCHES[session.branch];$("abTitle").textContent=B.name;$("abSub").textContent="Branch manager · "+session.id;
   tab("Today");openDate(bizDay());cloudPull().then(cloudSyncAll);
 }
