@@ -257,8 +257,8 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
     <img class="logo" src="logo.png" alt="GB Group">
     <h1>Branch Manager</h1>
     <p class="s">Sign in with the login issued by the owner</p>
-    <div class="field"><label for="lid">Login ID</label><input id="lid" autocomplete="username" autocapitalize="off" placeholder="e.g. otaru"></div>
-    <div class="field"><label for="lpw">Password</label><div class="pw"><input id="lpw" type="password" autocomplete="current-password" placeholder="Password"><button id="lshow" type="button">Show</button></div></div>
+    <div class="field"><label for="lid">Login ID</label><input id="lid" autocomplete="off" autocapitalize="off" placeholder="e.g. otaru"></div>
+    <div class="field"><label for="lpw">Password</label><div class="pw"><input id="lpw" type="password" autocomplete="off" placeholder="Password"><button id="lshow" type="button">Show</button></div></div>
     <div class="err" id="lerr"></div>
     <button class="btn" id="lgo">Sign in</button>
     <div class="demo-acc">Your login ID and password are given by the owner.</div>
@@ -576,10 +576,11 @@ async function login(id,pw){
   id=String(id).trim().toLowerCase();
   if(!window.GB||!GB.configured)throw new Error("The app is not connected to the online database yet.");
   if(!ACCOUNTS[id])throw new Error("Login ID or password is incorrect");
+  try{sessionStorage.setItem("gb_s",id)}catch{}
   try{await GB.signIn(id,pw)}catch(e){const c=e&&e.code||"";throw new Error(/network/.test(c)?"No internet connection. Try again.":/too-many/.test(c)?"Too many tries. Wait a few minutes.":"Login ID or password is incorrect")}
   return true; // onAuth below opens the app
 }
-function logout(){const was=session;session=null;if(was&&window.GB&&GB.configured)GB.signOut().catch(()=>{});if(ownUnsub){ownUnsub();ownUnsub=null}OWN=null;ownState="idle";session=null;statDay=null;grp="T";grpB="";try{localStorage.removeItem(SKEY)}catch{};$("login").classList.remove("hidden");$("tabs").classList.add("hidden");$("appbar").classList.add("hidden");$("lpw").value=""}
+function logout(){const was=session;session=null;if(was&&window.GB&&GB.configured)GB.signOut().catch(()=>{});if(ownUnsub){ownUnsub();ownUnsub=null}OWN=null;ownState="idle";session=null;statDay=null;grp="T";grpB="";try{localStorage.removeItem(SKEY);sessionStorage.removeItem("gb_s")}catch{};$("lpw").value="";$("login").classList.remove("hidden");$("tabs").classList.add("hidden");$("appbar").classList.add("hidden");$("lpw").value=""}
 $("lgo").onclick=async()=>{const b=$("lgo");$("lerr").textContent="";b.disabled=true;b.textContent="Signing in…";try{await login($("lid").value,$("lpw").value)}catch(e){$("lerr").textContent=e.message}finally{b.disabled=false;b.textContent="Sign in"}};
 $("lpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
 $("lshow").onclick=()=>{const p=$("lpw");p.type=p.type==="password"?"text":"password";$("lshow").textContent=p.type==="password"?"Show":"Hide"};
@@ -1111,7 +1112,10 @@ try{if(localStorage.getItem("gbm_live_v1")!=="1"){Object.keys(localStorage).filt
 buildStatic();$("appbar").classList.add("hidden");
 // sign-in state comes from Firebase: stays signed in on this phone until Sign out
 (async()=>{await cdbReady;if(!window.GB||!GB.configured){$("lerr").textContent="Setup not finished: the app is not connected to the online database yet.";return}
-  GB.onAuth(u=>{if(u&&u.id&&ACCOUNTS[u.id]){if(!session||session.id!==u.id)startSession(u.id)}else if(session){logout()}})})();
+  GB.onAuth(u=>{
+    // managers sign in every time the app is opened again (sign-in lasts only while the app stays open)
+    if(u&&u.id&&u.id!=="owner"){let ok=false;try{ok=sessionStorage.getItem("gb_s")===u.id}catch{}if(!ok){GB.signOut().catch(()=>{});if(session)logout();return}}
+    if(u&&u.id&&ACCOUNTS[u.id]){if(!session||session.id!==u.id)startSession(u.id)}else if(session){logout()}})})();
 </script>
 <script src="backend.js"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
