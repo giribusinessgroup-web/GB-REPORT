@@ -287,14 +287,14 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
     <div class="card sec" style="--c:#5B6472;--ct:#EEF0F3"><div class="card-h"><h3><span class="sn">2</span><svg class="si" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>Non-food expenses<span class="note rec">Record only</span></h3><span class="aside num" id="otherHdr">¥0</span></div><div id="otherGroup"></div></div>
 
     <div class="card sec" style="--c:#A8232A;--ct:#FBEDED"><div class="card-h"><h3><span class="sn">3</span><svg class="si" viewBox="0 0 24 24"><path d="M6 4l6 8 6-8M12 12v8M8 13h8M8 17h8"/></svg>Sales</h3></div>
-      <div class="row"><span class="k">Lunch</span><label class="in"><span>¥</span><input data-k="lunch" inputmode="numeric" placeholder="0"></label></div>
-      <div class="row"><span class="k">Dinner</span><label class="in"><span>¥</span><input data-k="dinner" inputmode="numeric" placeholder="0"></label></div>
+      <div class="row"><span class="k">Lunch</span><label class="in"><span>¥</span><input data-k="lunch" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">Dinner</span><label class="in"><span>¥</span><input data-k="dinner" inputmode="numeric" placeholder="—"></label></div>
       <div class="row sum"><span class="k">Total sales</span><span class="v" id="salesE">¥0</span></div>
     </div>
 
     <div class="card sec" style="--c:#C2610C;--ct:#FDF1E6"><div class="card-h"><h3><span class="sn">4</span><svg class="si" viewBox="0 0 24 24"><path d="M12 3v18M4 8h6M4 16h6M14 8h6M14 16h6"/></svg>Sales type</h3><span id="typeFlag"></span></div>
-      <div class="row"><span class="k">Eat-in</span><label class="in"><span>¥</span><input data-k="eatin" inputmode="numeric" placeholder="0"></label></div>
-      <div class="row"><span class="k">Takeout<small id="toNote">Including delivery</small></span><label class="in"><span>¥</span><input data-k="takeout" inputmode="numeric" placeholder="0"></label></div>
+      <div class="row"><span class="k">Eat-in</span><label class="in"><span>¥</span><input data-k="eatin" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">Takeout<small id="toNote">Including delivery</small></span><label class="in"><span>¥</span><input data-k="takeout" inputmode="numeric" placeholder="—"></label></div>
       <div class="row" id="typeDelRow"><span class="k">Delivery<small>From the Delivery section</small></span><span class="v" id="typeDel">¥0</span></div>
       <div class="row sum"><span class="k">Total</span><span class="v" id="typeTotal">¥0</span></div>
     </div>
@@ -312,20 +312,20 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
     </div>
 
     <div class="card sec" style="--c:#B7860B;--ct:#FCF5E3" id="cashCard"><div class="card-h"><h3><span class="sn">7</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Cash deposit</h3></div>
-      <div class="row"><span class="k">Deposited to AEON</span><label class="in"><span>¥</span><input data-k="deposit" inputmode="numeric" placeholder="0"></label></div>
+      <div class="row"><span class="k">Deposited to AEON</span><label class="in"><span>¥</span><input data-k="deposit" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Expected cash<small>Sales − cashless − delivery</small></span><span class="v" id="expected">¥0</span></div>
       <div class="row sum"><span class="k">Difference</span><span class="v" id="gap">¥0</span></div>
     </div>
 
     <div class="card sec hidden" style="--c:#3D4FB8;--ct:#ECEEFB" id="bankCard"><div class="card-h"><h3><span class="sn">7</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Furikomi · bank deposit (F)</h3></div>
-      <div class="row"><span class="k">Amount deposited<small>Leave blank if no deposit today</small></span><label class="in"><span>¥</span><input data-k="bankDeposit" inputmode="numeric" placeholder="0"></label></div>
+      <div class="row"><span class="k">Amount deposited<small>Put 0 if no deposit today</small></span><label class="in"><span>¥</span><input data-k="bankDeposit" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Last deposit</span><span class="v" id="lastDep" style="font-weight:500;color:var(--ink2)">—</span></div>
     </div>
 
     <div class="card sec hidden" style="--c:#B7860B;--ct:#FCF5E3" id="regCard"><div class="card-h"><h3><span class="sn">7</span><svg class="si" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="2.5"/><path d="M6 7V5h12v2"/></svg>Register cash</h3><span class="aside num" id="regHdr"></span></div>
       <div class="row hidden" id="openRow"><span class="k">Yesterday total (A)<small>First report only</small></span><label class="in"><span>¥</span><input data-k="opening" inputmode="numeric" placeholder="0"></label></div>
-      <div class="row"><span class="k">Cash in register<small>Notes + coins at closing</small></span><label class="in"><span>¥</span><input data-k="counted" inputmode="numeric" placeholder="0"></label></div>
-      <div class="row"><span class="k">Coins in stock<small>Coin stock kept separately</small></span><label class="in"><span>¥</span><input data-k="coinStock" inputmode="numeric" placeholder="0"></label></div>
+      <div class="row"><span class="k">Cash in register<small>Notes + coins at closing</small></span><label class="in"><span>¥</span><input data-k="counted" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">Coins in stock<small>Coin stock kept separately</small></span><label class="in"><span>¥</span><input data-k="coinStock" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Today total (B)</span><span class="v" id="rB">¥0</span></div>
       <div class="row"><span class="k" style="color:var(--ink2)">Yesterday total (A) <small id="openSrc">From yesterday's count</small></span><span class="v" id="rOpen">¥0</span></div>
       <div class="row"><span class="k" style="color:var(--ink2)">+ Sales (E) − cashless (G)<small id="rSalesNote">Cash taken today</small></span><span class="v" id="rSales">¥0</span></div>
@@ -336,8 +336,8 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
     </div>
 
     <div class="card sec" style="--c:#7A4BC2;--ct:#F3EEFB"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Discounts</h3></div>
-      <div class="row"><span class="k">¥500 coupon cards<small>Number of cards × ¥500</small></span><label class="in cnt"><input data-k="coupon" inputmode="numeric" placeholder="0"></label><span style="color:var(--muted);font-size:13px">cards</span><span class="v" id="couponAmt" style="min-width:86px;text-align:right;font-weight:700">¥0</span></div>
-      <div class="row"><span class="k">% discount<small>Amount only</small></span><label class="in"><span>¥</span><input data-k="pctDiscount" inputmode="numeric" placeholder="0"></label></div>
+      <div class="row"><span class="k">¥500 coupon cards<small>Number of cards × ¥500</small></span><label class="in cnt"><input data-k="coupon" inputmode="numeric" placeholder="—"></label><span style="color:var(--muted);font-size:13px">cards</span><span class="v" id="couponAmt" style="min-width:86px;text-align:right;font-weight:700">¥0</span></div>
+      <div class="row"><span class="k">% discount<small>Amount only</small></span><label class="in"><span>¥</span><input data-k="pctDiscount" inputmode="numeric" placeholder="—"></label></div>
     </div>
 
     <div class="card sec" style="--c:#6B5B4B;--ct:#F4F0EB"><div class="card-h"><h3><span class="sn">9</span><svg class="si" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Month to date</h3></div>
@@ -485,7 +485,13 @@ function regInfo(all,date,t){
 }
 // every cashless count/amount and every delivery app must be filled (0 if none)
 const blank=v=>v===undefined||v===null||String(v).trim()==="";
-function reqMissing(f){const m=[];CASHLESS.forEach(([k,l])=>{const o=f.cl[k]||{};if(blank(o.c))m.push(l+" count");if(blank(o.a))m.push(l+" amount")});DELIVERY.forEach(([k,l])=>{if(blank((f.del[k]||{}).d))m.push(l)});return m}
+const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
+const reqKeys=()=>Object.assign({},REQ_K,(BRANCHES[session&&session.branch]||{}).dep?REQ_DEP:REQ_REG);
+const expBlank=rows=>!rows.some(r=>!blank(r.a));
+function reqMissing(f){const m=[];for(const [k,l] of Object.entries(reqKeys()))if(blank(f.f[k]))m.push(l);
+  if(expBlank(f.food))m.push("Food expenses");if(expBlank(f.other))m.push("Non-food expenses");
+  f.food.concat(f.other).forEach(r=>{if(r.n&&blank(r.a))m.push(r.n+" amount")});
+  CASHLESS.forEach(([k,l])=>{const o=f.cl[k]||{};if(blank(o.c))m.push(l+" count");if(blank(o.a))m.push(l+" amount")});DELIVERY.forEach(([k,l])=>{if(blank((f.del[k]||{}).d))m.push(l)});return m}
 function clMismatch(f){return CASHLESS.filter(([k])=>{const o=f.cl[k]||{};return !blank(o.c)&&!blank(o.a)&&(!num(o.c))!==(!num(o.a))}).map(([,l])=>l)}
 function issuesFor(all,date,t){
   t=t||all[date].totals;const B=BRANCHES[session.branch],a=[];
@@ -591,7 +597,7 @@ function buildStatic(){
 }
 function lines(kind){
   const f=cur.form;
-  $(kind+"Group").innerHTML=f[kind].map((r,i)=>`<div class="row"><label class="in name"><input data-line="${kind}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Item"></label><label class="in" style="width:118px"><span>¥</span><input style="width:76px" data-line="${kind}" data-i="${i}" data-f="a" value="${esc(fmt(r.a))}" inputmode="numeric" placeholder="0"></label><button class="rm" data-rm="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")+
+  $(kind+"Group").innerHTML=f[kind].map((r,i)=>`<div class="row"><label class="in name"><input data-line="${kind}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Item"></label><label class="in" style="width:118px"><span>¥</span><input style="width:76px" data-line="${kind}" data-i="${i}" data-f="a" value="${esc(fmt(r.a))}" inputmode="numeric" placeholder="—"></label><button class="rm" data-rm="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")+
    `<button class="addline" data-add="${kind}"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add expense</button><div class="row sum"><span class="k">Total</span><span class="v" id="${kind}Total">¥0</span></div>`;
 }
 function openDate(date){
@@ -628,7 +634,7 @@ function render(){
   $("cashCard").classList.toggle("hidden",!d);let sn=0;document.querySelectorAll("#vToday .card.sec").forEach(c=>{const b=c.querySelector(".sn");if(c.classList.contains("hidden")||b.querySelector("svg"))return;b.textContent=++sn});
   $("typeFlag").innerHTML=(t.type||t.regSales)?`<span class="badge ${t.typeOk?"ok":"bad"}">${t.typeOk?I.check+"Matches":I.alert+(t.takeout<0?"Takeout < delivery":"Off "+yen(t.type-t.regSales))}</span>`:"";
   const C=[];
-  {const m=reqMissing(cur.form);if(t.sales&&m.length)C.push({s:"bad",t:"Fill every cashless and delivery box",d:"Put 0 if none · missing: "+m.join(", ")})}
+  {const m=reqMissing(cur.form);if(t.sales&&m.length)C.push({s:"bad",t:"Fill every box · 0 if none",d:"Put 0 if none · missing: "+m.join(", ")})}
   C.push(t.sales?{s:t.typeOk?"ok":"bad",t:"Eat-in + takeout = total sales",d:t.typeOk?yen(t.regSales):t.takeout<0?"Takeout must include delivery":`${yen(t.eatin+t.takeoutIn)} vs ${yen(t.regSales)}`}:{s:"neutral",t:"Enter today's sales",d:"Lunch and dinner"});
   if(d)C.push(!t.deposit&&!t.sales?{s:"neutral",t:"Cash deposit",d:"Enter the AEON deposit"}:{s:t.gap===0?"ok":"bad",t:t.gap===0?"Deposit matches expected cash":`Cash ${t.gap>0?"over":"short"} by ${yen(Math.abs(t.gap))}`,d:`Deposited ${yen(t.deposit)} · expected ${yen(t.expected)}`});
   else C.push(R.gap===null?{s:"neutral",t:"Count the register cash",d:`Should be ${yen(R.expected)}`}:{s:R.gap===0?"ok":"bad",t:R.gap===0?"Register cash matches":`Register ${R.gap>0?"over":"short"} by ${yen(Math.abs(R.gap))}`,d:`Counted ${yen(t.counted)} · should be ${yen(R.expected)}`});
@@ -643,7 +649,10 @@ function render(){
   else if(cur.submittedAt){st.className="badge warn";st.textContent="Unsaved changes"}
   else{st.className="badge neutral";st.textContent="Draft"}
   const dOk=cur.dateOk||!!cur.submittedAt;$("dateBox").className="dbox "+(dOk?"set":"need");$("dateCap").textContent=dOk?(cur.date===bizDay()?"Report date · today":"Report date"):"Tap to choose report date";$("dateTxt").textContent=dObj(cur.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
-  const showReq=!!t.sales;document.querySelectorAll("[data-cl],[data-del]").forEach(i=>{const o=i.dataset.cl?(cur.form.cl[i.dataset.cl]||{}):(cur.form.del[i.dataset.del]||{});i.closest(".in").classList.toggle("req",showReq&&blank(o[i.dataset.f]))});
+  const showReq=!!t.sales,RK=reqKeys();document.querySelectorAll("#vToday [data-cl],#vToday [data-del],#vToday [data-k],#vToday [data-line][data-f=a]").forEach(i=>{const d=i.dataset;let need=false;
+    if(d.cl)need=blank((cur.form.cl[d.cl]||{})[d.f]);else if(d.del)need=blank((cur.form.del[d.del]||{}).d);else if(d.k)need=!!RK[d.k]&&blank(cur.form.f[d.k]);
+    else{const rows=cur.form[d.line],r=rows[+d.i];need=blank(r.a)&&(!!r.n||(+d.i===0&&expBlank(rows)))}
+    i.closest(".in").classList.toggle("req",showReq&&need)});
   const locked=!!cur.submittedAt&&!cur.dirty&&!cur.editing;
   $("vToday").classList.toggle("locked",locked);
   document.querySelectorAll("#vToday input:not([type=date])").forEach(i=>i.readOnly=locked);
@@ -685,13 +694,14 @@ $("btnSubmit").onclick=()=>{
   const t=calcForm(cur.form);
   if(!t.sales){toast("Enter lunch and dinner sales first");return}
   if(cur.date>bizDay()){toast("Can't submit a future date");return}
+  if(!cur.dateOk){askDate();return}
+  {const m=reqMissing(cur.form);if(m.length){render();toast(m.length>4?`${m.length} boxes are empty · fill every red box, put 0 if none`:`Fill every box · put 0 if none: ${m.join(", ")}`,6000);const el=document.querySelector("#vToday .in.req input");if(el)focusField(el);return}
+   const mm=clMismatch(cur.form);if(mm.length){toast(`Count and amount don't match (one is 0): ${mm.join(", ")}`,6000);return}}
   if(t.delIn&&t.takeout<0){toast(`Takeout must include delivery (${yen(t.delivery)}). Takeout is only ${yen(t.takeoutIn)}`,6000);focusField(document.querySelector('[data-k=takeout]'));return}
   if(!t.typeOk){toast(`Eat-in + takeout must equal total sales ${yen(t.regSales)}. Eat-in should be ${yen(t.regSales-t.takeoutIn)}`,6000);focusField(document.querySelector('[data-k=eatin]'));return}
   if(!cur.dateOk){askDate();return}
-  {const m=reqMissing(cur.form);if(m.length){render();toast(`Fill every box · put 0 if none: ${m.join(", ")}`,6000);const el=document.querySelector("#vToday .in.req input");if(el)focusField(el);return}
-   const mm=clMismatch(cur.form);if(mm.length){toast(`Count and amount don't match (one is 0): ${mm.join(", ")}`,6000);return}}
   const all=reports(),form=JSON.parse(JSON.stringify(cur.form));
-  form.food=form.food.filter(r=>r.n||num(r.a));form.other=form.other.filter(r=>r.n||num(r.a));
+  form.food=form.food.filter(r=>r.n||!blank(r.a));form.other=form.other.filter(r=>r.n||!blank(r.a));
   const now=new Date().toISOString();
   all[cur.date]={date:cur.date,branch:session.branch,form,totals:t,submittedAt:now};
   if(!save(session.branch,all)){toast("Could not save on this device");return}
