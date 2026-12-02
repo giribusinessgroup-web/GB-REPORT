@@ -266,7 +266,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
     </div>
 
     <div class="card sec" style="--c:#C2610C;--ct:#FDF1E6"><div class="card-h"><h3><span class="sn">4</span><svg class="si" viewBox="0 0 24 24"><path d="M12 3v18M4 8h6M4 16h6M14 8h6M14 16h6"/></svg>Sales type</h3><span id="typeFlag"></span></div>
-      <div class="row"><span class="k">Eat-in</span><label class="in"><span>¥</span><input data-k="eatin" inputmode="numeric" placeholder="0"></label></div>
+      <div class="row"><span class="k">Eat-in<small id="eiNote">Without delivery</small></span><label class="in"><span>¥</span><input data-k="eatin" inputmode="numeric" placeholder="0"></label></div>
       <div class="row"><span class="k">Takeout<small id="toNote">Without delivery</small></span><label class="in"><span>¥</span><input data-k="takeout" inputmode="numeric" placeholder="0"></label></div>
       <div class="row" id="typeDelRow"><span class="k">Delivery<small>From the Delivery section</small></span><span class="v" id="typeDel">¥0</span></div>
       <div class="row sum"><span class="k">Total</span><span class="v" id="typeTotal">¥0</span></div>
@@ -580,7 +580,7 @@ function openDate(date){
 function render(){
   const t=calcForm(cur.form),all=reports(),d=dep();
   const tillY=monthBefore(all,cur.date,"sales"),delM=monthBefore(all,cur.date,"delivery")+t.delivery;
-  $("salesE").textContent=yen(t.sales);$("delNote").classList.toggle("hidden",t.delIn);$("typeTotal").textContent=yen(t.type);$("typeDelRow").classList.toggle("hidden",!t.delIn);$("toNote").classList.toggle("hidden",!t.delIn);$("typeDel").textContent=yen(t.delivery);
+  $("salesE").textContent=yen(t.sales);$("delNote").classList.toggle("hidden",t.delIn);$("typeTotal").textContent=yen(t.type);$("typeDelRow").classList.toggle("hidden",!t.delIn);$("toNote").classList.toggle("hidden",!t.delIn);$("eiNote").classList.toggle("hidden",!t.delIn);$("typeDel").textContent=yen(t.delivery);
   $("clTotal").textContent=yen(t.cashless);$("clCount").textContent=t.clCount;
   $("foodTotal").textContent=yen(t.food);$("otherTotal").textContent=yen(t.other);$("foodHdr").textContent=yen(t.food);$("otherHdr").textContent=yen(t.other);
   $("delDay").textContent=yen(t.delivery);$("delMonth").textContent=yen(delM);$("couponAmt").textContent=yen(t.coupon)+" off";
@@ -633,6 +633,7 @@ $("btnSubmit").onclick=()=>{
   const t=calcForm(cur.form);
   if(!t.sales){toast("Enter lunch and dinner sales first");return}
   if(cur.date>bizDay()){toast("Can't submit a future date");return}
+  if(!t.typeOk){const fix=t.regSales-t.takeout-(t.delIn?t.delivery:0);toast(t.delIn?`Eat-in + takeout + delivery must equal total sales ${yen(t.regSales)}. Eat-in should be ${yen(fix)} (without delivery)`:`Eat-in + takeout must equal total sales ${yen(t.regSales)}. Eat-in should be ${yen(fix)}`,6000);focusField(document.querySelector('[data-k=eatin]'));return}
   const all=reports(),form=JSON.parse(JSON.stringify(cur.form));
   form.food=form.food.filter(r=>r.n||num(r.a));form.other=form.other.filter(r=>r.n||num(r.a));
   const now=new Date().toISOString();
@@ -1028,7 +1029,7 @@ function enterApp(){
 function shareText(txt){$("sheet").innerHTML=`<div class="grab"></div><h3>Copy</h3><textarea readonly id="sumTxt">${esc(txt)}</textarea><div class="btns"><button class="btn sec" data-close>Close</button><button class="btn" id="doCopy">Copy text</button></div>`;$("sheetBg").classList.add("open");
   $("doCopy").onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast("Copied ✓")}catch{$("sumTxt").select();toast("Text selected, copy it manually")}}}
 $("sheetBg").addEventListener("click",e=>{if(e.target.id==="sheetBg"||e.target.closest("[data-close]"))$("sheetBg").classList.remove("open")});
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2000)}
+function toast(m,ms){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),ms||2000)}
 
 /* ================= start ================= */
 try{if(localStorage.getItem("gbm_live_v1")!=="1"){Object.keys(localStorage).filter(k=>k.startsWith("gbm_reports_v1_")||k===SKEY).forEach(k=>localStorage.removeItem(k));localStorage.setItem("gbm_live_v1","1")}}catch{}
