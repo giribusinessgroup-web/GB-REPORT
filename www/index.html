@@ -420,6 +420,7 @@ const BRANCHES={
 const ACCOUNTS=Object.fromEntries(Object.keys(BRANCHES).map(id=>[id,{branch:id}]));ACCOUNTS.owner={owner:true}; // passwords live in Firebase sign-in, never in this page
 const DEMO=false; // live: no generated test data
 const GROUPS={T:{name:"Total · whole company",list:["otaru","teine","ishikari","kushiro","batachi","shinhassamu","iwamizawa","surya"]},B:{name:"AEON/OBC · daily AEON deposit",list:["otaru","teine","ishikari","kushiro","batachi"]},A:{name:"Non AEON · register cash",list:["shinhassamu","iwamizawa","surya"]}};
+const CHIP={surya:"ZENIBAKO",teine:"TEINE",ishikari:"ISHIKARI",kushiro:"KUSHIRO",batachi:"BATACHI",iwamizawa:"IWAMI",otaru:"OTARU",shinhassamu:"HASSAMU"};
 const SHORT={otaru:"Otaru",teine:"Teine",ishikari:"Ishikari",kushiro:"Kushiro",batachi:"BATACHI",shinhassamu:"Shin-Hassamu",iwamizawa:"DIYO Iwamizawa",surya:"SURYA"};
 const isOwner=()=>!!(session&&session.role==="owner");
 const CASHLESS=[["paypay","PayPay"],["credit","Credit card"],["qr","QR code"],["emoney","E-money"]];
@@ -813,7 +814,7 @@ function renderStats(){
   $("mFrom").value=days[0].slice(0,7);$("mTo").value=days[days.length-1].slice(0,7);$("mFrom").min=$("mTo").min=HIST_START.slice(0,7);$("mFrom").max=$("mTo").max=today.slice(0,7);
   $("demoNote").classList.toggle("hidden",!rs.some(r=>r.demo));
   $("statDateBig").textContent=days.length===1?fmtD(days[0],{weekday:"short",day:"numeric",month:"short",year:"numeric"}):`${fmtD(days[0],{day:"numeric",month:"short",year:"numeric"})} – ${fmtD(days[days.length-1],{day:"numeric",month:"short",year:"numeric"})}`;
-  if(isOwner()){const one=days.length===1,a=days[0],z=days[days.length-1],sameY=a.slice(0,4)===z.slice(0,4);$("ownTxt").textContent=one?fmtD(a,{weekday:"short",day:"numeric",month:"short",year:"numeric"}):`${fmtD(a,{day:"numeric",month:"short",...(sameY?{}:{year:"numeric"})})} – ${fmtD(z,{day:"numeric",month:"short",year:"numeric"})}`;$("ownCap").textContent="Viewing · "+(grpB?SHORT[grpB]:grp==="T"?"All branches":grp==="B"?"AEON/OBC":"Non AEON")}
+  if(isOwner()){const one=days.length===1,a=days[0],z=days[days.length-1],sameY=a.slice(0,4)===z.slice(0,4);$("ownTxt").textContent=one?fmtD(a,{weekday:"short",day:"numeric",month:"short",year:"numeric"}):`${fmtD(a,{day:"numeric",month:"short",...(sameY?{}:{year:"numeric"})})} – ${fmtD(z,{day:"numeric",month:"short",year:"numeric"})}`;$("ownCap").textContent="Viewing · "+(grpB?CHIP[grpB]:grp==="T"?"TOTAL":grp==="B"?"AEON/OBC":"NON AEON")}
   $("statSub").textContent=`${rs.length.toLocaleString("en-US")} of ${NDAYS.toLocaleString("en-US")} report${NDAYS>1?"s":""}`+(isOwner()?` · ${grpB?BRANCHES[grpB].name:GROUPS[grp].name}`:"");
   const S=k=>rs.reduce((s,r)=>s+(r.totals[k]||0),0),SC=(o,k,f)=>rs.reduce((s,r)=>s+((!f||f(r))?((r.totals[o]||{})[k]||0):0),0);
   const sales=S("sales"),cl=S("cashless"),del=S("delivery"),delInS=S("delInAmt"),delOutS=del-delInS,cash=S("cash");
