@@ -124,6 +124,11 @@ body.native{--top:env(safe-area-inset-top)}
 .wdrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}.wdrow .big{font-size:38px}
 .exs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#E8F1FF;color:#1D4ED8}.exs .l{font-weight:700;font-size:15px;color:#1D4ED8;opacity:1}.exs small{font-size:11px;color:#3B5BA9}.exs b{font-size:24px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
 .wd{text-align:right;background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px}.wd .l{font-size:11px;opacity:.9}.wd b{display:block;font-size:22px;font-weight:800;color:#FFD66B;letter-spacing:-.3px}.wd small{font-size:11px;opacity:.85}
+.wdrow>div:first-child{flex:1 1 auto;min-width:0}
+.hero .big,.wd b,.wd small,.exs b,.hero .g b,.kpi .v{white-space:nowrap;overflow:hidden;min-width:0}
+.wd{flex:0 1 auto;min-width:0;max-width:50%}
+.exs>div:first-child{flex:1 1 0;min-width:96px}.exs b{flex:0 1 auto}
+.hero .g>div{min-width:0}
 .dbox.own{background:#B42318}
 .dbox.need{background:#B42318;box-shadow:0 4px 14px rgba(180,35,24,.3)}.dbox.set{background:#1E8E4E}
 .dbox .ic{width:24px;height:24px;stroke:#fff}
@@ -806,6 +811,8 @@ function rangeDays(){
 }
 function sec(c,ct,title,aside,body){return `<div class="card sec" style="--c:${c};--ct:${ct}"><div class="card-h"><h3>${title}</h3>${aside?`<span class="aside num">${aside}</span>`:""}</div>${body}</div>`}
 const line=(k,v,sub,strong)=>`<div class="row${strong?" sum":""}"><span class="k">${k}${sub?`<small>${sub}</small>`:""}</span><span class="v">${v}</span></div>`;
+function autoFit(){document.querySelectorAll("#statBody .hero .big,#statBody .wd b,#statBody .wd small,#statBody .exs b,#statBody .hero .g b,#statBody .kpi .v").forEach(el=>{el.style.fontSize="";let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&f>10){f-=1;el.style.fontSize=f+"px"}})}
+addEventListener("resize",()=>autoFit());
 function renderStats(){
   const BL=statBranches(),AB=Object.fromEntries(BL.map(b=>[b,reportsFor(b)])),grpMode=BL.length>1,NB=BL.length;
   $("grpBar").classList.toggle("hidden",!isOwner());if(isOwner())fillGrpBranch();
@@ -915,6 +922,7 @@ function renderStats(){
   lastStat={BL,AB,days,probs};
   if(monthOnly())h+=`<div class="submitbar" style="padding-top:4px"><button class="btn" id="pdfBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg><span>Generate report PDF</span></button></div><p class="hint" style="margin-top:10px">Monthly report for the accountant: daily lunch, dinner, eat-in, takeout, delivery, cashless, food and non-food cost${BL.length>1?", one page per branch":""}.</p>`;
   $("statBody").innerHTML=h;
+  autoFit();
   if(multi&&window.Chart){
     const bk=longR?(x=>x.slice(0,7)):(x=>x),keys=[...new Set(days.map(bk))];
     const lab=keys.map(k=>longR?dObj(k+"-01").toLocaleDateString("en-GB",{month:"short",year:"2-digit"}):(()=>{const o=dObj(k);return o.getDate()+"/"+(o.getMonth()+1)})());
