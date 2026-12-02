@@ -266,8 +266,8 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
     </div>
 
     <div class="card sec" style="--c:#C2610C;--ct:#FDF1E6"><div class="card-h"><h3><span class="sn">4</span><svg class="si" viewBox="0 0 24 24"><path d="M12 3v18M4 8h6M4 16h6M14 8h6M14 16h6"/></svg>Sales type</h3><span id="typeFlag"></span></div>
-      <div class="row"><span class="k">Eat-in<small id="eiNote">Without delivery</small></span><label class="in"><span>¥</span><input data-k="eatin" inputmode="numeric" placeholder="0"></label></div>
-      <div class="row"><span class="k">Takeout<small id="toNote">Without delivery</small></span><label class="in"><span>¥</span><input data-k="takeout" inputmode="numeric" placeholder="0"></label></div>
+      <div class="row"><span class="k">Eat-in</span><label class="in"><span>¥</span><input data-k="eatin" inputmode="numeric" placeholder="0"></label></div>
+      <div class="row"><span class="k">Takeout<small id="toNote">Including delivery</small></span><label class="in"><span>¥</span><input data-k="takeout" inputmode="numeric" placeholder="0"></label></div>
       <div class="row" id="typeDelRow"><span class="k">Delivery<small>From the Delivery section</small></span><span class="v" id="typeDel">¥0</span></div>
       <div class="row sum"><span class="k">Total</span><span class="v" id="typeTotal">¥0</span></div>
     </div>
@@ -434,13 +434,14 @@ function calcForm(f,branch){
   const F=k=>num(f.f[k]),t={},BR=BRANCHES[branch||(session&&session.branch)]||{};
   t.delIn=BR.delIn!==false; // false: delivery is NOT rung into the register, so it is added on top
   t.lunch=F("lunch");t.dinner=F("dinner");t.regSales=t.lunch+t.dinner;
-  t.eatin=F("eatin");t.takeout=F("takeout");
+  t.eatin=F("eatin");t.takeoutIn=F("takeout");
   t.cl={};CASHLESS.forEach(([k])=>t.cl[k]=num((f.cl[k]||{}).a));
   t.clCount=CASHLESS.reduce((s,[k])=>s+num((f.cl[k]||{}).c),0);
   t.cashless=Object.values(t.cl).reduce((a,b)=>a+b,0);
   t.del={};DELIVERY.forEach(([k])=>t.del[k]=num((f.del[k]||{}).d));
   t.delivery=Object.values(t.del).reduce((a,b)=>a+b,0);
-  t.type=t.eatin+t.takeout+(t.delIn?t.delivery:0);t.typeOk=t.type===t.regSales; // delivery is its own sales type, not inside takeout
+  t.takeout=t.delIn?t.takeoutIn-t.delivery:t.takeoutIn; // AEON/OBC: register takeout includes delivery (user, 2026-12-02)
+  t.type=t.eatin+t.takeout+(t.delIn?t.delivery:0);t.typeOk=t.type===t.regSales&&t.takeout>=0; // = eat-in + takeout (incl. delivery)
   t.sales=t.regSales;t.delInAmt=t.delIn?t.delivery:0; // delivery is never added; at delIn:false branches it is record only
   t.food=f.food.reduce((s,r)=>s+num(r.a),0);t.other=f.other.reduce((s,r)=>s+num(r.a),0);
   t.coupon=F("coupon")*500;t.discount=t.coupon+F("pctDiscount");
@@ -566,7 +567,7 @@ function lines(kind){
 }
 function openDate(date){
   const all=reports(),r=all[date];
-  cur={date,form:r?JSON.parse(JSON.stringify(r.form)):blankForm(),submittedAt:r?r.submittedAt:null,dirty:false};
+  cur={date,form:r?JSON.parse(JSON.stringify(r.form)):blankForm(),submittedAt:r?r.submittedAt:null,dirty:false,dateOk:!!r};
   if(!cur.form.food.length)cur.form.food.push({n:"",a:""});if(!cur.form.other.length)cur.form.other.push({n:"",a:""});
   $("date").value=date;
   document.querySelectorAll("#vToday [data-k]").forEach(e=>e.value=fmt(cur.form.f[e.dataset.k]));
@@ -580,7 +581,7 @@ function openDate(date){
 function render(){
   const t=calcForm(cur.form),all=reports(),d=dep();
   const tillY=monthBefore(all,cur.date,"sales"),delM=monthBefore(all,cur.date,"delivery")+t.delivery;
-  $("salesE").textContent=yen(t.sales);$("delNote").classList.toggle("hidden",t.delIn);$("typeTotal").textContent=yen(t.type);$("typeDelRow").classList.toggle("hidden",!t.delIn);$("toNote").classList.toggle("hidden",!t.delIn);$("eiNote").classList.toggle("hidden",!t.delIn);$("typeDel").textContent=yen(t.delivery);
+  $("salesE").textContent=yen(t.sales);$("delNote").classList.toggle("hidden",t.delIn);$("typeTotal").textContent=yen(t.type);$("typeDelRow").classList.add("hidden");$("toNote").classList.toggle("hidden",!t.delIn);$("typeDel").textContent=yen(t.delivery);
   $("clTotal").textContent=yen(t.cashless);$("clCount").textContent=t.clCount;
   $("foodTotal").textContent=yen(t.food);$("otherTotal").textContent=yen(t.other);$("foodHdr").textContent=yen(t.food);$("otherHdr").textContent=yen(t.other);
   $("delDay").textContent=yen(t.delivery);$("delMonth").textContent=yen(delM);$("couponAmt").textContent=yen(t.coupon)+" off";
@@ -596,9 +597,9 @@ function render(){
     $("hExp").textContent=yen(t.counted===null?R.expected:t.counted);$("rB").textContent=t.counted===null?"—":yen(t.counted);$("regHdr").textContent="";
     const ld=Object.keys(all).filter(x=>x<cur.date&&all[x].totals.bankDeposit).sort().pop();$("lastDep").textContent=ld?`${yen(all[ld].totals.bankDeposit)} · ${dObj(ld).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} (${Math.round((dObj(cur.date)-dObj(ld))/864e5)} days ago)`:"None yet";}
   $("cashCard").classList.toggle("hidden",!d);let sn=0;document.querySelectorAll("#vToday .card.sec").forEach(c=>{const b=c.querySelector(".sn");if(c.classList.contains("hidden")||b.querySelector("svg"))return;b.textContent=++sn});
-  $("typeFlag").innerHTML=(t.type||t.regSales)?`<span class="badge ${t.typeOk?"ok":"bad"}">${t.typeOk?I.check+"Matches":I.alert+"Off "+yen(t.type-t.regSales)}</span>`:"";
+  $("typeFlag").innerHTML=(t.type||t.regSales)?`<span class="badge ${t.typeOk?"ok":"bad"}">${t.typeOk?I.check+"Matches":I.alert+(t.takeout<0?"Takeout < delivery":"Off "+yen(t.type-t.regSales))}</span>`:"";
   const C=[];
-  C.push(t.sales?{s:t.typeOk?"ok":"bad",t:t.delIn?"Eat-in + takeout + delivery = total sales":"Eat-in + takeout = total sales",d:t.typeOk?yen(t.regSales):`${yen(t.type)} vs ${yen(t.regSales)}`}:{s:"neutral",t:"Enter today's sales",d:"Lunch and dinner"});
+  C.push(t.sales?{s:t.typeOk?"ok":"bad",t:"Eat-in + takeout = total sales",d:t.typeOk?yen(t.regSales):t.takeout<0?"Takeout must include delivery":`${yen(t.eatin+t.takeoutIn)} vs ${yen(t.regSales)}`}:{s:"neutral",t:"Enter today's sales",d:"Lunch and dinner"});
   if(d)C.push(!t.deposit&&!t.sales?{s:"neutral",t:"Cash deposit",d:"Enter the AEON deposit"}:{s:t.gap===0?"ok":"bad",t:t.gap===0?"Deposit matches expected cash":`Cash ${t.gap>0?"over":"short"} by ${yen(Math.abs(t.gap))}`,d:`Deposited ${yen(t.deposit)} · expected ${yen(t.expected)}`});
   else C.push(R.gap===null?{s:"neutral",t:"Count the register cash",d:`Should be ${yen(R.expected)}`}:{s:R.gap===0?"ok":"bad",t:R.gap===0?"Register cash matches":`Register ${R.gap>0?"over":"short"} by ${yen(Math.abs(R.gap))}`,d:`Counted ${yen(t.counted)} · should be ${yen(R.expected)}`});
   $("checks").innerHTML=C.map(c=>`<div class="check"><div class="dot ${c.s}">${c.s==="ok"?I.check:c.s==="bad"?I.alert:I.info}</div><div><b>${c.t}</b><span>${c.d}</span></div></div>`).join("");
@@ -620,9 +621,17 @@ document.addEventListener("input",e=>{
   cur.dirty=true;render();
 });
 document.addEventListener("focusout",e=>{const el=e.target;if(el.matches("input[inputmode=numeric]")&&el.value)el.value=fmt(el.value)});
-$("date").addEventListener("change",e=>{if(e.target.value)openDate(e.target.value)});
+$("date").addEventListener("change",e=>{if(e.target.value){openDate(e.target.value);cur.dateOk=true}});
+// a new report always starts by choosing which business day it is for
+function askDate(){const td=bizDay(),yd=addDays(td,-1),L=d=>dObj(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+  $("sheet").innerHTML=`<div class="grab"></div><h3>Which day is this report for?</h3><div class="btns" style="flex-direction:column"><button class="btn" data-pick="${td}">Today · ${L(td)}</button><button class="btn sec" data-pick="${yd}">Yesterday · ${L(yd)}</button></div><div class="btns"><label class="in" style="flex:1;background:#fff;border-radius:12px;padding:10px 12px"><input type="date" id="pickOther" max="${td}" style="width:100%"></label><button class="btn sec" style="width:auto" id="pickGo">Other day</button></div>`;
+  $("sheetBg").classList.add("open");}
+function chooseDate(d){if(!d||d>bizDay())return toast("Choose a date up to today");$("sheetBg").classList.remove("open");
+  if(reports()[d]){openDate(d);toast("This day already has a report · you are editing it",3500)}else{cur.date=d;$("date").value=d;render()}
+  cur.dateOk=true;}
+$("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(b)chooseDate(b.dataset.pick);if(e.target.closest("#pickGo"))chooseDate($("pickOther").value)});
 $("backToday").onclick=()=>openDate(bizDay());
-$("startEntry").onclick=()=>{const fs=fields();focusField(fs.find(i=>!i.value)||fs[0])};
+$("startEntry").onclick=()=>{if(!cur.dateOk){askDate();return}const fs=fields();focusField(fs.find(i=>!i.value)||fs[0])};
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.add){cur.form[b.dataset.add].push({n:"",a:""});lines(b.dataset.add);markEnter();render();const ins=$(b.dataset.add+"Group").querySelectorAll("input[data-f=n]");ins[ins.length-1].focus();}
@@ -633,7 +642,9 @@ $("btnSubmit").onclick=()=>{
   const t=calcForm(cur.form);
   if(!t.sales){toast("Enter lunch and dinner sales first");return}
   if(cur.date>bizDay()){toast("Can't submit a future date");return}
-  if(!t.typeOk){const fix=t.regSales-t.takeout-(t.delIn?t.delivery:0);toast(t.delIn?`Eat-in + takeout + delivery must equal total sales ${yen(t.regSales)}. Eat-in should be ${yen(fix)} (without delivery)`:`Eat-in + takeout must equal total sales ${yen(t.regSales)}. Eat-in should be ${yen(fix)}`,6000);focusField(document.querySelector('[data-k=eatin]'));return}
+  if(t.delIn&&t.takeout<0){toast(`Takeout must include delivery (${yen(t.delivery)}). Takeout is only ${yen(t.takeoutIn)}`,6000);focusField(document.querySelector('[data-k=takeout]'));return}
+  if(!t.typeOk){toast(`Eat-in + takeout must equal total sales ${yen(t.regSales)}. Eat-in should be ${yen(t.regSales-t.takeoutIn)}`,6000);focusField(document.querySelector('[data-k=eatin]'));return}
+  if(!cur.dateOk){askDate();return}
   const all=reports(),form=JSON.parse(JSON.stringify(cur.form));
   form.food=form.food.filter(r=>r.n||num(r.a));form.other=form.other.filter(r=>r.n||num(r.a));
   const now=new Date().toISOString();
@@ -683,7 +694,7 @@ function finish(){document.activeElement&&document.activeElement.blur();hideKbar
 function hideKbar(){$("kbar").classList.remove("on");document.querySelectorAll(".row.active").forEach(r=>r.classList.remove("active"))}
 $("knext").addEventListener("mousedown",e=>e.preventDefault());$("kprev").addEventListener("mousedown",e=>e.preventDefault());
 $("knext").onclick=()=>go(1);$("kprev").onclick=()=>go(-1);$("kdone").onclick=()=>{document.activeElement&&document.activeElement.blur();hideKbar()};
-document.addEventListener("focusin",e=>{const el=e.target;if(el.matches("#vToday input:not([type=date])")){clearTimeout(kTimer);showKbar(el)}});
+document.addEventListener("focusin",e=>{const el=e.target;if(el.matches("#vToday input:not([type=date])")){if(!cur.dateOk&&!cur.submittedAt){el.blur();askDate();return}clearTimeout(kTimer);showKbar(el)}});
 document.addEventListener("focusout",e=>{if(e.target.matches("#vToday input")){kTimer=setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("#vToday input:not([type=date])"))hideKbar()},120)}});
 document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.line&&e.target.dataset.f==="n"&&document.activeElement===e.target)showKbar(e.target)});
 document.addEventListener("keydown",e=>{const el=e.target;if(e.key==="Enter"&&el.matches("#vToday input:not([type=date])")){e.preventDefault();go(1)}});
@@ -810,7 +821,7 @@ function renderStats(){
     if(!r){if(x!==today&&x>firstD)add(x,"Report missing","Submit this day's report");continue}
     const t=r.totals,f=r.form.f;
     if(t.lunch+t.dinner===0)add(x,"No sales entered","Enter lunch and dinner");
-    if(!t.typeOk)add(x,`${t.delIn?"Eat-in + takeout + delivery":"Eat-in + takeout"} off by ${yen(t.type-t.regSales)}`,"Correct eat-in, takeout or delivery");
+    if(!t.typeOk)add(x,`Eat-in + takeout off by ${yen(t.type-t.regSales)}`,t.delIn?"Takeout must include delivery":"Correct eat-in or takeout");
     if(r.hist)continue;
     const clc=CASHLESS.filter(([k])=>num((r.form.cl[k]||{}).a)&&!num((r.form.cl[k]||{}).c)).map(([,l])=>l);
     if(clc.length)add(x,`Cashless count missing: ${clc.join(", ")}`,"Enter the number of payments");
@@ -926,7 +937,7 @@ async function makeMonthPdf(btn){
       const body=all.map(([b,{T}])=>{for(const k in G)G[k]+=T[k];return [BRANCHES[b].name,T.n+"/"+days.length,pN(T.lunch),pN(T.dinner),{content:pN(T.sales),styles:{fontStyle:"bold"}},pN(T.eatin),pN(T.takeout),pN(T.delivery),pN(T.cashless),pN(T.cash),pN(T.food),pN(T.other),pN(T.dep)]});
       y=tbl(y,["Branch","Reports","Lunch","Dinner","Total sales","Eat-in","Takeout","Delivery","Cashless","Cash","Food cost","Non-food","Deposits"],body,foot(G,"Group total"),{columnStyles:{0:{halign:"left",cellWidth:42},1:{halign:"center"}}});
       doc.setFontSize(8);doc.setTextColor(...mut);
-      const notes=["Deposits: AEON deposits for AEON/OBC branches, bank deposits (furikomi) for Non AEON branches.","AEON/OBC: eat-in + takeout + delivery = total sales (delivery is not inside takeout). Non AEON: eat-in + takeout = total sales; delivery is recorded only."];
+      const notes=["Deposits: AEON deposits for AEON/OBC branches, bank deposits (furikomi) for Non AEON branches.","AEON/OBC: eat-in + takeout + delivery = total sales (takeout column shown without delivery; the register takeout includes it). Non AEON: eat-in + takeout = total sales; delivery is recorded only."];
       notes.forEach((n,i)=>doc.text(n,M,y+6+i*4.2));
       const fc=G.sales?(G.food/G.sales*100).toFixed(1):"0.0";doc.setTextColor(...ink);doc.setFont("helvetica","bold");doc.setFontSize(10);
       doc.text(`Total sales ${pY(G.sales)}   ·   Food cost ${pY(G.food)} (${fc}%)   ·   Non-food ${pY(G.other)}`,M,y+18);doc.setFont("helvetica","normal");}
@@ -938,7 +949,7 @@ async function makeMonthPdf(btn){
       doc.setFontSize(8.5);const chk=bp.length?doc.splitTextToSize(`Data check: ${bp.length} item${bp.length>1?"s":""} to confirm: `+bp.slice(0,20).map(p=>`${fmtD(p[0],{day:"numeric",month:"short"})} ${p[1].replace(/−/g,"-")}`).join("; ")+(bp.length>20?` (+${bp.length-20} more)`:"")+".",W-2*M):["Data check: all daily reports are complete and balanced."];
       if(y+16+chk.length*3.8>199){doc.addPage();y=8}
       doc.setFontSize(7.6);doc.setTextColor(...mut);
-      doc.text(dep?"* Delivery is its own sales type, not inside takeout: eat-in + takeout + delivery = total sales. Cash = total sales - cashless - delivery.":"† Delivery is recorded only and is NOT included in total sales. Cash = total sales - cashless.",M,y+4.2);
+      doc.text(dep?"* Takeout is shown without delivery (the register takeout includes it): eat-in + takeout + delivery = total sales. Cash = total sales - cashless - delivery.":"† Delivery is recorded only and is NOT included in total sales. Cash = total sales - cashless.",M,y+4.2);
       const fcp=T.sales?(T.food/T.sales*100).toFixed(1):"0.0",ncp=T.sales?(T.other/T.sales*100).toFixed(1):"0.0";
       doc.setTextColor(...ink);doc.setFontSize(9.5);doc.setFont("helvetica","bold");
       doc.text(`Total sales ${pY(T.sales)}   ·   Food cost ${pY(T.food)} (${fcp}%)   ·   Non-food ${pY(T.other)} (${ncp}%)   ·   Daily average ${pY(T.n?T.sales/T.n:0)}`,M,y+9.8);
