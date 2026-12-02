@@ -657,6 +657,9 @@ function render(){
 document.addEventListener("input",e=>{
   const el=e.target,ds=el.dataset;if(!el.closest("#vToday")||el.id==="date")return;
   const f=cur.form;
+  if(ds.cl&&ds.f==="c"){const o=(f.cl[ds.cl]??={}),a=document.querySelector(`[data-cl="${ds.cl}"][data-f="a"]`),zero=el.value.trim()!==""&&num(el.value)===0;
+    if(zero&&blank(o.a)){o.a="0";o.auto=1;a.value="0"}else if(!zero&&o.auto&&num(o.a)===0){o.a="";delete o.auto;a.value=""}} // count 0 → amount 0
+  if(ds.cl&&ds.f==="a")delete (f.cl[ds.cl]??={}).auto;
   if(ds.k)f.f[ds.k]=el.value;else if(ds.cl)(f.cl[ds.cl]??={})[ds.f]=el.value;else if(ds.del)(f.del[ds.del]??={})[ds.f]=el.value;else if(ds.line)f[ds.line][+ds.i][ds.f]=el.value;else return;
   cur.dirty=true;render();
 });
@@ -725,6 +728,8 @@ if(window.visualViewport){visualViewport.addEventListener("resize",placeKbar);vi
 function go(step){
   const fs=fields(),el=document.activeElement,i=fs.indexOf(el);
   if(i<0)return;
+  // cashless count 0: amount is already 0, jump to the next payment type
+  if(step>0&&el.dataset.cl&&el.dataset.f==="c"&&el.value.trim()!==""&&!num(el.value))return focusField(fs[i+2]);
   // the name of an expense row with nothing typed: skip the whole section
   if(step>0&&el.dataset.line&&el.dataset.f==="n"&&!el.value){const sib=fs.filter(x=>x.dataset.line===el.dataset.line);const last=fs.indexOf(sib[sib.length-1]);return focusField(fs[last+1])}
   // finished an expense row: open a new empty row (leave its name blank and tap Next to move on)
