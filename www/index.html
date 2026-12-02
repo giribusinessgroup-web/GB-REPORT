@@ -72,6 +72,8 @@ body.native{--top:env(safe-area-inset-top)}
 .pill{display:inline-flex;align-items:center;gap:4px;margin-top:4px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
 .pill.ok{background:#E3F3E9;color:#1E7B46}.pill.no{background:#EEECE9;color:#8A8178}.pill.bad{background:#FBE3E3;color:#B42318}
 .bhead{padding:9px 16px 7px;background:#F7F5F2;border-top:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+.spill{flex:none;border-radius:8px;padding:6px 10px;font-weight:700;font-size:14px;white-space:nowrap;color:#fff}.spill.ok{background:#1E8E4E}.spill.no{background:#B42318}
+.sst.no b{color:#B42318}
 .dpill{flex:none;background:#1E8E4E;color:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:15px;white-space:nowrap}
 .card{background:var(--card);border-radius:16px;margin:0 16px 12px;box-shadow:0 1px 2px rgba(22,19,15,.04),0 0 0 1px rgba(22,19,15,.03)}
 .card-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
@@ -789,8 +791,9 @@ function renderStats(){
   const P=v=>sales?` <span style="color:var(--muted);font-weight:500;font-size:12px">${(v/sales*100).toFixed(1)}%</span>`:"";
   const clCnt=k=>rs.reduce((s,r)=>s+num(((r.form.cl||{})[k]||{}).c),0);
   let h="";
-  if(isOwner()&&OWN){const L=Object.values(OWN).flatMap(o=>Object.values(o)).filter(r=>r.submittedAt).sort((a,b)=>a.submittedAt<b.submittedAt?1:-1).slice(0,5);
-    if(L.length)h+=sec("#1E8E4E","#E8F4EC","Latest submitted","Tap to open",L.map(r=>{const at=new Date(r.submittedAt);return `<div class="hrow" data-fix="${r.date}" data-fb="${r.branch}"><div class="mid"><b>${esc(BRANCHES[r.branch].name)}</b><span>Sent ${at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})} ${at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span></div><span class="dpill">${fmtD(r.date,{weekday:"short",day:"numeric",month:"short"})}</span><span class="chev">›</span></div>`}).join(""));}
+  if(isOwner()&&OWN){const sd=days[days.length-1],SL=Object.keys(BRANCHES),sub=SL.filter(b=>OWN[b]&&OWN[b][sd]).length,fd=fmtD(sd,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+    h+=sec(sub===SL.length?"#1E8E4E":"#B42318",sub===SL.length?"#E8F4EC":"#FBEDED","Submission status",`${sub} of ${SL.length} · ${fmtD(sd,{day:"numeric",month:"short"})}`,SL.map(b=>{const r=OWN[b]&&OWN[b][sd],at=r&&r.submittedAt?new Date(r.submittedAt):null;
+      return `<div class="hrow sst ${r?"ok":"no"}" data-fix="${sd}" data-fb="${b}"><div class="mid"><b>${esc(BRANCHES[b].name)}</b><span>${r?(at?"Sent "+at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Submitted"):"No report yet"}</span></div><span class="spill ${r?"ok":"no"}">${r?"✓ "+fd:"✕ Not submitted"}</span></div>`}).join(""));}
   const multi=days.length>1;
   const sumRow=(k,v,ok)=>`<div class="row sum ${ok===true?"good":ok===false?"wrong":""}"><span class="k">${k}</span><span class="v">${v}</span></div>`;
   const chart=id=>multi?`<div class="chartbox"><canvas id="${id}"></canvas></div>`:"";
