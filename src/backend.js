@@ -1,8 +1,9 @@
-// Firebase backend for GB Report App: auth (email/password) + Firestore reports.
+// GB Report App backend: Firebase sign-in + Firestore, exposed as window.GB.
+// Login IDs (otaru, teine, ..., owner) become emails at LOGIN_DOMAIN, so nobody needs a real email address.
 import { initializeApp, deleteApp } from "firebase/app";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, setPersistence, browserLocalPersistence } from "firebase/auth";
-import { getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs, onSnapshot, deleteDoc } from "firebase/firestore";
-import { firebaseConfig, OWNER_EMAILS } from "./firebase-config.js";
+import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, onSnapshot } from "firebase/firestore";
+import { firebaseConfig, LOGIN_DOMAIN } from "./firebase-config.js";
 
 const configured = !!(firebaseConfig && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("REPLACE"));
 let app, auth, fs;
@@ -10,50 +11,40 @@ if (configured) {
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
   setPersistence(auth, browserLocalPersistence).catch(() => {});
-  fs = getFirestore(app);
+  try { fs = initializeFirestore(app, { localCache: persistentLocalCache() }); } catch { fs = initializeFirestore(app, {}); }
 }
-const owners = (OWNER_EMAILS || []).map(e => e.toLowerCase());
+const emailFor = id => String(id).trim().toLowerCase() + "@" + LOGIN_DOMAIN;
+const idOf = email => String(email || "").toLowerCase().endsWith("@" + LOGIN_DOMAIN) ? email.toLowerCase().split("@")[0] : null;
+const clean = d => JSON.parse(JSON.stringify(d)); // Firestore rejects undefined values
 
-let profile = null; // {uid, email, role:'owner'|'manager', branch, name}
-
-async function loadProfile(u) {
-  if (!u) return null;
-  const email = (u.email || "").toLowerCase();
-  if (owners.includes(email)) return { uid: u.uid, email, role: "owner", branch: null, name: "Owner" };
-  const s = await getDoc(doc(fs, "users", u.uid));
-  if (!s.exists()) return { uid: u.uid, email, role: "none" };
-  const d = s.data();
-  return { uid: u.uid, email, role: d.role || "manager", branch: d.branch || null, name: d.name || "" };
+const wrapSnap = s => ({
+  docs: s.docs.map(d => ({ id: d.id, exists: true, data: () => d.data() })),
+  size: s.size, empty: s.empty,
+  metadata: { fromCache: s.metadata.fromCache, hasPendingWrites: s.metadata.hasPendingWrites }
+});
+function q(coll, cons) {
+  return {
+    where: (f, op, v) => q(coll, [...cons, where(f, op, v)]),
+    get: async () => wrapSnap(await getDocs(query(coll, ...cons))),
+    onSnapshot: (next, err) => onSnapshot(query(coll, ...cons), s => next(wrapSnap(s)), e => err && err({ code: e.code || "unavailable", message: e.message }))
+  };
 }
+// Same small API the app already uses: doc(path).set/get/delete, collection(name).where().get()/onSnapshot()
+const db = configured ? {
+  doc: p => { const r = doc(fs, p); return { set: d => setDoc(r, clean(d)), get: async () => { const s = await getDoc(r); return { exists: s.exists(), data: () => s.data() }; }, delete: () => deleteDoc(r) }; },
+  collection: n => q(collection(fs, n), [])
+} : null;
 
 window.GB = {
-  configured,
-  onAuth(cb) {
-    if (!configured) { cb(null); return; }
-    onAuthStateChanged(auth, async u => { try { profile = await loadProfile(u); } catch (e) { profile = u ? { uid: u.uid, email: u.email, role: "none" } : null; } cb(profile); });
-  },
-  signIn: (email, pw) => signInWithEmailAndPassword(auth, email.trim(), pw),
+  configured, db, LOGIN_DOMAIN,
+  onAuth(cb) { if (!configured) { cb(null); return; } onAuthStateChanged(auth, u => cb(u ? { uid: u.uid, id: idOf(u.email) } : null)); },
+  signIn: (id, pw) => signInWithEmailAndPassword(auth, emailFor(id), pw),
   signOut: () => signOut(auth),
-  store: {
-    async get(id) { const s = await getDoc(doc(fs, "reports", id)); return s.exists() ? s.data() : null; },
-    async set(id, data) { await setDoc(doc(fs, "reports", id), data); },
-    async byBranch(b) { const q = await getDocs(query(collection(fs, "reports"), where("branchId", "==", b))); return q.docs.map(d => d.data()); },
-    async byDate(d) { const q = await getDocs(query(collection(fs, "reports"), where("date", "==", d))); return q.docs.map(d => d.data()); },
-    watchDate(d, next, err) { return onSnapshot(query(collection(fs, "reports"), where("date", "==", d)), s => next(s.docs.map(x => x.data()), s.metadata.fromCache), err); }
-  },
-  managers: {
-    async list() { const q = await getDocs(collection(fs, "users")); return q.docs.map(d => ({ uid: d.id, ...d.data() })); },
-    // Creates the login on a second app instance so the owner stays signed in.
-    async add(email, pw, branch, name) {
-      const tmp = initializeApp(firebaseConfig, "add-" + Date.now());
-      try {
-        const cred = await createUserWithEmailAndPassword(getAuth(tmp), email.trim(), pw);
-        await setDoc(doc(fs, "users", cred.user.uid), { email: email.trim().toLowerCase(), branch, name: name || "", role: "manager" });
-        await signOut(getAuth(tmp));
-      } finally { await deleteApp(tmp); }
-    },
-    async setBranch(uid, branch) { await setDoc(doc(fs, "users", uid), { branch }, { merge: true }); },
-    async remove(uid) { await deleteDoc(doc(fs, "users", uid)); } // removes access; the login itself can be deleted in Firebase console
+  // Owner creates a branch login on a second app instance, so the owner stays signed in.
+  async createLogin(id, pw) {
+    const tmp = initializeApp(firebaseConfig, "add-" + Date.now());
+    try { const a = getAuth(tmp); await createUserWithEmailAndPassword(a, emailFor(id), pw); await signOut(a); }
+    finally { await deleteApp(tmp); }
   }
 };
 window.dispatchEvent(new Event("gb-ready"));

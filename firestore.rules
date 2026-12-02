@@ -1,21 +1,23 @@
 rules_version = '2';
+// GB Report App. Login IDs are <id>@gb-report.example.com (see src/firebase-config.js).
+// owner  -> reads and corrects every branch
+// otaru, teine, ... -> read and write only their own branch's reports
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Replace with the owner's login email (same as OWNER_EMAILS in src/firebase-config.js).
-    function isOwner() { return request.auth != null && request.auth.token.email == 'REPLACE_WITH_OWNER_EMAIL'; }
-    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
-    function isManager() { return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function signedIn() { return request.auth != null && request.auth.token.email is string; }
+    function loginId() { return request.auth.token.email.split('@')[0]; }
+    function ours() { return request.auth.token.email.matches('^[a-z]+@gb-report[.]example[.]com$'); }
+    function isOwner() { return signedIn() && ours() && loginId() == 'owner'; }
+    function isBranch(b) { return signedIn() && ours() && loginId() == b && b in ['otaru','teine','ishikari','kushiro','batachi','shinhassamu','iwamizawa','surya']; }
 
-    match /users/{uid} {
-      allow read: if isOwner() || (request.auth != null && request.auth.uid == uid);
-      allow write: if isOwner();
-    }
-    match /reports/{id} {
-      // Owner sees and edits everything. A manager only reads/writes their own branch.
-      allow get: if isOwner() || (isManager() && id.matches(me().branch + '_.*'));
-      allow list: if isOwner() || (isManager() && resource.data.branchId == me().branch);
-      allow create, update: if isOwner() || (isManager() && request.resource.data.branchId == me().branch && id == me().branch + '_' + request.resource.data.date);
+    match /mreports/{id} {
+      allow read: if isOwner() || (resource != null && isBranch(resource.data.branch));
+      allow create, update: if isOwner()
+        || (isBranch(request.resource.data.branch)
+            && id == request.resource.data.branch + '_' + request.resource.data.date
+            && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'));
       allow delete: if isOwner();
     }
+    match /{document=**} { allow read, write: if false; }
   }
 }
