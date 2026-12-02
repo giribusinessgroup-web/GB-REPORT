@@ -336,7 +336,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
     </div>
 
     <div class="card sec" style="--c:#7A4BC2;--ct:#F3EEFB"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Discounts</h3></div>
-      <div class="row"><span class="k">¥500 coupon cards<small id="couponAmt">¥0 off</small></span><label class="in cnt"><input data-k="coupon" inputmode="numeric" placeholder="0"></label><span style="color:var(--muted);font-size:13px">cards</span></div>
+      <div class="row"><span class="k">¥500 coupon cards<small>Number of cards × ¥500</small></span><label class="in cnt"><input data-k="coupon" inputmode="numeric" placeholder="0"></label><span style="color:var(--muted);font-size:13px">cards</span><span class="v" id="couponAmt" style="min-width:86px;text-align:right;font-weight:700">¥0</span></div>
       <div class="row"><span class="k">% discount<small>Amount only</small></span><label class="in"><span>¥</span><input data-k="pctDiscount" inputmode="numeric" placeholder="0"></label></div>
     </div>
 
@@ -613,7 +613,7 @@ function render(){
   $("salesE").textContent=yen(t.sales);$("delNote").classList.toggle("hidden",t.delIn);$("typeTotal").textContent=yen(t.type);$("typeDelRow").classList.add("hidden");$("toNote").classList.toggle("hidden",!t.delIn);$("typeDel").textContent=yen(t.delivery);
   $("clTotal").textContent=yen(t.cashless);$("clCount").textContent=t.clCount;
   $("foodTotal").textContent=yen(t.food);$("otherTotal").textContent=yen(t.other);$("foodHdr").textContent=yen(t.food);$("otherHdr").textContent=yen(t.other);
-  $("delDay").textContent=yen(t.delivery);$("delMonth").textContent=yen(delM);$("couponAmt").textContent=yen(t.coupon)+" off";
+  $("delDay").textContent=yen(t.delivery);$("delMonth").textContent=yen(delM);$("couponAmt").textContent=yen(t.coupon);
   $("expected").textContent=yen(t.expected);$("gap").textContent=yen(t.gap);$("gap").style.color=t.gap===0?"var(--ok)":"var(--bad)";
   $("tillY").textContent=yen(tillY);$("tillToday").textContent=yen(tillY+t.sales);
   $("hSales").textContent=yen(t.sales);$("hCl").textContent=yen(t.cashless);$("hDel").textContent=yen(t.delivery);$("hExp").textContent=yen(t.expected);
