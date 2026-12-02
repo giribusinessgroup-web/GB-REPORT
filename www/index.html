@@ -121,6 +121,7 @@ body.native{--top:env(safe-area-inset-top)}
 #vToday>.datebar:first-child{justify-content:flex-end;margin-bottom:8px}
 .appbar .dbox{flex:none;padding:7px 11px;gap:7px;border-radius:10px;max-width:56%}.appbar .dbox .ic{width:18px;height:18px}.appbar .dbox small{font-size:10px}.appbar .dbox b{font-size:15px;white-space:nowrap}
 .dbox{flex:1;display:flex;align-items:center;gap:10px;border:none;border-radius:12px;padding:12px 14px;font:inherit;text-align:left;cursor:pointer;color:#fff;transition:background .2s}
+.dbox.own{background:#B42318}
 .dbox.need{background:#B42318;box-shadow:0 4px 14px rgba(180,35,24,.3)}.dbox.set{background:#1E8E4E}
 .dbox .ic{width:24px;height:24px;stroke:#fff}
 .dbox .dt{flex:1;display:flex;flex-direction:column;min-width:0}.dbox small{font-size:12px;font-weight:600;opacity:.9}.dbox b{font-size:20px;font-weight:700;letter-spacing:-.2px}
@@ -268,7 +269,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
   </div>
 
   <!-- APP BAR -->
-  <div class="appbar" id="appbar"><img src="logo.png" alt=""><div class="tt"><b id="abTitle">Today</b><span id="abSub">—</span></div><span id="abBadge"></span><button class="dbox need" id="dateBox"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="dt"><small id="dateCap">Choose report date</small><b id="dateTxt"></b></span></button></div>
+  <div class="appbar" id="appbar"><img src="logo.png" alt=""><div class="tt"><b id="abTitle">Today</b><span id="abSub">—</span></div><span id="abBadge"></span><button class="dbox own hidden" id="ownDate"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="dt"><small id="ownCap">Viewing</small><b id="ownTxt"></b></span></button><button class="dbox need" id="dateBox"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="dt"><small id="dateCap">Choose report date</small><b id="dateTxt"></b></span></button></div>
 
   <!-- TODAY -->
   <div class="view" id="vToday">
@@ -691,6 +692,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.tab)tab(b.dataset.tab);
 });
 $("dateBox").onclick=()=>askDate();
+$("ownDate").onclick=()=>{$("vStats").scrollTo({top:0,behavior:"smooth"})};
 $("btnEdit").onclick=()=>{cur.editing=true;render();toast("Edit the mistakes, then tap Submit corrected report",3500);const fs=fields();if(fs[0])focusField(fs[0])};
 $("btnSubmit").onclick=()=>{
   if(cur.submittedAt&&!cur.dirty&&!cur.editing){toast("Already submitted · tap Edit mistakes to change");return}
@@ -811,6 +813,7 @@ function renderStats(){
   $("mFrom").value=days[0].slice(0,7);$("mTo").value=days[days.length-1].slice(0,7);$("mFrom").min=$("mTo").min=HIST_START.slice(0,7);$("mFrom").max=$("mTo").max=today.slice(0,7);
   $("demoNote").classList.toggle("hidden",!rs.some(r=>r.demo));
   $("statDateBig").textContent=days.length===1?fmtD(days[0],{weekday:"short",day:"numeric",month:"short",year:"numeric"}):`${fmtD(days[0],{day:"numeric",month:"short",year:"numeric"})} – ${fmtD(days[days.length-1],{day:"numeric",month:"short",year:"numeric"})}`;
+  if(isOwner()){const one=days.length===1,a=days[0],z=days[days.length-1],sameY=a.slice(0,4)===z.slice(0,4);$("ownTxt").textContent=one?fmtD(a,{weekday:"short",day:"numeric",month:"short",year:"numeric"}):`${fmtD(a,{day:"numeric",month:"short",...(sameY?{}:{year:"numeric"})})} – ${fmtD(z,{day:"numeric",month:"short",year:"numeric"})}`;$("ownCap").textContent="Viewing · "+(grpB?SHORT[grpB]:grp==="T"?"All branches":grp==="B"?"AEON/OBC":"Non AEON")}
   $("statSub").textContent=`${rs.length.toLocaleString("en-US")} of ${NDAYS.toLocaleString("en-US")} report${NDAYS>1?"s":""}`+(isOwner()?` · ${grpB?BRANCHES[grpB].name:GROUPS[grp].name}`:"");
   const S=k=>rs.reduce((s,r)=>s+(r.totals[k]||0),0),SC=(o,k,f)=>rs.reduce((s,r)=>s+((!f||f(r))?((r.totals[o]||{})[k]||0):0),0);
   const sales=S("sales"),cl=S("cashless"),del=S("delivery"),delInS=S("delInAmt"),delOutS=del-delInS,cash=S("cash");
@@ -1068,7 +1071,7 @@ function tab(name){
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   
   if(name==="History")renderHistory();if(name==="Reports")renderReports();if(name==="Stats")renderStats();if(name==="Account")renderAccount();
-  $("v"+name).scrollTop=0;$("dateBox").classList.toggle("hidden",name!=="Today"||!session||isOwner());
+  $("v"+name).scrollTop=0;$("dateBox").classList.toggle("hidden",name!=="Today"||!session||isOwner());$("ownDate").classList.toggle("hidden",name!=="Stats"||!isOwner());
 }
 document.querySelectorAll(".view").forEach(v=>v.addEventListener("scroll",()=>$("appbar").classList.toggle("scrolled",v.scrollTop>4)));
 /* online copy: real (non-test) reports are copied to the shared store so the owner side can read them */
