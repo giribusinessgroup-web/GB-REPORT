@@ -358,6 +358,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
     <div class="card sec" style="--c:#8A5A2B;--ct:#F6EEE6"><div class="card-h"><h3><span class="sn">3</span><svg class="si" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/></svg>Receipt details<span class="note">Required · from Z receipt</span></h3></div>
       <div class="row"><span class="k">Z number<small>REJI Z report No.</small></span><label class="in cnt"><input data-k="zno" style="width:96px" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Total items sold<small>点 on the Z receipt</small></span><label class="in cnt"><input data-k="items" style="width:64px" inputmode="numeric" placeholder="—"></label><span style="color:var(--muted);font-size:13px">items</span></div>
+      <div class="row"><span class="k">Total customers<small>Number of guests (客数)</small></span><label class="in cnt"><input data-k="guests" inputmode="numeric" placeholder="—" style="width:64px"></label><span style="color:var(--muted);font-size:13px">guests</span></div>
     </div>
 
         <div class="card sec" style="--c:#1E7B46;--ct:#E8F4EC"><div class="card-h"><h3><span class="sn"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span><svg class="si" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Checks</h3></div><div id="checks"></div></div>
@@ -502,7 +503,7 @@ function regInfo(all,date,t){
 // every cashless count/amount and every delivery app must be filled (0 if none)
 const blank=v=>v===undefined||v===null||String(v).trim()==="";
 const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
-const REQ_Z={zno:"Z number",items:"Total items sold"};
+const REQ_Z={zno:"Z number",items:"Total items sold",guests:"Total customers"};
 const reqKeys=()=>Object.assign({},REQ_K,(BRANCHES[session&&session.branch]||{}).dep?REQ_DEP:REQ_REG,REQ_Z);
 const expBlank=rows=>!rows.some(r=>!blank(r.a));
 function reqMissing(f){const m=[];for(const [k,l] of Object.entries(reqKeys()))if(blank(f.f[k]))m.push(l);
@@ -898,9 +899,9 @@ function renderStats(){
   // 6 Discounts
   const cp=rs.reduce((s,r)=>s+num(r.form.f.coupon),0);
   h+=sec("#7A4BC2","#F3EEFB","Discounts","",line("¥500 coupon cards",yen(cp*500),cp.toLocaleString("en-US")+" cards × ¥500")+line("% discount",yen(S("discount")-cp*500))+sumRow("Total discounts",yen(S("discount"))));
-  {const it=rs.reduce((s,r)=>s+num(r.form.f.items),0),zs=rs.filter(r=>!blank(r.form.f.zno)).sort((a,b)=>a.date<b.date?-1:1),one=new Set(rs.map(r=>r.branch)).size===1;
+  {const it=rs.reduce((s,r)=>s+num(r.form.f.items),0),gu=rs.reduce((s,r)=>s+num(r.form.f.guests),0),zs=rs.filter(r=>!blank(r.form.f.zno)).sort((a,b)=>a.date<b.date?-1:1),one=new Set(rs.map(r=>r.branch)).size===1;
    const zv=!zs.length?"—":zs.length===1?String(zs[0].form.f.zno):one?`${zs[0].form.f.zno} – ${zs[zs.length-1].form.f.zno}`:"";
-   h+=sec("#8A5A2B","#F6EEE6","Receipt details","From Z receipt",(zv?line(zs.length>1?"Z numbers":"Z number",zv):"")+line("Total items sold",it.toLocaleString("en-US")+" items")+line("Average per item",it?yen(sales/it):"—"));}
+   h+=sec("#8A5A2B","#F6EEE6","Receipt details","From Z receipt",(zv?line(zs.length>1?"Z numbers":"Z number",zv):"")+line("Total items sold",it.toLocaleString("en-US")+" items")+line("Total customers",gu.toLocaleString("en-US")+" guests")+line("Average per item",it?yen(sales/it):"—")+line("Average per customer",gu?yen(sales/gu):"—"));}
   // 7 Summary
   h+=sec("#1E7B46","#E8F4EC","Summary","",line("Lunch + dinner",yen(S("lunch")+S("dinner")),"",false)+line(depB.length?"Eat-in + takeout + delivery":"Eat-in + takeout",yen(S("eatin")+S("takeout")+delInS))+line(showDelIn?"Cash + cashless + delivery":"Cash + cashless",yen(paidTot),mixed?"Delivery: AEON/OBC only":"")+
     `<div class="row sum ${typeOk&&paidTot===sales&&rs.length?"good":rs.length?"wrong":""}" style="min-height:58px"><span class="k" style="font-size:16px">Total sales</span><span class="v" style="font-size:20px">${yen(sales)}</span></div>`);
