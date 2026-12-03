@@ -220,6 +220,15 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .demo-acc code{background:var(--fill);border-radius:5px;padding:1px 5px;font-size:12px}
 
 /* sheet & toast */
+.warn-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:80;display:none;align-items:center;justify-content:center;padding:24px}
+.warn-bg.open{display:flex}
+.warn{position:relative;width:100%;max-width:380px;background:#fff;border-radius:16px;padding:22px 20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25);border-top:6px solid #B42318}
+.warn .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:none;border-radius:10px;background:#F4F0EB;font-size:24px;line-height:1;color:#4A443E;cursor:pointer}
+.warn .wt{display:flex;align-items:center;gap:8px;color:#B42318;font-weight:800;font-size:22px;margin:0 44px 12px 0}
+.warn .wt i{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#B42318;color:#fff;font-style:normal;align-items:center;justify-content:center;font-size:17px}
+.warn .np{font-size:25px;font-weight:700;line-height:1.6;color:#16130F;margin:30px 0 20px}.warn .np2{border-top:2px dashed #E7C9C5;padding-top:14px;margin-bottom:18px}
+.warn .rm{font-size:14px;color:#6B645D;line-height:1.5;margin:0 0 16px}
+.warn .ok{width:100%;padding:14px;border:none;border-radius:12px;background:#B42318;color:#fff;font:inherit;font-weight:700;font-size:22px;cursor:pointer}
 .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:70;display:none}
 .sheet-bg.open{display:block}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:20px 20px 0 0;max-height:80%;overflow:auto;padding:10px 0 34px}
@@ -417,6 +426,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
   </nav>
 
   <div class="kbar" id="kbar"><div class="prog" id="kprog"></div><button id="kprev" aria-label="Previous field">‹</button><div class="lbl" id="klbl"></div><button id="kdone">Done</button><button class="nx" id="knext">Next ›</button></div>
+  <div class="warn-bg" id="warnBg" role="dialog" aria-modal="true"><div class="warn"><button class="x" id="warnX" aria-label="Close">×</button><p class="np">आजदेखि कुल ग्राहक संख्या (कति जना), रेजी Z नम्बर र कुल बिक्री भएका आइटम पनि लेख्नुहोला। लेख्ने ठाउँ थपिएको छ।</p><p class="np np2">रेजीमा भएका सबै पैसा चेक गर्नुहोला। यदि छैन भने आफैँ हाल्नु पर्छ।</p><button class="ok" id="warnOk">बुझेँ</button></div></div>
   <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
   <div class="toast" id="toast"></div>
   <div class="home-ind"></div>
@@ -1119,13 +1129,14 @@ async function cloudSyncAll(){await cdbReady;if(!cdb||!session||isOwner())return
   for(const r of Object.values(all)){if(r.demo)continue;if(r.syncedAt===r.submittedAt)continue;if(await cloudPut(r)){r.syncedAt=r.submittedAt;n++}}
   if(n){const a=reports();for(const k in all)if(a[k]&&all[k].syncedAt)a[k].syncedAt=all[k].syncedAt;save(session.branch,a);if(cur&&!$("vToday").classList.contains("hidden"))render()}
   $("syncTxt")&&($("syncTxt").textContent=cdb?`${Object.values(reports()).filter(r=>r.syncedAt&&r.syncedAt===r.submittedAt).length} reports sent to the owner`:"Online saving unavailable. Reports stay on this device.");}
+function showWarn(next){const bg=$("warnBg"),done=()=>{bg.classList.remove("open");next&&next()};$("warnX").onclick=done;$("warnOk").onclick=done;bg.classList.add("open")}
 function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
   const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelector('.tabs [data-tab="Reports"]').classList.toggle("hidden",!own);
   $("vAccount").querySelector(".sub").textContent=own?"Owner":"Branch manager";
   if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();tab("Stats");liveNote();return}
   const B=BRANCHES[session.branch];$("abTitle").textContent=B.name;$("abSub").textContent="Branch manager · "+session.id;
-  tab("Today");openDate(bizDay());if(!cur.submittedAt)askDate();cloudPull().then(cloudSyncAll);
+  tab("Today");openDate(bizDay());showWarn(()=>{if(!cur.submittedAt)askDate()});cloudPull().then(cloudSyncAll);
 }
 
 /* ================= share / toast ================= */
