@@ -345,7 +345,8 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
       <div class="row"><span class="k">Deposited to AEON</span><label class="in"><span>¥</span><input data-k="deposit" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Expected cash<small>Sales − cashless − delivery</small></span><span class="v" id="expected">¥0</span></div>
       <div class="row sum"><span class="k">Difference</span><span class="v" id="gap">¥0</span></div>
-      <div class="fundh">Bank &amp; restaurant cash</div>
+    </div>
+    <div class="card sec" style="--c:#5B6472;--ct:#EEF0F3" id="fundCard"><div class="card-h"><h3><span class="sn">0</span><svg class="si" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 9.5h.01M18 15.5h.01"/></svg>Funds &amp; restaurant cash</h3></div>
       <div class="row"><span class="k">Bank withdrawal today<small>Taken from bank to the restaurant · 0 if none</small></span><label class="in"><span>¥</span><input data-k="withdraw" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Bank account balance<small>Balance today</small></span><label class="in"><span>¥</span><input data-k="bank" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Cash in restaurant<small>Not counting the ¥50,000 float</small></span><label class="in"><span>¥</span><input data-k="storeExtra" inputmode="numeric" placeholder="—"></label></div>
@@ -688,7 +689,7 @@ function render(){
     $("rGap").textContent=R.gap===null?"Enter count":yen(R.gap);$("rGap").style.color=R.gap===null?"var(--muted)":R.gap===0?"var(--ok)":"var(--bad)";
     $("hExp").textContent=yen(t.counted===null?R.expected:t.counted);$("rB").textContent=t.counted===null?"—":yen(t.counted);$("regHdr").textContent="";
     const ld=Object.keys(all).filter(x=>x<cur.date&&all[x].totals.bankDeposit).sort().pop();$("lastDep").textContent=ld?`${yen(all[ld].totals.bankDeposit)} · ${dObj(ld).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} (${Math.round((dObj(cur.date)-dObj(ld))/864e5)} days ago)`:"None yet";}
-  $("cashCard").classList.toggle("hidden",!d);let sn=0;document.querySelectorAll("#vToday .card.sec").forEach(c=>{const b=c.querySelector(".sn");if(c.classList.contains("hidden")||b.querySelector("svg"))return;b.textContent=++sn});
+  $("cashCard").classList.toggle("hidden",!d);$("fundCard").classList.toggle("hidden",!d);let sn=0;document.querySelectorAll("#vToday .card.sec").forEach(c=>{const b=c.querySelector(".sn");if(c.classList.contains("hidden")||b.querySelector("svg"))return;b.textContent=++sn});
   $("typeFlag").innerHTML=(t.type||t.regSales)?`<span class="badge ${t.typeOk?"ok":"bad"}">${t.typeOk?I.check+"Matches":I.alert+(t.takeout<0?"Takeout < delivery":"Off "+yen(t.type-t.regSales))}</span>`:"";
   const C=[];
   {const m=reqMissing(cur.form);if(t.sales&&m.length)C.push({s:"bad",t:"Fill every box · 0 if none",d:"Put 0 if none · missing: "+m.join(", ")})}
