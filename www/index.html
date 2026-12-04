@@ -347,11 +347,11 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
       <div class="row sum"><span class="k">Difference</span><span class="v" id="gap">¥0</span></div>
     </div>
     <div class="card sec" style="--c:#5B6472;--ct:#EEF0F3" id="fundCard"><div class="card-h"><h3><span class="sn">0</span><svg class="si" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 9.5h.01M18 15.5h.01"/></svg>Funds &amp; restaurant cash</h3></div>
-      <div class="row"><span class="k">Cash in bank<small>Bank account balance today</small></span><label class="in"><span>¥</span><input data-k="bank" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row"><span class="k">Yesterday restaurant bag<small>हिजो ब्यागमा रेजीको ५ मान बाहेक कति थियो?</small><small id="fOpenSrc"></small></span><label class="in"><span>¥</span><input data-k="bagPrev" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row"><span class="k">+ Bank withdrawal today<small>Taken from bank to the bag · 0 if none</small></span><label class="in"><span>¥</span><input data-k="withdraw" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">Yesterday restaurant cash<small>हिजो रेस्टुरेन्टमा रेजीको ५ मान बाहेक कति क्यास थियो?</small><small id="fOpenSrc"></small></span><label class="in"><span>¥</span><input data-k="bagPrev" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">+ Bank withdrawal today<small>From bank to restaurant · 0 if none</small></span><label class="in"><span>¥</span><input data-k="withdraw" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k" style="color:var(--ink2)">− Food − non-food<small>From sections 1 and 2</small></span><span class="v" id="fMove">¥0</span></div>
-      <div class="row sum"><span class="k">= Today restaurant bag<small>Calculated · ५ मान बाहेक</small></span><span class="v" id="fExp">—</span></div>
+      <div class="row sum"><span class="k">= Today restaurant cash<small>Calculated · ५ मान बाहेक</small></span><span class="v" id="fExp">—</span></div>
+      <div class="row" style="border-top:6px solid var(--fill)"><span class="k">Cash in bank<small>Bank account balance today</small></span><label class="in"><span>¥</span><input data-k="bank" inputmode="numeric" placeholder="—"></label></div>
     </div>
 
     <div class="card sec hidden" style="--c:#3D4FB8;--ct:#ECEEFB" id="bankCard"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Furikomi · bank deposit (F)</h3></div>
@@ -530,7 +530,7 @@ function regInfo(all,date,t){
 }
 // every cashless count/amount and every delivery app must be filled (0 if none)
 const blank=v=>v===undefined||v===null||String(v).trim()==="";
-const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit",bank:"Cash in bank",bagPrev:"Yesterday restaurant bag",withdraw:"Bank withdrawal today"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
+const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit",bagPrev:"Yesterday restaurant cash",withdraw:"Bank withdrawal today",bank:"Cash in bank"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
 const REQ_Z={zno:"Z number",items:"Total items sold",guests:"Total customers"};
 const reqKeys=()=>Object.assign({},REQ_K,(BRANCHES[session&&session.branch]||{}).dep?REQ_DEP:REQ_REG,REQ_Z);
 const expBlank=rows=>!rows.some(r=>!blank(r.a));
