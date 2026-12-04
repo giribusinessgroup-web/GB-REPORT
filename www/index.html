@@ -777,13 +777,8 @@ $("btnEdit").onclick=()=>{cur.editing=true;render();toast("Edit the mistakes, th
 $("btnSubmit").onclick=()=>{
   if(cur.submittedAt&&!cur.dirty&&!cur.editing){toast("Already submitted · tap Edit mistakes to change");return}
   const t=calcForm(cur.form);
-  if(!t.sales){toast("Enter lunch and dinner sales first");return}
+  if(!t.sales){showErr({hard:["पहिले <b>लन्च र डिनरको बिक्री</b> लेख्नुहोस्।"],cash:[]});return}
   if(cur.date>bizDay()){toast("Can't submit a future date");return}
-  if(!cur.dateOk){askDate();return}
-  {const m=reqMissing(cur.form);if(m.length){render();toast(m.length>4?`${m.length} boxes are empty · fill every red box, put 0 if none`:`Fill every box · put 0 if none: ${m.join(", ")}`,6000);const el=document.querySelector("#vToday .in.req input");if(el)focusField(el);return}
-   const mm=clMismatch(cur.form);if(mm.length){toast(`Count and amount don't match (one is 0): ${mm.join(", ")}`,6000);return}}
-  if(t.delIn&&t.takeout<0){toast(`Takeout must include delivery (${yen(t.delivery)}). Takeout is only ${yen(t.takeoutIn)}`,6000);focusField(document.querySelector('[data-k=takeout]'));return}
-  if(!t.typeOk){toast(`Eat-in + takeout must equal total sales ${yen(t.regSales)}. Eat-in should be ${yen(t.regSales-t.takeoutIn)}`,6000);focusField(document.querySelector('[data-k=eatin]'));return}
   if(!cur.dateOk){askDate();return}
   {const E=entryErrors(t);if(!E.cash.length)delete cur.form.diffReason;if(E.hard.length||(E.cash.length&&!cur.form.diffReason)){showErr(E);return}}
   const all=reports(),form=JSON.parse(JSON.stringify(cur.form));
@@ -1253,14 +1248,18 @@ function showTargets(force){if(!isOwner()||!OWN)return;const L=tgtCalc(),miss=L.
 // Nepali entry-error check before submit (user 2026-12-04)
 const ny=v=>"¥"+Math.abs(Math.round(v)).toLocaleString("en-US");
 function entryErrors(t){const f=cur.form.f,hard=[],cash=[];
+  {const m=reqMissing(cur.form);if(m.length){hard.push(`यी बाकस खाली छन्: <b>${m.join(", ")}</b>। केही छैन भने <b>0</b> लेख्नुहोस्।`);return{hard,cash}}
+   const mm=clMismatch(cur.form);if(mm.length)hard.push(`क्यासलेसमा <b>संख्या र रकम</b> मिलेन (एउटा 0 छ): <b>${mm.join(", ")}</b>। दुवै सही लेख्नुहोस्।`);}
+  if(t.delIn&&t.takeout<0)hard.push(`टेकआउटमा डेलिभरी (${ny(t.delivery)}) पनि जोड्नुपर्छ। अहिले टेकआउट <b>${ny(t.takeoutIn)}</b> मात्र छ।`);
+  else if(!t.typeOk)hard.push(`इट-इन + टेकआउट = कुल बिक्री (${ny(t.regSales)}) हुनुपर्छ। अहिले ${ny(t.eatin+t.takeoutIn)} छ — <b>${ny(t.eatin+t.takeoutIn-t.regSales)} फरक</b>। इट-इन ${ny(t.regSales-t.takeoutIn)} हुनुपर्छ।`);
   const cards=num(f.coupon),g=num(f.guests);if(cards>0&&g>0&&cards>g)hard.push(`¥500 कुपन कार्ड: ${cards.toLocaleString("en-US")} कार्ड लेखिएको छ, तर ग्राहक ${g} जना मात्र। कार्डको <b>संख्या</b> लेख्नुहोस्, रकम होइन।`);
   if(dep()){if(t.gap!==0)cash.push(`AEON मा जम्मा गरेको पैसा मिलेन। जम्मा गर्नुपर्ने ${ny(t.cash)}, लेखिएको ${ny(t.deposit)} — <b>${ny(t.gap)} ${t.gap<0?"कम":"बढी"}</b>।`);
     if(t.bagGap!==null&&t.bagGap!==0)cash.push(`रेस्टुरेन्ट क्यास मिलेन। हुनुपर्ने ${ny(t.storeExtra)}, गनेर लेखिएको ${ny(t.bagCount)} — <b>${ny(t.bagGap)} ${t.bagGap<0?"कम":"बढी"}</b>।`+(Math.abs(t.bagGap)>=Math.max(100000,t.storeExtra*0.5)?" अंक धेरै फरक छ, एउटा अंक बढी/कम टाइप भयो कि हेर्नुहोस्।":""));}
-  else{const R=regInfo(reports(),cur.date,t);if(R.gap!==null&&R.gap!==0)cash.push(`रेजीको पैसा मिलेन। हुनुपर्ने ${ny(R.expected)} — <b>${ny(R.gap)} ${R.gap<0?"कम":"बढी"}</b>।`)}
+  else{const R=regInfo(reports(),cur.date,t);if(R.gap!==null&&R.gap!==0)cash.push(`रेजीको पैसा मिलेन। हुनुपर्ने ${ny(R.expected)}, गनेर लेखिएको ${ny(num(f.counted))} — <b>${ny(R.gap)} ${R.gap<0?"कम":"बढी"}</b>।`)}
   return{hard,cash}}
 function showErr(E){const bg=$("errBg"),L=[...E.hard,...E.cash];
   $("errList").innerHTML=L.map(x=>`<li>${x}</li>`).join("");$("errWhy").classList.toggle("hidden",!(E.cash.length&&!E.hard.length));$("errWhyBox").classList.add("hidden");$("errReason").value="";
-  $("errOk").onclick=()=>bg.classList.remove("open");
+  $("errOk").onclick=()=>{bg.classList.remove("open");render();const el=document.querySelector("#vToday .in.req input");if(el)focusField(el)};
   $("errWhy").onclick=()=>{$("errWhyBox").classList.remove("hidden");$("errReason").focus()};
   $("errSend").onclick=()=>{const v=$("errReason").value.trim();if(v.length<5){toast("कारण लेख्नुहोस्");$("errReason").focus();return}cur.form.diffReason=v;cur.dirty=true;bg.classList.remove("open");$("btnSubmit").click()};
   bg.classList.add("open")}
