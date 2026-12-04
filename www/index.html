@@ -239,6 +239,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .warn .nm{margin-top:12px}.warn .nm label{display:block;font-size:17px;font-weight:700;margin-bottom:6px;color:#16130F}
 .warn .nm input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:2px solid #D8CFC6;font:inherit;font-size:19px;margin-bottom:10px}
 .warn .stop{margin:12px 0 0;font-size:19px;font-weight:700;color:#B42318;line-height:1.5;text-align:center}
+#tgtBox{max-height:88%;overflow:auto;padding-top:18px}#tgtBox .wt{margin:0 0 4px;font-size:21px;line-height:1.35}.tg-s{font-size:13px;color:#6B645D;margin:0 0 12px}.tg-r{border:2px solid #B42318;background:#FDECEA;border-radius:12px;padding:10px 12px;margin:0 0 10px}.tg-n{font-weight:800;font-size:17px;color:#16130F;margin-bottom:4px}.tg-l{display:flex;justify-content:space-between;font-size:15px;line-height:1.6;color:#4A443E}.tg-l b{color:#16130F}.tg-m{margin-top:4px;font-size:13px;color:#8A1A12;line-height:1.45}.tg-ok{margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#E8F5EC;border:2px solid #1E7B3A;color:#145A2A;font-weight:700;font-size:15px;line-height:1.5}
 .warn .ok{width:100%;padding:14px;border:none;border-radius:12px;background:#B42318;color:#fff;font:inherit;font-weight:700;font-size:22px;cursor:pointer}
 .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:70;display:none}
 .sheet-bg.open{display:block}
@@ -449,6 +450,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
   <div class="kbar" id="kbar"><div class="prog" id="kprog"></div><button id="kprev" aria-label="Previous field">‹</button><div class="lbl" id="klbl"></div><button id="kdone">Done</button><button class="nx" id="knext">Next ›</button></div>
   <div class="warn-bg" id="ydBg" role="dialog" aria-modal="true"><div class="warn"><p class="q" style="margin:4px 0 8px">हिजो रेस्टुरेन्टमा रेजीको ५ मान बाहेक ब्यागमा कति क्यास थियो?</p><p class="np" style="text-align:center;font-size:16px">Yesterday restaurant cash · not counting ¥50,000</p><div class="nm"><input id="ydIn" inputmode="numeric" placeholder="¥" style="font-size:26px;text-align:right"></div><button class="ok" id="ydOk">OK</button></div></div>
   <div class="warn-bg" id="bagBg" role="dialog" aria-modal="true"><div class="warn"><p class="q" style="margin:4px 0 14px"><span id="bagWho"></span> जी, रेस्टुरेन्ट ब्यागको पैसा गन्नुभयो?</p><div class="depn" style="border-color:#B42318;background:#FDECEA">यदि नगनी झुट बोल्नुभयो र पैसा कमी भयो भने तपाईंले हाल्नुपर्नेछ।</div><div class="ab"><button class="yes" id="bagYes">गनें</button><button class="no" id="bagNo">गनेको छैन</button></div><p class="stop hidden" id="bagStop">पहिले रेस्टुरेन्ट ब्यागको पैसा गनेर मात्र लेख्नुहोस्।</p></div></div>
+  <div class="warn-bg" id="tgtBg" role="dialog" aria-modal="true"><div class="warn" id="tgtBox"></div></div>
   <div class="warn-bg" id="warnBg" role="dialog" aria-modal="true"><div class="warn"><div class="newp" id="newP"><ol class="nl"><li>कुल ग्राहक संख्या</li><li>रसिद Z नम्बर</li><li>Total items sold (कुल बिक्री आइटम)</li></ol><p class="np">यी लेख्ने ठाउँ थपिएको छ। त्यही ठाउँमा लेख्नुहोस्।</p></div><div class="depn hidden" id="warnDep">आजदेखि <b>बैंक खातामा भएको पैसा</b> र <b>रेस्टुरेन्टमा भएको पैसा (५०,००० बाहेक)</b> पनि लेख्नुहोस्। बैंकबाट पैसा झिकेको दिन त्यो रकम पनि लेख्नुहोस्।</div><div class="ask"><p class="q">आज रेजीको पैसा गनियो?</p><p class="hint2">एउटा छान्नुहोस्</p><div class="ab"><button class="yes" id="cntYes">गनें</button><button class="no" id="cntNo">गनेको छैन</button></div><div class="nm hidden" id="cntNameBox"><label>गन्ने व्यक्तिको नाम</label><p class="wn">गनेको छैन र पैसा कमी भयो भने यो व्यक्तिले पैसा हाल्नुपर्छ।</p><input id="cntName" autocomplete="off" placeholder="नाम लेख्नुहोस्"><button class="ok" id="cntGo">अगाडि बढ्नुहोस्</button></div><p class="stop hidden" id="cntStop">रेजीको पैसा नगनी अगाडि बढ्न मिल्दैन। पहिले पैसा गनेर आउनुहोस्।</p></div></div></div>
   <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
   <div class="toast" id="toast"></div>
@@ -631,7 +633,7 @@ async function login(id,pw){
   try{await GB.signIn(id,pw)}catch(e){const c=e&&e.code||"";throw new Error(/network/.test(c)?"No internet connection. Try again.":/too-many/.test(c)?"Too many tries. Wait a few minutes.":"Login ID or password is incorrect")}
   return true; // onAuth below opens the app
 }
-function logout(){const was=session;session=null;if(was&&window.GB&&GB.configured)GB.signOut().catch(()=>{});if(ownUnsub){ownUnsub();ownUnsub=null}OWN=null;ownState="idle";session=null;statDay=null;grp="T";grpB="";try{localStorage.removeItem(SKEY);sessionStorage.removeItem("gb_s")}catch{};$("lpw").value="";$("login").classList.remove("hidden");$("tabs").classList.add("hidden");$("appbar").classList.add("hidden");$("lpw").value=""}
+function logout(){tgtShown=false;const was=session;session=null;if(was&&window.GB&&GB.configured)GB.signOut().catch(()=>{});if(ownUnsub){ownUnsub();ownUnsub=null}OWN=null;ownState="idle";session=null;statDay=null;grp="T";grpB="";try{localStorage.removeItem(SKEY);sessionStorage.removeItem("gb_s")}catch{};$("lpw").value="";$("login").classList.remove("hidden");$("tabs").classList.add("hidden");$("appbar").classList.add("hidden");$("lpw").value=""}
 $("lgo").onclick=async()=>{const b=$("lgo");$("lerr").textContent="";b.disabled=true;b.textContent="Signing in…";try{await login($("lid").value,$("lpw").value)}catch(e){$("lerr").textContent=e.message}finally{b.disabled=false;b.textContent="Sign in"}};
 $("lpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
 $("lshow").onclick=()=>{const p=$("lpw");p.type=p.type==="password"?"text":"password";$("lshow").textContent=p.type==="password"?"Show":"Hide"};
@@ -1153,7 +1155,7 @@ async function ownerConnect(){await cdbReady;if(!isOwner())return;
   if(!cdb){ownState="off";liveNote();return}
   ownState="loading";liveNote();const tm=setTimeout(()=>{if(ownState==="loading"){ownState="slow";liveNote()}},10000);
   ownUnsub=cdb.collection("mreports").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const r=d.data();if(!r||!BRANCHES[r.branch]||!r.date||!r.form)return;(m[r.branch]??={})[r.date]=r});
-      OWN=m;if(statAuto)statDay=null;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live"}liveNote();
+      OWN=m;if(statAuto)statDay=null;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live";if(!tgtShown){tgtShown=true;setTimeout(()=>showTargets(),400)}}liveNote();
       if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled],#repBody button[disabled]"))renderStats();
       if(!$("vReports").classList.contains("hidden")&&!document.querySelector("#repBody button[disabled]"))renderReports();},
     e=>{clearTimeout(tm);ownState="off";liveNote()});
@@ -1175,6 +1177,21 @@ function showWarn(next){const bg=$("warnBg"),dp=!!(BRANCHES[session&&session.bra
   $("cntGo").onclick=()=>{const n=$("cntName").value.trim();if(!n){$("cntName").focus();toast("नाम लेख्नुहोस्");return}
     try{sessionStorage.setItem("gb_cnt",JSON.stringify({by:n,at:new Date().toISOString()}))}catch{}bg.classList.remove("open");next&&next()};
   bg.classList.add("open")}
+// Monthly sales targets (owner only). Sales = total sales incl. delivery.
+const TARGETS={otaru:4500000,teine:4000000,ishikari:4000000,kushiro:4000000,batachi:2000000,shinhassamu:3000000,iwamizawa:2500000,surya:1000000};
+let tgtShown=false;
+function tgtCalc(){const ref=bizDay(),ym=ref.slice(0,7),y=+ym.slice(0,4),m=+ym.slice(5,7),dim=new Date(y,m,0).getDate();
+  return Object.keys(TARGETS).map(b=>{const R=ownerFor(b),ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref).sort(),tg=TARGETS[b];if(!ds.length)return{b,tg,none:true};
+    const mtd=ds.reduce((s,d)=>{const t=R[d].totals;return s+t.sales+(BRANCHES[b].dep?0:(t.delivery||0))},0),el=+ds[ds.length-1].slice(8),avg=mtd/el,fc=Math.round(avg*dim),left=dim-el;
+    return{b,tg,mtd,el,avg,fc,left,need:left>0?Math.max(0,(tg-mtd)/left):0,miss:fc<tg}})}
+function showTargets(force){if(!isOwner()||!OWN)return;const L=tgtCalc(),miss=L.filter(x=>x.miss);if(!miss.length&&!force)return;
+  const mo=dObj(bizDay()).toLocaleDateString("en-GB",{month:"long"});
+  let h=miss.length?`<p class="wt">⚠ ${miss.length} branch${miss.length>1?"es":""} will not reach the ${mo} target with current sales</p>`:`<p class="wt" style="color:#1E7B3A">✓ All branches on track for ${mo}</p>`;
+  h+=`<p class="tg-s">Forecast = daily average so far × days in ${mo} · sales incl. delivery</p>`;
+  for(const x of miss)h+=`<div class="tg-r"><div class="tg-n">${esc(BRANCHES[x.b].name)}</div><div class="tg-l"><span>Monthly target</span><b>${yen(x.tg)}</b></div><div class="tg-l"><span>Forecast</span><b style="color:#B42318">${yen(x.fc)}</b></div><div class="tg-l"><span>Short by</span><b style="color:#B42318">${yen(x.tg-x.fc)}</b></div><div class="tg-m">Now ${yen(Math.round(x.avg))}/day · needs ${yen(Math.round(x.need))}/day for the last ${x.left} day${x.left===1?"":"s"}</div></div>`;
+  const ok=L.filter(x=>!x.miss&&!x.none);if(ok.length)h+=`<p class="tg-ok">✓ On track: ${ok.map(x=>CHIP[x.b]).join(", ")}</p>`;
+  const nn=L.filter(x=>x.none);if(nn.length)h+=`<p class="tg-s">No reports yet this month: ${nn.map(x=>CHIP[x.b]).join(", ")}</p>`;
+  h+=`<button class="ok" id="tgtOk">OK</button>`;$("tgtBox").innerHTML=h;$("tgtOk").onclick=()=>$("tgtBg").classList.remove("open");$("tgtBox").scrollTop=0;$("tgtBg").classList.add("open")}
 const cntGet=()=>{try{return JSON.parse(sessionStorage.getItem("gb_cnt")||"null")}catch{return null}};
 function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
