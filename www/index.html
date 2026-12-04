@@ -1155,7 +1155,7 @@ async function ownerConnect(){await cdbReady;if(!isOwner())return;
   if(!cdb){ownState="off";liveNote();return}
   ownState="loading";liveNote();const tm=setTimeout(()=>{if(ownState==="loading"){ownState="slow";liveNote()}},10000);
   ownUnsub=cdb.collection("mreports").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const r=d.data();if(!r||!BRANCHES[r.branch]||!r.date||!r.form)return;(m[r.branch]??={})[r.date]=r});
-      OWN=m;if(statAuto)statDay=null;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live";if(!tgtShown){tgtShown=true;setTimeout(()=>showTargets(),400)}}liveNote();
+      OWN=m;if(statAuto)statDay=null;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live";if(!tgtShown){tgtShown=true;setTimeout(tgtAuto,400)}}liveNote();
       if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled],#repBody button[disabled]"))renderStats();
       if(!$("vReports").classList.contains("hidden")&&!document.querySelector("#repBody button[disabled]"))renderReports();},
     e=>{clearTimeout(tm);ownState="off";liveNote()});
@@ -1184,6 +1184,8 @@ function tgtCalc(){const ref=bizDay(),ym=ref.slice(0,7),y=+ym.slice(0,4),m=+ym.s
   return Object.keys(TARGETS).map(b=>{const R=ownerFor(b),ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref).sort(),tg=TARGETS[b];if(!ds.length)return{b,tg,none:true};
     const mtd=ds.reduce((s,d)=>{const t=R[d].totals;return s+t.sales+(BRANCHES[b].dep?0:(t.delivery||0))},0),el=+ds[ds.length-1].slice(8),avg=mtd/el,fc=Math.round(avg*dim),left=dim-el;
     return{b,tg,mtd,el,avg,fc,left,need:left>0?Math.max(0,(tg-mtd)/left):0,miss:fc<tg}})}
+const TGT_DAYS=[7,14,21]; // popup only on these days of the month, once per day
+function tgtAuto(){const d=new Date(),k=iso(d);if(window.__tgtForce)return showTargets();if(!TGT_DAYS.includes(d.getDate()))return;let seen="";try{seen=localStorage.getItem("gb_tgt")||""}catch{}if(seen===k)return;try{localStorage.setItem("gb_tgt",k)}catch{}showTargets()}
 function showTargets(force){if(!isOwner()||!OWN)return;const L=tgtCalc(),miss=L.filter(x=>x.miss);if(!miss.length&&!force)return;
   const mo=dObj(bizDay()).toLocaleDateString("en-GB",{month:"long"});
   let h=miss.length?`<p class="wt">⚠ ${miss.length} branch${miss.length>1?"es":""} will not reach the ${mo} target with current sales</p>`:`<p class="wt" style="color:#1E7B3A">✓ All branches on track for ${mo}</p>`;
