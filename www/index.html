@@ -348,12 +348,12 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
     </div>
     <div class="card sec" style="--c:#5B6472;--ct:#EEF0F3" id="fundCard"><div class="card-h"><h3><span class="sn">0</span><svg class="si" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 9.5h.01M18 15.5h.01"/></svg>Funds &amp; restaurant cash</h3></div>
       <div class="row"><span class="k">Bank withdrawal today<small>Taken from bank to the restaurant · 0 if none</small></span><label class="in"><span>¥</span><input data-k="withdraw" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row"><span class="k">Bank account balance<small>Balance today</small></span><label class="in"><span>¥</span><input data-k="bank" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row"><span class="k">Cash in restaurant<small>Not counting the ¥50,000 float</small></span><label class="in"><span>¥</span><input data-k="storeExtra" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row" id="fOpenRow"><span class="k" style="color:var(--ink2)">Yesterday restaurant cash<small id="fOpenSrc">—</small></span><span class="v" id="fOpen">¥0</span></div>
+      <div class="row"><span class="k">Cash in bank<small>Bank account balance today</small></span><label class="in"><span>¥</span><input data-k="bank" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">Cash in restaurant bag<small>Not counting ¥50,000 (५ मान बाहेक)</small></span><label class="in"><span>¥</span><input data-k="storeExtra" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row" id="fOpenRow"><span class="k" style="color:var(--ink2)">Yesterday restaurant bag<small id="fOpenSrc">—</small></span><span class="v" id="fOpen">¥0</span></div>
       <div class="row"><span class="k" style="color:var(--ink2)">+ Bank withdrawal − food − non-food</span><span class="v" id="fMove">¥0</span></div>
-      <div class="row"><span class="k">= Restaurant cash should be</span><span class="v" id="fExp">—</span></div>
-      <div class="row sum"><span class="k">Restaurant cash difference</span><span class="v" id="fGap">—</span></div>
+      <div class="row"><span class="k">= Restaurant bag should be</span><span class="v" id="fExp">—</span></div>
+      <div class="row sum"><span class="k">Restaurant bag difference</span><span class="v" id="fGap">—</span></div>
     </div>
 
     <div class="card sec hidden" style="--c:#3D4FB8;--ct:#ECEEFB" id="bankCard"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Furikomi · bank deposit (F)</h3></div>
@@ -445,6 +445,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
   </nav>
 
   <div class="kbar" id="kbar"><div class="prog" id="kprog"></div><button id="kprev" aria-label="Previous field">‹</button><div class="lbl" id="klbl"></div><button id="kdone">Done</button><button class="nx" id="knext">Next ›</button></div>
+  <div class="warn-bg" id="bagBg" role="dialog" aria-modal="true"><div class="warn"><p class="q" style="margin:4px 0 14px">रेस्टुरेन्ट ब्यागको पैसा गन्नुभयो?</p><p class="np" style="color:#16130F">गन्ने व्यक्ति: <b id="bagWho"></b></p><div class="depn" style="border-color:#B42318;background:#FDECEA">यदि पैसा कमी भयो भने तपाईंले हाल्नुपर्नेछ।</div><div class="ab"><button class="yes" id="bagYes">गनें</button><button class="no" id="bagNo">गनेको छैन</button></div><p class="stop hidden" id="bagStop">पहिले रेस्टुरेन्ट ब्यागको पैसा गनेर मात्र लेख्नुहोस्।</p></div></div>
   <div class="warn-bg" id="warnBg" role="dialog" aria-modal="true"><div class="warn"><ol class="nl"><li>कुल ग्राहक संख्या</li><li>रसिद Z नम्बर</li><li>Total items sold (कुल बिक्री आइटम)</li></ol><p class="np">यी लेख्ने ठाउँ थपिएको छ। त्यही ठाउँमा लेख्नुहोस्।</p><div class="depn hidden" id="warnDep">आजदेखि <b>बैंक खातामा भएको पैसा</b> र <b>रेस्टुरेन्टमा भएको पैसा (५०,००० बाहेक)</b> पनि लेख्नुहोस्। बैंकबाट पैसा झिकेको दिन त्यो रकम पनि लेख्नुहोस्।</div><div class="ask"><p class="q">आज रेजीको पैसा गनियो?</p><p class="hint2">एउटा छान्नुहोस्</p><div class="ab"><button class="yes" id="cntYes">गनें</button><button class="no" id="cntNo">गनेको छैन</button></div><div class="nm hidden" id="cntNameBox"><label>गन्ने व्यक्तिको नाम</label><p class="wn">गनेको छैन र पैसा कमी भयो भने यो व्यक्तिले पैसा हाल्नुपर्छ।</p><input id="cntName" autocomplete="off" placeholder="नाम लेख्नुहोस्"><button class="ok" id="cntGo">अगाडि बढ्नुहोस्</button></div><p class="stop hidden" id="cntStop">रेजीको पैसा नगनी अगाडि बढ्न मिल्दैन। पहिले पैसा गनेर आउनुहोस्।</p></div></div></div>
   <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
   <div class="toast" id="toast"></div>
@@ -538,7 +539,7 @@ function regInfo(all,date,t){
 }
 // every cashless count/amount and every delivery app must be filled (0 if none)
 const blank=v=>v===undefined||v===null||String(v).trim()==="";
-const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit",withdraw:"Bank withdrawal today",bank:"Bank account balance",storeExtra:"Cash in restaurant"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
+const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit",withdraw:"Bank withdrawal today",bank:"Cash in bank",storeExtra:"Cash in restaurant bag"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
 const REQ_Z={zno:"Z number",items:"Total items sold",guests:"Total customers"};
 const reqKeys=()=>Object.assign({},REQ_K,(BRANCHES[session&&session.branch]||{}).dep?REQ_DEP:REQ_REG,REQ_Z);
 const expBlank=rows=>!rows.some(r=>!blank(r.a));
@@ -813,7 +814,10 @@ function finish(){document.activeElement&&document.activeElement.blur();hideKbar
 function hideKbar(){$("kbar").classList.remove("on");document.querySelectorAll(".row.active").forEach(r=>r.classList.remove("active"))}
 $("knext").addEventListener("mousedown",e=>e.preventDefault());$("kprev").addEventListener("mousedown",e=>e.preventDefault());
 $("knext").onclick=()=>go(1);$("kprev").onclick=()=>go(-1);$("kdone").onclick=()=>{document.activeElement&&document.activeElement.blur();hideKbar()};
-document.addEventListener("focusin",e=>{const el=e.target;if(el.matches("#vToday input:not([type=date])")){if(!cur.dateOk&&!cur.submittedAt){el.blur();askDate();return}if(el.readOnly){el.blur();toast("Submitted · tap Edit mistakes to change");return}clearTimeout(kTimer);showKbar(el)}});
+function bagAsk(el){const bg=$("bagBg"),c=cntGet();$("bagWho").textContent=c&&c.by?c.by:"—";$("bagStop").classList.add("hidden");$("bagYes").classList.remove("sel");$("bagNo").classList.remove("sel");
+  $("bagYes").onclick=()=>{try{sessionStorage.setItem("gb_bag",cur.date)}catch{}bg.classList.remove("open");setTimeout(()=>el.focus(),50)};
+  $("bagNo").onclick=()=>{$("bagNo").classList.add("sel");$("bagStop").classList.remove("hidden");setTimeout(()=>bg.classList.remove("open"),2500)};bg.classList.add("open")}
+document.addEventListener("focusin",e=>{const el=e.target;if(el.closest&&el.closest("#fundCard")&&!el.readOnly){let ok=false;try{ok=sessionStorage.getItem("gb_bag")===cur.date}catch{}if(!ok){el.blur();bagAsk(el);return}}if(el.matches("#vToday input:not([type=date])")){if(!cur.dateOk&&!cur.submittedAt){el.blur();askDate();return}if(el.readOnly){el.blur();toast("Submitted · tap Edit mistakes to change");return}clearTimeout(kTimer);showKbar(el)}});
 document.addEventListener("focusout",e=>{if(e.target.matches("#vToday input")){kTimer=setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("#vToday input:not([type=date])"))hideKbar()},120)}});
 document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.line&&e.target.dataset.f==="n"&&document.activeElement===e.target)showKbar(e.target)});
 document.addEventListener("keydown",e=>{const el=e.target;if(e.key==="Enter"&&el.matches("#vToday input:not([type=date])")){e.preventDefault();go(1)}});
