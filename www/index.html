@@ -248,7 +248,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .tgline .gb{position:relative;display:block;height:24px;border-radius:8px;background:#E1DCD5;margin:9px 0 0}.tgline .gb i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#1E8C45,#2FB35F);transition:width 1s ease}
 .tgline .gb u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:#16130F}
 .tgline .gm{position:relative;display:block;height:14px;margin:3px 0 4px;font-size:12px;font-weight:800;color:#16130F;white-space:nowrap}.tgline .gm em{position:absolute;top:0;transform:translateX(-50%);font-style:normal;font-size:10px;line-height:1}.tgline .gm span{position:absolute;top:12px}.tgline.ga .tbl{align-items:baseline}
-.tgline.ga .tbl{font-size:12.5px;color:#4A443E;margin-top:2px}.tgline .gs{color:#B42318;font-size:15px}@media (prefers-reduced-motion:reduce){.tgline .gb i{transition:none}}
+.tgline.ga .tbl{font-size:12.5px;color:#4A443E;margin-top:2px}.tgline .gs{color:#B42318;font-size:15px}.tgline.ahead .gs{color:#1E8C45}.tgline.behind .gb i{background:linear-gradient(90deg,#B42318,#E0473A)}.tgline.behind .gp{color:#B42318}@media (prefers-reduced-motion:reduce){.tgline .gb i{transition:none}}
 .tgline .tc{text-align:center;display:block;margin-top:5px;font-size:15px;font-weight:800;color:#B42318}
 #tgtBox{max-height:88%;overflow:auto;padding-top:18px}#tgtBox .wt{margin:0 0 4px;font-size:21px;line-height:1.35}.tg-s{font-size:13px;color:#6B645D;margin:0 0 12px}.tg-r{border:2px solid #B42318;background:#FDECEA;border-radius:12px;padding:10px 12px;margin:0 0 10px}.tg-n{font-weight:800;font-size:17px;color:#16130F;margin-bottom:4px}.tg-l{display:flex;justify-content:space-between;font-size:15px;line-height:1.6;color:#4A443E}.tg-l b{color:#16130F}.tg-m{margin-top:4px;font-size:13px;color:#8A1A12;line-height:1.45}.tg-ok{margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#E8F5EC;border:2px solid #1E7B3A;color:#145A2A;font-weight:700;font-size:15px;line-height:1.5}
 .warn .ok{width:100%;padding:14px;border:none;border-radius:12px;background:#B42318;color:#fff;font:inherit;font-weight:700;font-size:22px;cursor:pointer}
@@ -1222,7 +1222,7 @@ const tgDay=()=>+(window.__tgtDay||bizDay().slice(8));
 const npd=n=>String(n).replace(/\d/g,d=>"०१२३४५६७८९"[d]);
 function tgLine(){const el=$("tgLine");if(!el)return;if(!session||isOwner()){el.classList.add("hidden");return}const p=tgPace(reports(),session.branch);if(!p){el.classList.add("hidden");return}
   const late=tgDay()>=TGT_FROM,done=p.mtd/p.tg*100,exp=p.tg*p.el/p.dim,ep=Math.min(100,exp/p.tg*100);
-  el.className="tgline ga"+(late?(p.pct<80?" bad":p.pct<100?" mid":" good"):" neu");
+  const behind=p.mtd<exp;el.className="tgline ga"+(behind?" behind":" ahead")+(late?(p.pct<80?" bad":p.pct<100?" mid":" good"):" neu");
   const h=`<span class="tl tt">${esc((SHORT[session.branch]||"").toUpperCase())} SALES TARGET STATUS</span><span class="gp">${Math.floor(done)}%<small> of target</small></span>`+
     `<span class="gb"><i style="width:${Math.min(100,done).toFixed(1)}%"></i><u style="left:${ep.toFixed(1)}%"></u></span>`+
     `<span class="gm"><em style="left:${ep.toFixed(1)}%">▲</em></span>`+
