@@ -347,13 +347,11 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
       <div class="row sum"><span class="k">Difference</span><span class="v" id="gap">¥0</span></div>
     </div>
     <div class="card sec" style="--c:#5B6472;--ct:#EEF0F3" id="fundCard"><div class="card-h"><h3><span class="sn">0</span><svg class="si" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 9.5h.01M18 15.5h.01"/></svg>Funds &amp; restaurant cash</h3></div>
-      <div class="row"><span class="k">Bank withdrawal today<small>Taken from bank to the restaurant · 0 if none</small></span><label class="in"><span>¥</span><input data-k="withdraw" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Cash in bank<small>Bank account balance today</small></span><label class="in"><span>¥</span><input data-k="bank" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row"><span class="k">Cash in restaurant bag<small>Not counting ¥50,000 (५ मान बाहेक)</small></span><label class="in"><span>¥</span><input data-k="storeExtra" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row" id="fOpenRow"><span class="k" style="color:var(--ink2)">Yesterday restaurant bag<small id="fOpenSrc">—</small></span><span class="v" id="fOpen">¥0</span></div>
-      <div class="row"><span class="k" style="color:var(--ink2)">+ Bank withdrawal − food − non-food</span><span class="v" id="fMove">¥0</span></div>
-      <div class="row"><span class="k">= Restaurant bag should be</span><span class="v" id="fExp">—</span></div>
-      <div class="row sum"><span class="k">Restaurant bag difference</span><span class="v" id="fGap">—</span></div>
+      <div class="row"><span class="k">Yesterday restaurant bag<small>हिजो ब्यागमा रेजीको ५ मान बाहेक कति थियो?</small><small id="fOpenSrc"></small></span><label class="in"><span>¥</span><input data-k="bagPrev" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">+ Bank withdrawal today<small>Taken from bank to the bag · 0 if none</small></span><label class="in"><span>¥</span><input data-k="withdraw" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k" style="color:var(--ink2)">− Food − non-food<small>From sections 1 and 2</small></span><span class="v" id="fMove">¥0</span></div>
+      <div class="row sum"><span class="k">= Today restaurant bag<small>Calculated · ५ मान बाहेक</small></span><span class="v" id="fExp">—</span></div>
     </div>
 
     <div class="card sec hidden" style="--c:#3D4FB8;--ct:#ECEEFB" id="bankCard"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Furikomi · bank deposit (F)</h3></div>
@@ -519,16 +517,9 @@ function calcForm(f,branch){
   t.coupon=F("coupon")*500;t.discount=t.coupon+F("pctDiscount");
   t.deposit=F("deposit");t.expected=t.regSales-t.cashless-(t.delIn?t.delivery:0);t.gap=t.deposit-t.expected;
   t.cash=t.expected; // cash taken in the store
-  t.bank=F("bank");t.storeExtra=F("storeExtra");t.withdraw=F("withdraw");t.funds=t.bank+t.storeExtra;
+  t.bank=F("bank");t.withdraw=F("withdraw");t.bagPrev=F("bagPrev");t.storeExtra=BR.dep&&!blank(f.f.bagPrev)?t.bagPrev+t.withdraw-t.food-t.other:F("storeExtra");t.funds=t.bank+t.storeExtra;
   t.bankDeposit=F("bankDeposit");t.counted=(f.f.counted===undefined||f.f.counted==="")&&!F("coinStock")?null:F("counted")+F("coinStock");t.openingInput=F("opening");
   return t;
-}
-/* AEON/OBC restaurant cash fund (excluding the ¥50,000 float): yesterday's cash + bank withdrawal − food − non-food (user, 2026-12-04) */
-function fundInfo(all,date,t,f){
-  const prev=Object.keys(all).filter(d=>d<date&&all[d].form&&!blank(all[d].form.f.storeExtra)).sort().pop();
-  if(!prev)return {prev:null,opening:null,expected:null,gap:null};
-  const opening=num(all[prev].form.f.storeExtra),expected=opening+num(f.f.withdraw)-(t.food||0)-(t.other||0);
-  return {prev,opening,expected,gap:blank(f.f.storeExtra)?null:num(f.f.storeExtra)-expected};
 }
 /* Register-cash branches: running balance. Opening = previous report's counted cash. */
 function regInfo(all,date,t){
@@ -539,7 +530,7 @@ function regInfo(all,date,t){
 }
 // every cashless count/amount and every delivery app must be filled (0 if none)
 const blank=v=>v===undefined||v===null||String(v).trim()==="";
-const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit",withdraw:"Bank withdrawal today",bank:"Cash in bank",storeExtra:"Cash in restaurant bag"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
+const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit",bank:"Cash in bank",bagPrev:"Yesterday restaurant bag",withdraw:"Bank withdrawal today"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
 const REQ_Z={zno:"Z number",items:"Total items sold",guests:"Total customers"};
 const reqKeys=()=>Object.assign({},REQ_K,(BRANCHES[session&&session.branch]||{}).dep?REQ_DEP:REQ_REG,REQ_Z);
 const expBlank=rows=>!rows.some(r=>!blank(r.a));
@@ -550,7 +541,7 @@ function clMismatch(f){return CASHLESS.filter(([k])=>{const o=f.cl[k]||{};return
 function issuesFor(all,date,t){
   t=t||all[date].totals;const B=BRANCHES[session.branch],a=[];
   if(!t.typeOk)a.push("Sales type off by "+yen(t.type-t.regSales));
-  if(B.dep){if(t.gap!==0)a.push(`Cash ${t.gap>0?"over":"short"} ${yen(Math.abs(t.gap))}`);const fi=fundInfo(all,date,t,all[date]?all[date].form:{f:{}});if(fi.gap)a.push(`Restaurant cash ${fi.gap>0?"over":"short"} ${yen(Math.abs(fi.gap))}`)}
+  if(B.dep){if(t.gap!==0)a.push(`Cash ${t.gap>0?"over":"short"} ${yen(Math.abs(t.gap))}`)}
   else{const r=regInfo(all,date,t);if(r.gap===null)a.push("Register cash not counted");else if(r.gap!==0)a.push(`Register ${r.gap>0?"over":"short"} ${yen(Math.abs(r.gap))}`)}
   return a;
 }
@@ -679,10 +670,9 @@ function render(){
   $("tillY").textContent=yen(tillY);$("tillToday").textContent=yen(tillY+t.sales);
   $("hSales").textContent=yen(t.sales);$("hCl").textContent=yen(t.cashless);$("hDel").textContent=yen(t.delivery);$("hExp").textContent=yen(t.expected);
   const R=d?null:regInfo(all,cur.date,t);
-  const FI=d?fundInfo(all,cur.date,t,cur.form):null;
-  if(FI){$("fOpen").textContent=FI.prev?yen(FI.opening):"—";$("fOpenSrc").textContent=FI.prev?"Counted "+dObj(FI.prev).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"First day · today's count becomes the start";
-    $("fMove").textContent=yen(t.withdraw-t.food-t.other);$("fExp").textContent=FI.prev?yen(FI.expected):"—";
-    $("fGap").textContent=!FI.prev?"Start amount":FI.gap===null?"Enter count":yen(FI.gap);$("fGap").style.color=!FI.prev||FI.gap===null?"var(--muted)":FI.gap===0?"var(--ok)":"var(--bad)";}
+  if(d){const pv=Object.keys(all).filter(x=>x<cur.date&&all[x].totals&&all[x].form&&!blank(all[x].form.f.bagPrev)).sort().pop();
+    $("fOpenSrc").textContent=pv?`Last report (${dObj(pv).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}) worked out ${yen(all[pv].totals.storeExtra)}`:"";
+    $("fMove").textContent=yen(-(t.food+t.other));$("fExp").textContent=blank(cur.form.f.bagPrev)?"—":yen(t.storeExtra);$("fExp").style.color=t.storeExtra<0?"var(--bad)":"";}
   $("regCard").classList.toggle("hidden",d);$("bankCard").classList.toggle("hidden",d);$("hDepWrap").firstChild.textContent=d?"Cash to deposit":"Cash in register";
   document.querySelectorAll(".note.rec").forEach(n=>n.textContent=d?"Paid from restaurant cash":"Paid from register");
   if(R){$("openRow").classList.toggle("hidden",!!R.prev);$("openSrc").textContent=R.prev?"Counted "+dObj(R.prev).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"Entered above";
@@ -697,7 +687,6 @@ function render(){
   C.push(t.sales?{s:t.typeOk?"ok":"bad",t:"Eat-in + takeout = total sales",d:t.typeOk?yen(t.regSales):t.takeout<0?"Takeout must include delivery":`${yen(t.eatin+t.takeoutIn)} vs ${yen(t.regSales)}`}:{s:"neutral",t:"Enter today's sales",d:"Lunch and dinner"});
   if(d)C.push(!t.deposit&&!t.sales?{s:"neutral",t:"Cash deposit",d:"Enter the AEON deposit"}:{s:t.gap===0?"ok":"bad",t:t.gap===0?"Deposit matches expected cash":`Cash ${t.gap>0?"over":"short"} by ${yen(Math.abs(t.gap))}`,d:`Deposited ${yen(t.deposit)} · expected ${yen(t.expected)}`});
   else C.push(R.gap===null?{s:"neutral",t:"Count the register cash",d:`Should be ${yen(R.expected)}`}:{s:R.gap===0?"ok":"bad",t:R.gap===0?"Register cash matches":`Register ${R.gap>0?"over":"short"} by ${yen(Math.abs(R.gap))}`,d:`Counted ${yen(t.counted)} · should be ${yen(R.expected)}`});
-  if(d&&FI&&FI.prev)C.push(FI.gap===null?{s:"neutral",t:"Count the restaurant cash",d:`Should be ${yen(FI.expected)}`}:{s:FI.gap===0?"ok":"bad",t:FI.gap===0?"Restaurant cash matches":`Restaurant cash ${FI.gap>0?"over":"short"} by ${yen(Math.abs(FI.gap))}`,d:`Counted ${yen(t.storeExtra)} · should be ${yen(FI.expected)}`});
   $("checks").innerHTML=C.map(c=>`<div class="check"><div class="dot ${c.s}">${c.s==="ok"?I.check:c.s==="bad"?I.alert:I.info}</div><div><b>${c.t}</b><span>${c.d}</span></div></div>`).join("");
   // hero colour: green = everything matches, red = something to correct, grey = not entered yet
   const bad=C.some(c=>c.s==="bad"),pending=!t.sales||C.some(c=>c.s==="neutral"&&!/No AEON|Cash handling/.test(c.t));
@@ -935,9 +924,9 @@ function renderStats(){
   if(depB.length){const rd=rs.filter(r=>BRANCHES[r.branch].dep),c2=rd.reduce((s,r)=>s+r.totals.cash,0),dp2=rd.reduce((s,r)=>s+r.totals.deposit,0);
     h+=sec("#B7860B","#FCF5E3",mixed?"Cash &amp; AEON deposit · AEON/OBC":"Cash &amp; AEON deposit","",line("Cash sales",yen(c2),"Sales − cashless − delivery")+line("Deposited to AEON",yen(dp2))+sumRow("Difference",yen(dp2-c2),dp2-c2===0));}
   if(depB.length){const lastF=b=>Object.keys(AB[b]).filter(x=>x<=days[days.length-1]&&!blank(AB[b][x].form.f.bank)).sort().pop(),L=depB.map(b=>[b,lastF(b)]),one=depB.length===1;let tb=0,ts=0,body="";
-    for(const [b,x] of L){if(!x){if(!one)body+=line(BRANCHES[b].name,"—","No balance entered yet");continue}const f=AB[b][x].form.f,bk=num(f.bank),st=num(f.storeExtra);tb+=bk;ts+=st;
-      body+=one?line("Bank account balance",yen(bk),"As of "+fmtD(x))+line("Cash in restaurant",yen(st),"Not counting the ¥50,000 float"):line(BRANCHES[b].name,yen(bk+st),`Bank ${yen(bk)} · cash ${yen(st)} · ${fmtD(x)}`)}
-    const wdr=rs.filter(r=>BRANCHES[r.branch].dep).reduce((s,r)=>s+num(r.form.f.withdraw),0);h+=sec("#5B6472","#EEF0F3",mixed?"Bank &amp; cash in restaurant · AEON/OBC":"Bank &amp; cash in restaurant","Latest",body+line("Bank withdrawals",yen(wdr),days.length>1?"Total in this period":"This day")+(one?"":line("Bank account balance",yen(tb))+line("Cash in restaurant",yen(ts)))+sumRow("Total funds",yen(tb+ts)));}
+    for(const [b,x] of L){if(!x){if(!one)body+=line(BRANCHES[b].name,"—","No balance entered yet");continue}const f=AB[b][x].form.f,bk=num(f.bank),st=AB[b][x].totals.storeExtra||0;tb+=bk;ts+=st;
+      body+=one?line("Bank account balance",yen(bk),"As of "+fmtD(x))+line("Restaurant bag",yen(st),"Calculated · not counting ¥50,000"):line(BRANCHES[b].name,yen(bk+st),`Bank ${yen(bk)} · bag ${yen(st)} · ${fmtD(x)}`)}
+    const wdr=rs.filter(r=>BRANCHES[r.branch].dep).reduce((s,r)=>s+num(r.form.f.withdraw),0);h+=sec("#5B6472","#EEF0F3",mixed?"Bank &amp; restaurant bag · AEON/OBC":"Bank &amp; restaurant bag","Latest",body+line("Bank withdrawals",yen(wdr),days.length>1?"Total in this period":"This day")+(one?"":line("Bank account balance",yen(tb))+line("Restaurant bag",yen(ts)))+sumRow("Total funds",yen(tb+ts)));}
   if(regB.length){const rr=rs.filter(r=>!BRANCHES[r.branch].dep),deps=rr.filter(r=>r.totals.bankDeposit),c2=rr.reduce((s,r)=>s+r.totals.cash,0),bd=rr.reduce((s,r)=>s+r.totals.bankDeposit,0),rg=regB.length>1;
     const lastOf=b=>Object.keys(AB[b]).filter(x=>x<=days[days.length-1]&&AB[b][x].totals.counted!==null&&AB[b][x].totals.counted!==undefined).sort().pop();
     const lasts=regB.map(b=>[b,lastOf(b)]),regTot=lasts.reduce((s,[b,x])=>s+(x?AB[b][x].totals.counted:0),0),anyL=lasts.some(x=>x[1]);
@@ -967,7 +956,7 @@ function renderStats(){
     if(r.hist)continue;
     const clc=CASHLESS.filter(([k])=>num((r.form.cl[k]||{}).a)&&!num((r.form.cl[k]||{}).c)).map(([,l])=>l);
     if(clc.length)add(x,`Cashless count missing: ${clc.join(", ")}`,"Enter the number of payments");
-    if(dp){if(!num(f.deposit)&&t.cash)add(x,"AEON deposit not entered","Enter the deposit amount");else if(t.gap)add(x,`Cash ${t.gap>0?"over":"short"} ${yen(Math.abs(t.gap))}`,"Check deposit, cashless and delivery");{const fi=fundInfo(all,x,t,r.form);if(fi.gap)add(x,`Restaurant cash ${fi.gap>0?"over":"short"} ${yen(Math.abs(fi.gap))}`,"Check withdrawal, food and non-food expenses")}}
+    if(dp){if(!num(f.deposit)&&t.cash)add(x,"AEON deposit not entered","Enter the deposit amount");else if(t.gap)add(x,`Cash ${t.gap>0?"over":"short"} ${yen(Math.abs(t.gap))}`,"Check deposit, cashless and delivery");}
     else{const R=regInfo(all,x,t);if(R.gap===null)add(x,"Register total (B) not entered","Count the register");else if(R.gap)add(x,`Register ${R.gap>0?"over":"short"} ${yen(Math.abs(R.gap))}`,"Check count, expenses, furikomi and cashless");}
     r.form.food.concat(r.form.other).forEach(it=>{if(num(it.a)&&!it.n)add(x,`Expense ${yen(num(it.a))} has no name`,"Add the item name")});
   }}
