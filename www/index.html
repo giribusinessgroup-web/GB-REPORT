@@ -343,6 +343,8 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
       <div class="row"><span class="k">Deposited to AEON</span><label class="in"><span>¥</span><input data-k="deposit" inputmode="numeric" placeholder="—"></label></div>
       <div class="row"><span class="k">Expected cash<small>Sales − cashless − delivery</small></span><span class="v" id="expected">¥0</span></div>
       <div class="row sum"><span class="k">Difference</span><span class="v" id="gap">¥0</span></div>
+      <div class="row"><span class="k">Bank account balance<small>Balance today</small></span><label class="in"><span>¥</span><input data-k="bank" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">Cash in restaurant<small>Not counting the ¥50,000 float</small></span><label class="in"><span>¥</span><input data-k="storeExtra" inputmode="numeric" placeholder="—"></label></div>
     </div>
 
     <div class="card sec hidden" style="--c:#3D4FB8;--ct:#ECEEFB" id="bankCard"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Furikomi · bank deposit (F)</h3></div>
@@ -520,7 +522,7 @@ function regInfo(all,date,t){
 }
 // every cashless count/amount and every delivery app must be filled (0 if none)
 const blank=v=>v===undefined||v===null||String(v).trim()==="";
-const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
+const REQ_K={lunch:"Lunch",dinner:"Dinner",eatin:"Eat-in",takeout:"Takeout",coupon:"¥500 coupon cards",pctDiscount:"% discount"},REQ_DEP={deposit:"AEON deposit",bank:"Bank account balance",storeExtra:"Cash in restaurant"},REQ_REG={bankDeposit:"Bank deposit today",counted:"Cash in register",coinStock:"Coins in stock"};
 const REQ_Z={zno:"Z number",items:"Total items sold",guests:"Total customers"};
 const reqKeys=()=>Object.assign({},REQ_K,(BRANCHES[session&&session.branch]||{}).dep?REQ_DEP:REQ_REG,REQ_Z);
 const expBlank=rows=>!rows.some(r=>!blank(r.a));
@@ -907,6 +909,10 @@ function renderStats(){
   // 4 Cash
   if(depB.length){const rd=rs.filter(r=>BRANCHES[r.branch].dep),c2=rd.reduce((s,r)=>s+r.totals.cash,0),dp2=rd.reduce((s,r)=>s+r.totals.deposit,0);
     h+=sec("#B7860B","#FCF5E3",mixed?"Cash &amp; AEON deposit · AEON/OBC":"Cash &amp; AEON deposit","",line("Cash sales",yen(c2),"Sales − cashless − delivery")+line("Deposited to AEON",yen(dp2))+sumRow("Difference",yen(dp2-c2),dp2-c2===0));}
+  if(depB.length){const lastF=b=>Object.keys(AB[b]).filter(x=>x<=days[days.length-1]&&!blank(AB[b][x].form.f.bank)).sort().pop(),L=depB.map(b=>[b,lastF(b)]),one=depB.length===1;let tb=0,ts=0,body="";
+    for(const [b,x] of L){if(!x){if(!one)body+=line(BRANCHES[b].name,"—","No balance entered yet");continue}const f=AB[b][x].form.f,bk=num(f.bank),st=num(f.storeExtra);tb+=bk;ts+=st;
+      body+=one?line("Bank account balance",yen(bk),"As of "+fmtD(x))+line("Cash in restaurant",yen(st),"Not counting the ¥50,000 float"):line(BRANCHES[b].name,yen(bk+st),`Bank ${yen(bk)} · cash ${yen(st)} · ${fmtD(x)}`)}
+    h+=sec("#5B6472","#EEF0F3",mixed?"Bank &amp; cash in restaurant · AEON/OBC":"Bank &amp; cash in restaurant","Latest",body+(one?"":line("Bank account balance",yen(tb))+line("Cash in restaurant",yen(ts)))+sumRow("Total funds",yen(tb+ts)));}
   if(regB.length){const rr=rs.filter(r=>!BRANCHES[r.branch].dep),deps=rr.filter(r=>r.totals.bankDeposit),c2=rr.reduce((s,r)=>s+r.totals.cash,0),bd=rr.reduce((s,r)=>s+r.totals.bankDeposit,0),rg=regB.length>1;
     const lastOf=b=>Object.keys(AB[b]).filter(x=>x<=days[days.length-1]&&AB[b][x].totals.counted!==null&&AB[b][x].totals.counted!==undefined).sort().pop();
     const lasts=regB.map(b=>[b,lastOf(b)]),regTot=lasts.reduce((s,[b,x])=>s+(x?AB[b][x].totals.counted:0),0),anyL=lasts.some(x=>x[1]);
