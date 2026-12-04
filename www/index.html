@@ -1178,7 +1178,7 @@ function showWarn(next){const bg=$("warnBg"),dp=!!(BRANCHES[session&&session.bra
     try{sessionStorage.setItem("gb_cnt",JSON.stringify({by:n,at:new Date().toISOString()}))}catch{}bg.classList.remove("open");next&&next()};
   bg.classList.add("open")}
 // Monthly sales targets (owner only). Sales = total sales incl. delivery.
-const TARGETS={otaru:4500000,teine:4000000,ishikari:4000000,kushiro:4000000,batachi:2000000,shinhassamu:3000000,iwamizawa:2500000,surya:1000000};
+const TARGETS={otaru:5500000,teine:4500000,ishikari:4500000,kushiro:4500000,batachi:2000000,shinhassamu:3500000,iwamizawa:2500000,surya:1000000};
 let tgtShown=false;
 function tgtCalc(){const ref=bizDay(),ym=ref.slice(0,7),y=+ym.slice(0,4),m=+ym.slice(5,7),dim=new Date(y,m,0).getDate();
   return Object.keys(TARGETS).map(b=>{const R=ownerFor(b),ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref).sort(),tg=TARGETS[b];if(!ds.length)return{b,tg,none:true};
