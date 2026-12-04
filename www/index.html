@@ -296,6 +296,17 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .warn .ask{padding:10px}.warn .q{font-size:20px;margin:0 0 8px}.warn .hint2{font-size:13px;margin:-2px 0 8px}.warn .ab button{padding:10px 8px;font-size:17px}
 .warn .wn{font-size:15px}.warn .nm{margin-top:8px}.warn .nm label{font-size:15px}.warn .nm input{padding:10px;font-size:17px;margin-bottom:8px}.warn .stop{font-size:16px}.warn .ok{padding:11px;font-size:18px}
 #tgtBox{padding-top:14px}.tg-s{font-size:12px;margin:0 0 8px}.tg-r{padding:8px 10px;margin:0 0 8px}.tg-n{font-size:15px;margin-bottom:2px}.tg-l{font-size:13.5px;line-height:1.45}.tg-m{font-size:12px}.tg-ok{font-size:13.5px;padding:8px 10px;margin:2px 0 8px}#tgtBox .wt{font-size:18px;line-height:1.3;margin:0 0 4px}#tgtBox .tg-r{padding:6px 10px;margin:0 0 6px}.tg-a{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:#16130F}.tg-a span{color:#B42318;font-weight:800;white-space:nowrap}#tgtBox .tg-m{margin-top:1px;font-size:12px;line-height:1.4;color:#6B3A35}
+/* manager target panel, design 8 (user, 2026-12-04) */
+.tg8{display:block;margin:0 16px 10px;background:#fff;border-radius:12px;border:1px solid #E7E2DC;padding:12px 14px}
+.tg8 .tt{display:block;text-align:center;font-weight:800;font-size:18px;letter-spacing:.3px;margin:0 0 8px;color:#16130F}
+.tg8 .tr{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 6px}.tg8 .tr small{display:block;font-size:13px;font-weight:700;color:#6B6560}.tg8 .tvw{text-align:right}
+.tg8 .sv{font-size:24px;font-weight:900;line-height:1.1}.tg8 .tv{font-size:18px;font-weight:800;line-height:1.1;color:#16130F}
+.tg8 .gb{position:relative;display:block;height:42px;border-radius:10px;overflow:hidden;background:#5B6472}
+.tg8 .gb i{position:absolute;left:0;top:0;bottom:0;transition:width .9s ease}
+.tg8 .gb u{position:absolute;top:0;bottom:0;width:5px;margin-left:-2px;background:#FFC20E;z-index:1}
+.tg8 .gb .rl{position:absolute;right:12px;top:0;bottom:0;display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:15px;white-space:nowrap;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.35)}.tg8 .gb .rl b{font-size:20px}
+.tg8 .tc{display:block;margin:7px 0 0;color:#B42318;font-size:13.5px;font-weight:700}
+.tg8.behind .sv{color:#B42318}.tg8.behind .gb i{background:#B42318}.tg8.ahead .sv{color:#1E7B3A}.tg8.ahead .gb i{background:#1E7B3A}
 </style>
 </head>
 <body>
@@ -1227,15 +1238,17 @@ function tgPace(R,b){const ref=bizDay(),ym=ref.slice(0,7),dim=new Date(+ym.slice
 const TGT_FROM=11; // forecast warnings only from this day of the month; before it, status only
 const tgDay=()=>+(window.__tgtDay||bizDay().slice(8));
 const npd=n=>String(n).replace(/\d/g,d=>"०१२३४५६७८९"[d]);
+// Manager target panel "design 8" (user, 2026-12-04): sales | target, split bar with remaining, yellow line = should be today.
+// Red when below the line, green at/above. From the 15th, 15% or more below the line -> small Nepali warning.
+const TGT_WARN_DAY=15,TGT_WARN_GAP=0.15;
 function tgLine(){const el=$("tgLine");if(!el)return;if(!session||isOwner()){el.classList.add("hidden");return}const p=tgPace(reports(),session.branch);if(!p){el.classList.add("hidden");return}
-  const late=tgDay()>=TGT_FROM,done=p.mtd/p.tg*100,exp=p.tg*p.el/p.dim,ep=Math.min(100,exp/p.tg*100);
-  const behind=p.mtd<exp;el.className="tgline ga"+(behind?" behind":" ahead")+(late?(p.pct<80?" bad":p.pct<100?" mid":" good"):" neu");
-  const h=`<span class="tl tt">${esc((SHORT[session.branch]||"").toUpperCase())} SALES TARGET STATUS</span><span class="gp">${Math.floor(done)}%<small> of target</small></span>`+
-    `<span class="gb"><i style="width:${Math.min(100,done).toFixed(1)}%"></i><u style="left:${ep.toFixed(1)}%"></u></span>`+
-    `<span class="gm"><em style="left:${ep.toFixed(1)}%">▲</em></span>`+
-    `<span class="tbl"><span>Sales 1–${p.el} ${p.mo} <b class="gs">${yen(p.mtd)}</b></span><span>आजसम्म हुनुपर्ने <b>${yen(Math.round(exp))}</b></span></span>`+
-    `<span class="tbl"><span>Target <b>${yen(p.tg)}</b></span><span>Still needed <b>${yen(Math.max(0,p.tg-p.mtd))}</b></span></span>`+
-    (late&&p.pct<80?`<span class="tc">⚠ यस्तो सेलले टार्गेट पूरा हुँदैन। ${npd(100-p.pct)}% कम सेल छ।<br>के गर्ने? ओनरसँग कुरा गर्नुहोस्।</span>`:"");
+  const done=p.mtd/p.tg*100,exp=p.tg*p.el/p.dim,ep=Math.min(100,exp/p.tg*100),behind=p.mtd<exp,left=Math.max(0,p.tg-p.mtd);
+  const warn=tgDay()>=TGT_WARN_DAY&&p.mtd<=exp*(1-TGT_WARN_GAP);
+  el.className="tg8 "+(behind?"behind":"ahead");
+  const h=`<span class="tt">${esc((SHORT[session.branch]||"").toUpperCase())} SALES TARGET STATUS</span>`+
+    `<span class="tr"><span><small>बिक्री</small><b class="sv">${yen(p.mtd)}</b></span><span class="tvw"><small>टार्गेट</small><b class="tv">${yen(p.tg)}</b></span></span>`+
+    `<span class="gb"><i style="width:${Math.min(100,done).toFixed(1)}%"></i><u style="left:${ep.toFixed(1)}%"></u><span class="rl">${left?`बाँकी <b>${yen(left)}</b>`:`<b>टार्गेट पूरा ✓</b>`}</span></span>`+
+    (warn?`<span class="tc">⚠ यसरी टार्गेट पुग्दैन। क्याम्पेन वा चिराशी गर्नुहोस्।</span>`:"");
   if(el.dataset.h===h)return;el.dataset.h=h;el.innerHTML=h;const bi=el.querySelector(".gb i");if(bi){const w=bi.style.width;bi.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>bi.style.width=w))}}
 function showTargets(force){if(!isOwner()||!OWN)return;const L=tgtCalc(),miss=L.filter(x=>x.miss);if(!miss.length&&!force)return;
   const mo=dObj(bizDay()).toLocaleDateString("en-GB",{month:"long"});
