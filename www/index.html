@@ -277,6 +277,13 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .card.sec .addline{color:var(--c)}
 .card.sec .colh{background:#fff;padding-top:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* compact popups so they fit small screens */
+.warn-bg{padding:12px}.warn{max-height:calc(100% - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 12px}
+.warn .wt{font-size:18px;margin-bottom:8px}.warn .nl{font-size:18px;line-height:1.45;padding-left:26px;margin:2px 0 6px}.warn .np{font-size:16px;line-height:1.45;margin:0 0 10px}
+.warn .newp{padding:8px 12px 2px;margin:0 0 10px}.warn .newp .np{margin:0 0 6px}.warn .depn{font-size:15px;line-height:1.45;padding:8px 12px;margin:0 0 10px}
+.warn .ask{padding:10px}.warn .q{font-size:20px;margin:0 0 8px}.warn .hint2{font-size:13px;margin:-2px 0 8px}.warn .ab button{padding:10px 8px;font-size:17px}
+.warn .wn{font-size:15px}.warn .nm{margin-top:8px}.warn .nm label{font-size:15px}.warn .nm input{padding:10px;font-size:17px;margin-bottom:8px}.warn .stop{font-size:16px}.warn .ok{padding:11px;font-size:18px}
+#tgtBox{padding-top:14px}.tg-s{font-size:12px;margin:0 0 8px}.tg-r{padding:8px 10px;margin:0 0 8px}.tg-n{font-size:15px;margin-bottom:2px}.tg-l{font-size:13.5px;line-height:1.45}.tg-m{font-size:12px}.tg-ok{font-size:13.5px;padding:8px 10px;margin:2px 0 8px}#tgtBox .wt{font-size:18px;line-height:1.3;margin:0 0 4px}#tgtBox .tg-r{padding:6px 10px;margin:0 0 6px}.tg-a{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:#16130F}.tg-a span{color:#B42318;font-weight:800;white-space:nowrap}#tgtBox .tg-m{margin-top:1px;font-size:12px;line-height:1.4;color:#6B3A35}
 </style>
 </head>
 <body>
@@ -1188,8 +1195,8 @@ function tgtCalc(){const ref=bizDay(),ym=ref.slice(0,7),y=+ym.slice(0,4),m=+ym.s
   return Object.keys(TARGETS).map(b=>{const R=ownerFor(b),ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref).sort(),tg=TARGETS[b];if(!ds.length)return{b,tg,none:true};
     const mtd=ds.reduce((s,d)=>{const t=R[d].totals;return s+t.sales+(BRANCHES[b].dep?0:(t.delivery||0))},0),el=+ds[ds.length-1].slice(8),avg=mtd/el,fc=Math.round(avg*dim),left=dim-el;
     return{b,tg,mtd,el,avg,fc,left,need:left>0?Math.max(0,(tg-mtd)/left):0,miss:fc<tg}})}
-const TGT_DAYS=[7,14,21]; // popup only on these days of the month, once per day
-function tgtAuto(){const d=new Date(),k=iso(d);if(window.__tgtForce)return showTargets();if(!TGT_DAYS.includes(d.getDate()))return;let seen="";try{seen=localStorage.getItem("gb_tgt")||""}catch{}if(seen===k)return;try{localStorage.setItem("gb_tgt",k)}catch{}showTargets()}
+// owner target popup: every day, first owner sign-in of the day
+function tgtAuto(){const d=new Date(),k=iso(d);if(window.__tgtForce)return showTargets();let seen="";try{seen=localStorage.getItem("gb_tgt")||""}catch{}if(seen===k)return;try{localStorage.setItem("gb_tgt",k)}catch{}showTargets()}
 function tgPace(R,b){const ref=bizDay(),ym=ref.slice(0,7),dim=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate(),tg=TARGETS[b];
   const ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref&&R[d].submittedAt&&R[d].totals).sort();if(!tg||!ds.length)return null;
   const mtd=ds.reduce((s,d)=>{const t=R[d].totals;return s+t.sales+(BRANCHES[b].dep?0:(t.delivery||0))},0),el=+ds[ds.length-1].slice(8),avg=mtd/el,fc=Math.round(avg*dim);
@@ -1200,11 +1207,11 @@ function tgLine(){const el=$("tgLine");if(!el)return;if(!session||isOwner()){el.
   const h=`<span class="tl"><b>${p.mo}</b> ${yen(Math.round(p.avg))}/day · target ${yen(Math.round(p.day))} · <b>${p.pct}%</b></span><span class="tb"><i style="width:${Math.min(100,p.mtd/p.tg*100).toFixed(1)}%"></i><u style="left:${(p.el/p.dim*100).toFixed(1)}%"></u></span><span class="tbl"><span>Sales 1–${p.el} ${p.mo}: <b>${yen(p.mtd)}</b></span><span>Target ${yen(p.tg)}</span></span>`+(p.pct<80?`<span class="tc">⚠ यस्तो सेलले टार्गेट पूरा हुँदैन। ${npd(100-p.pct)}% कम सेल छ।<br>के गर्ने? ओनरसँग कुरा गर्नुहोस्।</span>`:"");if(el.dataset.h===h)return;el.dataset.h=h;el.innerHTML=h;const bi=el.querySelector(".tb i");if(bi){const w=bi.style.width;bi.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>bi.style.width=w))}}
 function showTargets(force){if(!isOwner()||!OWN)return;const L=tgtCalc(),miss=L.filter(x=>x.miss);if(!miss.length&&!force)return;
   const mo=dObj(bizDay()).toLocaleDateString("en-GB",{month:"long"});
-  let h=miss.length?`<p class="wt">⚠ ${miss.length} branch${miss.length>1?"es":""} will not reach the ${mo} target with current sales</p>`:`<p class="wt" style="color:#1E7B3A">✓ All branches on track for ${mo}</p>`;
-  h+=`<p class="tg-s">Forecast = daily average so far × days in ${mo} · sales incl. delivery</p>`;
-  for(const x of miss)h+=`<div class="tg-r"><div class="tg-n">${esc(BRANCHES[x.b].name)}</div><div class="tg-l"><span>Monthly target</span><b>${yen(x.tg)}</b></div><div class="tg-l"><span>Forecast</span><b style="color:#B42318">${yen(x.fc)}</b></div><div class="tg-l"><span>Short by</span><b style="color:#B42318">${yen(x.tg-x.fc)}</b></div><div class="tg-m">Now ${yen(Math.round(x.avg))}/day · needs ${yen(Math.round(x.need))}/day for the last ${x.left} day${x.left===1?"":"s"}</div></div>`;
-  const ok=L.filter(x=>!x.miss&&!x.none);if(ok.length)h+=`<p class="tg-ok">✓ On track: ${ok.map(x=>CHIP[x.b]).join(", ")}</p>`;
-  const nn=L.filter(x=>x.none);if(nn.length)h+=`<p class="tg-s">No reports yet this month: ${nn.map(x=>CHIP[x.b]).join(", ")}</p>`;
+  let h=miss.length?`<p class="wt">⚠ ${miss.length} branch${miss.length>1?"es":""} will miss the ${mo} target</p>`:`<p class="wt" style="color:#1E7B3A">✓ All branches on track for ${mo}</p>`;
+  h+=`<p class="tg-s">Forecast = daily average so far × days in month · sales incl. delivery</p>`;
+  for(const x of miss)h+=`<div class="tg-r"><div class="tg-a"><b>${esc(SHORT[x.b])}</b><span>${Math.round(x.fc/x.tg*100)}% · short ${yen(x.tg-x.fc)}</span></div><div class="tg-m">Target ${yen(x.tg)} · forecast ${yen(x.fc)}<br>Now ${yen(Math.round(x.avg))}/day → needs ${yen(Math.round(x.need))}/day</div></div>`;
+  const ok=L.filter(x=>!x.miss&&!x.none);if(ok.length)h+=`<p class="tg-ok">✓ On track: ${ok.map(x=>`${esc(SHORT[x.b])} ${Math.round(x.fc/x.tg*100)}%`).join(", ")}</p>`;
+  const nn=L.filter(x=>x.none);if(nn.length)h+=`<p class="tg-s">No reports yet this month: ${nn.map(x=>esc(SHORT[x.b])).join(", ")}</p>`;
   h+=`<button class="ok" id="tgtOk">OK</button>`;$("tgtBox").innerHTML=h;$("tgtOk").onclick=()=>$("tgtBg").classList.remove("open");$("tgtBox").scrollTop=0;$("tgtBg").classList.add("open")}
 const cntGet=()=>{try{return JSON.parse(sessionStorage.getItem("gb_cnt")||"null")}catch{return null}};
 function enterApp(){
