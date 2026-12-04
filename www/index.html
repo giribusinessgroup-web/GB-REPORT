@@ -370,13 +370,14 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
       <div class="row sum"><span class="k">Difference</span><span class="v" id="gap">¥0</span></div>
     </div>
     <div class="card sec" style="--c:#5B6472;--ct:#EEF0F3" id="fundCard"><div class="card-h"><h3><span class="sn">0</span><svg class="si" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 9.5h.01M18 15.5h.01"/></svg>Funds &amp; restaurant cash</h3></div>
-      <div class="row"><span class="k">Bank cash today<small>Bank account balance today</small></span><label class="in"><span>¥</span><input data-k="bank" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row"><span class="k">Withdrawal today<small>From bank to restaurant · 0 if none</small></span><label class="in"><span>¥</span><input data-k="withdraw" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row" id="fOpenRow"><span class="k" style="color:var(--ink2)">Yesterday restaurant cash<small id="fOpenSrc">—</small></span><span class="v" id="fOpen">—</span></div>
-      <div class="row"><span class="k" style="color:var(--ink2)">+ Withdrawal − food − non-food</span><span class="v" id="fMove">¥0</span></div>
-      <div class="row sum"><span class="k">= आज रेस्टुरेन्टमा हुनुपर्ने क्यास<small>Should be in restaurant today · automatic</small></span><span class="v" id="fExp">—</span></div>
-      <div class="row"><span class="k">गनेर राखिएको पैसा<small>Counted cash kept · ५ मान बाहेक</small></span><label class="in"><span>¥</span><input data-k="bagCount" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row sum"><span class="k">Difference</span><span class="v" id="fGap">—</span></div>
+      <div class="row"><span class="k">Bank cash today<small>Bank account balance today · record only</small></span><label class="in"><span>¥</span><input data-k="bank" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row" id="fOpenRow"><span class="k" style="color:var(--ink2)"><b class=fl>A</b>Yesterday restaurant cash<small id="fOpenSrc">—</small></span><span class="v" id="fOpen">—</span></div>
+      <div class="row"><span class="k"><b class=fl>B</b>+ Withdrawal today<small>From bank to restaurant · 0 if none</small></span><label class="in"><span>¥</span><input data-k="withdraw" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k" style="color:var(--ink2)"><b class=fl>C</b>− Food expenses<small>From section 1 · automatic</small></span><span class="v" id="fFood">¥0</span></div>
+      <div class="row"><span class="k" style="color:var(--ink2)"><b class=fl>D</b>− Non-food expenses<small>From section 2 · automatic</small></span><span class="v" id="fOther">¥0</span></div>
+      <div class="row sum"><span class="k"><b class=fl>E</b>= आज रेस्टुरेन्टमा हुनुपर्ने क्यास<small>E = A + B − C − D<br><span id="fExpF"></span></small></span><span class="v" id="fExp">—</span></div>
+      <div class="row"><span class="k"><b class=fl>F</b>गनेर राखिएको पैसा<small>Counted cash kept · ५ मान बाहेक</small></span><label class="in"><span>¥</span><input data-k="bagCount" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row sum"><span class="k">Difference<small>= F − E<span id="fGapF"></span></small></span><span class="v" id="fGap">—</span></div>
       <div style="margin:10px 12px 12px;padding:10px 12px;border:2px solid #B42318;border-radius:10px;background:#FDECEA;color:#8A1A12;font-size:17px;font-weight:700;line-height:1.5;text-align:center">यदि नगनिकन राखिएको छ भने कमी भएको पैसा तपाईंले राख्नुपर्छ।</div>
     </div>
 
@@ -702,7 +703,7 @@ function render(){
   const R=d?null:regInfo(all,cur.date,t);
   if(d){const pv=prevBag(all,cur.date),has=!blank(cur.form.f.bagPrev);
     $("fOpen").textContent=has?yen(num(cur.form.f.bagPrev)):"—";$("fOpenSrc").innerHTML=pv?`From ${esc(dObj(pv).toLocaleDateString("en-GB",{day:"numeric",month:"short"}))} report`:has?`Entered by manager · <a href="#" id="bagEdit">change</a>`:"Tap a box below to enter it";
-    $("fMove").textContent=yen(t.withdraw-t.food-t.other);$("fExp").textContent=has?yen(t.storeExtra):"—";$("fExp").style.color=t.storeExtra<0?"var(--bad)":"";$("fGap").textContent=t.bagGap===null?"—":t.bagGap===0?"✓ Matches":yen(t.bagGap)+(t.bagGap<0?" short":" over");$("fGap").style.color=t.bagGap===null?"var(--muted)":t.bagGap===0?"var(--ok)":"var(--bad)";
+    $("fFood").textContent=yen(t.food);$("fOther").textContent=yen(t.other);$("fExpF").textContent=has?`${fmt(t.bagPrev)} + ${fmt(t.withdraw)} − ${fmt(t.food)} − ${fmt(t.other)}`:"";$("fGapF").textContent=t.bagGap===null?"":` = ${fmt(t.bagCount)} − ${fmt(t.storeExtra)}`;$("fExp").textContent=has?yen(t.storeExtra):"—";$("fExp").style.color=t.storeExtra<0?"var(--bad)":"";$("fGap").textContent=t.bagGap===null?"—":t.bagGap===0?"✓ Matches":yen(t.bagGap)+(t.bagGap<0?" short":" over");$("fGap").style.color=t.bagGap===null?"var(--muted)":t.bagGap===0?"var(--ok)":"var(--bad)";
     const be=$("bagEdit");if(be)be.onclick=e=>{e.preventDefault();ydAsk(null)};}
   $("regCard").classList.toggle("hidden",d);$("bankCard").classList.toggle("hidden",d);$("hDepWrap").firstChild.textContent=d?"Cash to deposit":"Cash in register";
   document.querySelectorAll(".note.rec").forEach(n=>n.textContent=d?"Paid from restaurant cash":"Paid from register");
