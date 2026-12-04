@@ -239,6 +239,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .warn .nm{margin-top:12px}.warn .nm label{display:block;font-size:17px;font-weight:700;margin-bottom:6px;color:#16130F}
 .warn .nm input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:2px solid #D8CFC6;font:inherit;font-size:19px;margin-bottom:10px}
 .warn .stop{margin:12px 0 0;font-size:19px;font-weight:700;color:#B42318;line-height:1.5;text-align:center}
+.tgline{margin:0 16px 10px;padding:9px 12px;border-radius:10px;font-size:13.5px;line-height:1.45;font-weight:600;background:#E8F5EC;color:#145A2A;border:1.5px solid #1E7B3A}.tgline.mid{background:#FFF6DB;color:#7A5A00;border-color:#B7860B}.tgline.bad{background:#FDECEA;color:#8A1A12;border-color:#B42318}.tgline .tl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}.tgline .tc{text-align:center;display:block;margin-top:5px;font-size:15px;font-weight:800;color:#B42318}
 #tgtBox{max-height:88%;overflow:auto;padding-top:18px}#tgtBox .wt{margin:0 0 4px;font-size:21px;line-height:1.35}.tg-s{font-size:13px;color:#6B645D;margin:0 0 12px}.tg-r{border:2px solid #B42318;background:#FDECEA;border-radius:12px;padding:10px 12px;margin:0 0 10px}.tg-n{font-weight:800;font-size:17px;color:#16130F;margin-bottom:4px}.tg-l{display:flex;justify-content:space-between;font-size:15px;line-height:1.6;color:#4A443E}.tg-l b{color:#16130F}.tg-m{margin-top:4px;font-size:13px;color:#8A1A12;line-height:1.45}.tg-ok{margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#E8F5EC;border:2px solid #1E7B3A;color:#145A2A;font-weight:700;font-size:15px;line-height:1.5}
 .warn .ok{width:100%;padding:14px;border:none;border-radius:12px;background:#B42318;color:#fff;font:inherit;font-weight:700;font-size:22px;cursor:pointer}
 .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:70;display:none}
@@ -306,6 +307,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
       <input type="date" id="date" class="hidden">
       <span class="badge neutral" id="status">Draft</span>
     </div>
+    <div class="tgline hidden" id="tgLine"></div>
     <div class="editing hidden" id="editing"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span id="editingTxt">Editing a past report</span><button id="backToday">Today</button></div>
 
     <div class="hero idle" id="todayHero">
@@ -667,6 +669,7 @@ function openDate(date){
   render();$("vToday").scrollTop=0;
 }
 function render(){
+  tgLine();
   {const a0=reports();if(dep()){const pv=prevBag(a0,cur.date);if(pv&&!cur.submittedAt||pv&&cur.editing)cur.form.f.bagPrev=String(a0[pv].totals.bagCount!=null?a0[pv].totals.bagCount:a0[pv].totals.storeExtra);}}
   const t=calcForm(cur.form),all=reports(),d=dep();
   const tillY=monthBefore(all,cur.date,"sales"),delM=monthBefore(all,cur.date,"delivery")+t.delivery;
@@ -1186,6 +1189,13 @@ function tgtCalc(){const ref=bizDay(),ym=ref.slice(0,7),y=+ym.slice(0,4),m=+ym.s
     return{b,tg,mtd,el,avg,fc,left,need:left>0?Math.max(0,(tg-mtd)/left):0,miss:fc<tg}})}
 const TGT_DAYS=[7,14,21]; // popup only on these days of the month, once per day
 function tgtAuto(){const d=new Date(),k=iso(d);if(window.__tgtForce)return showTargets();if(!TGT_DAYS.includes(d.getDate()))return;let seen="";try{seen=localStorage.getItem("gb_tgt")||""}catch{}if(seen===k)return;try{localStorage.setItem("gb_tgt",k)}catch{}showTargets()}
+function tgPace(R,b){const ref=bizDay(),ym=ref.slice(0,7),dim=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate(),tg=TARGETS[b];
+  const ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref&&R[d].submittedAt&&R[d].totals).sort();if(!tg||!ds.length)return null;
+  const mtd=ds.reduce((s,d)=>{const t=R[d].totals;return s+t.sales+(BRANCHES[b].dep?0:(t.delivery||0))},0),el=+ds[ds.length-1].slice(8),avg=mtd/el,fc=Math.round(avg*dim);
+  return{tg,mtd,el,avg,fc,dim,day:tg/dim,pct:Math.round(fc/tg*100),mo:dObj(ref).toLocaleDateString("en-GB",{month:"short"})}}
+function tgLine(){const el=$("tgLine");if(!el)return;if(!session||isOwner()){el.classList.add("hidden");return}const p=tgPace(reports(),session.branch);if(!p){el.classList.add("hidden");return}
+  el.className="tgline"+(p.pct<80?" bad":p.pct<100?" mid":"");
+  el.innerHTML=`<span class="tl"><b>${p.mo}</b> ${yen(Math.round(p.avg))}/day · target ${yen(Math.round(p.day))} · <b>${p.pct}%</b></span>`+(p.pct<80?`<span class="tc">⚠ Sales target will not be achieved. Shall we do a campaign?</span>`:"")}
 function showTargets(force){if(!isOwner()||!OWN)return;const L=tgtCalc(),miss=L.filter(x=>x.miss);if(!miss.length&&!force)return;
   const mo=dObj(bizDay()).toLocaleDateString("en-GB",{month:"long"});
   let h=miss.length?`<p class="wt">⚠ ${miss.length} branch${miss.length>1?"es":""} will not reach the ${mo} target with current sales</p>`:`<p class="wt" style="color:#1E7B3A">✓ All branches on track for ${mo}</p>`;
