@@ -241,6 +241,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .warn .stop{margin:12px 0 0;font-size:19px;font-weight:700;color:#B42318;line-height:1.5;text-align:center}
 .tgline{margin:0 16px 10px;padding:9px 12px;border-radius:10px;font-size:13.5px;line-height:1.45;font-weight:600;background:#E8F5EC;color:#145A2A;border:1.5px solid #1E7B3A}.fl{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#5B6472;color:#fff;font-size:12px;margin-right:6px;vertical-align:1px}
 .fbh{display:flex;justify-content:space-between;gap:8px;padding:10px 16px 6px;background:var(--fill);font-size:14px;border-top:1px solid #E5DED6}.fbh span{font-weight:800;white-space:nowrap}
+.errl{margin:0 0 6px;padding-left:22px;font-size:16px;line-height:1.5;color:#16130F}.errl li{margin-bottom:8px}.errl b{color:#B42318}.errwhy{display:block;width:100%;margin-top:10px;padding:8px;border:none;background:none;color:#5B6472;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
 .otgw{padding:4px 16px 6px}.otg{padding:9px 0;border-bottom:1px solid var(--line,#EEE8E1)}.otg:last-child{border-bottom:none}.otg-a{display:flex;justify-content:space-between;gap:8px;font-size:15px}.otg-a span{font-weight:700;white-space:nowrap}.otg-m{font-size:12px;color:var(--muted);line-height:1.4}.otg-n{padding:0 16px 10px;font-size:12px;color:var(--muted)}
 .otg .tb{position:relative;display:block;height:10px;margin:6px 0 4px;border-radius:5px;background:rgba(0,0,0,.08)}.otg .tb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#2a6fc7}.otg .tb u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#16130F;opacity:.5}
 .otg.good .tb i{background:#1E7B3A}.otg.good .otg-a span{color:#1E7B3A}.otg.mid .tb i{background:#C99200}.otg.mid .otg-a span{color:#8A6400}.otg.bad .tb i{background:#B42318}.otg.bad .otg-a span{color:#B42318}
@@ -471,6 +472,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
   <div class="kbar" id="kbar"><div class="prog" id="kprog"></div><button id="kprev" aria-label="Previous field">‹</button><div class="lbl" id="klbl"></div><button id="kdone">Done</button><button class="nx" id="knext">Next ›</button></div>
   <div class="warn-bg" id="ydBg" role="dialog" aria-modal="true"><div class="warn"><p class="q" style="margin:4px 0 8px">हिजो रेस्टुरेन्टमा रेजीको ५ मान बाहेक ब्यागमा कति क्यास थियो?</p><p class="np" style="text-align:center;font-size:16px">Yesterday restaurant cash · not counting ¥50,000</p><div class="nm"><input id="ydIn" inputmode="numeric" placeholder="¥" style="font-size:26px;text-align:right"></div><button class="ok" id="ydOk">OK</button></div></div>
   <div class="warn-bg" id="bagBg" role="dialog" aria-modal="true"><div class="warn"><p class="q" style="margin:4px 0 14px"><span id="bagWho"></span> जी, रेस्टुरेन्ट ब्यागको पैसा गन्नुभयो?</p><div class="depn" style="border-color:#B42318;background:#FDECEA">यदि नगनी झुट बोल्नुभयो र पैसा कमी भयो भने तपाईंले हाल्नुपर्नेछ।</div><div class="ab"><button class="yes" id="bagYes">गनें</button><button class="no" id="bagNo">गनेको छैन</button></div><p class="stop hidden" id="bagStop">पहिले रेस्टुरेन्ट ब्यागको पैसा गनेर मात्र लेख्नुहोस्।</p></div></div>
+  <div class="warn-bg" id="errBg" role="dialog" aria-modal="true"><div class="warn"><p class="q" style="margin:2px 0 10px">⚠ गल्ती भेटियो</p><ol class="errl" id="errList"></ol><p class="np" style="text-align:center;margin:6px 0 12px">माथिको अंक जाँचेर सच्याउनुहोस्। नसच्याई पठाउन मिल्दैन।</p><button class="ok" id="errOk">ठीक छ, सच्याउँछु</button><button class="errwhy" id="errWhy">गनेर हेर्दा पनि पैसा साँच्चै फरक छ</button><div class="nm hidden" id="errWhyBox"><label>फरक हुनुको कारण (ओनरले हेर्नुहुन्छ)</label><input id="errReason" autocomplete="off" placeholder="कारण लेख्नुहोस्"><button class="ok" id="errSend" style="background:#5B6472">कारण सहित पठाउनुहोस्</button></div></div></div>
   <div class="warn-bg" id="tgtBg" role="dialog" aria-modal="true"><div class="warn" id="tgtBox"></div></div>
   <div class="warn-bg" id="warnBg" role="dialog" aria-modal="true"><div class="warn"><div class="newp" id="newP"><ol class="nl"><li>कुल ग्राहक संख्या</li><li>रसिद Z नम्बर</li><li>Total items sold (कुल बिक्री आइटम)</li></ol><p class="np">यी लेख्ने ठाउँ थपिएको छ। त्यही ठाउँमा लेख्नुहोस्।</p></div><div class="depn hidden" id="warnDep">आजदेखि <b>बैंक खातामा भएको पैसा</b> र <b>रेस्टुरेन्टमा भएको पैसा (५०,००० बाहेक)</b> पनि लेख्नुहोस्। बैंकबाट पैसा झिकेको दिन त्यो रकम पनि लेख्नुहोस्।</div><div class="ask"><p class="q">आज रेजीको पैसा गनियो?</p><p class="hint2">एउटा छान्नुहोस्</p><div class="ab"><button class="yes" id="cntYes">गनें</button><button class="no" id="cntNo">गनेको छैन</button></div><div class="nm hidden" id="cntNameBox"><label>गन्ने व्यक्तिको नाम</label><p class="wn">गनेको छैन र पैसा कमी भयो भने यो व्यक्तिले पैसा हाल्नुपर्छ।</p><input id="cntName" autocomplete="off" placeholder="नाम लेख्नुहोस्"><button class="ok" id="cntGo">अगाडि बढ्नुहोस्</button></div><p class="stop hidden" id="cntStop">रेजीको पैसा नगनी अगाडि बढ्न मिल्दैन। पहिले पैसा गनेर आउनुहोस्।</p></div></div></div>
   <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
@@ -783,6 +785,7 @@ $("btnSubmit").onclick=()=>{
   if(t.delIn&&t.takeout<0){toast(`Takeout must include delivery (${yen(t.delivery)}). Takeout is only ${yen(t.takeoutIn)}`,6000);focusField(document.querySelector('[data-k=takeout]'));return}
   if(!t.typeOk){toast(`Eat-in + takeout must equal total sales ${yen(t.regSales)}. Eat-in should be ${yen(t.regSales-t.takeoutIn)}`,6000);focusField(document.querySelector('[data-k=eatin]'));return}
   if(!cur.dateOk){askDate();return}
+  {const E=entryErrors(t);if(!E.cash.length)delete cur.form.diffReason;if(E.hard.length||(E.cash.length&&!cur.form.diffReason)){showErr(E);return}}
   const all=reports(),form=JSON.parse(JSON.stringify(cur.form));
   form.food=form.food.filter(r=>r.n||!blank(r.a));form.other=form.other.filter(r=>r.n||!blank(r.a));
   {const c=cntGet();if(c)form.cnt=c}
@@ -973,6 +976,7 @@ function renderStats(){
         line("<b class=fl>A</b> Yesterday restaurant cash",yen(t.bagPrev),"Bag · not counting ¥50,000")+line("<b class=fl>B</b> + Withdrawal today",yen(num(f.withdraw)),"From bank to restaurant")+
         line("<b class=fl>C</b> − Food expenses",yen(t.food))+line("<b class=fl>D</b> − Non-food expenses",yen(t.other))+
         line("<b class=fl>E</b> = Should be in restaurant",yen(t.storeExtra),`E = A + B − C − D<br>${fmt(t.bagPrev)} + ${fmt(num(f.withdraw))} − ${fmt(t.food)} − ${fmt(t.other)}`,true)+line("<b class=fl>F</b> Counted cash kept",cnt?yen(t.bagCount):"—","Entered by manager")+
+        (r.form.diffReason?line("Manager's reason",`<span style="font-size:13px;color:var(--bad)">${esc(r.form.diffReason)}</span>`):"")+
         sumRow(`Difference <small style='font-weight:600;color:var(--muted)'>= F − E${cnt?` = ${fmt(t.bagCount)} − ${fmt(t.storeExtra)}`:""}</small>`,!cnt?"—":ok?"✓ ¥0":yen(gap),ok)}
     h+=sec("#5B6472","#EEF0F3",mixed?"Restaurant cash check · AEON/OBC":"Restaurant cash check",days.length>1?"Latest day":"",body);}
   if(regB.length){const rr=rs.filter(r=>!BRANCHES[r.branch].dep),deps=rr.filter(r=>r.totals.bankDeposit),c2=rr.reduce((s,r)=>s+r.totals.cash,0),bd=rr.reduce((s,r)=>s+r.totals.bankDeposit,0),rg=regB.length>1;
@@ -1246,6 +1250,20 @@ function showTargets(force){if(!isOwner()||!OWN)return;const L=tgtCalc(),miss=L.
   const ok=L.filter(x=>!x.miss&&!x.none);if(ok.length)h+=`<p class="tg-ok">✓ On track: ${ok.map(x=>`${esc(SHORT[x.b])} ${Math.round(x.fc/x.tg*100)}%`).join(", ")}</p>`;
   const nn=L.filter(x=>x.none);if(nn.length)h+=`<p class="tg-s">No reports yet this month: ${nn.map(x=>esc(SHORT[x.b])).join(", ")}</p>`;
   h+=`<button class="ok" id="tgtOk">OK</button>`;$("tgtBox").innerHTML=h;$("tgtOk").onclick=()=>$("tgtBg").classList.remove("open");$("tgtBox").scrollTop=0;$("tgtBg").classList.add("open")}
+// Nepali entry-error check before submit (user 2026-12-04)
+const ny=v=>"¥"+Math.abs(Math.round(v)).toLocaleString("en-US");
+function entryErrors(t){const f=cur.form.f,hard=[],cash=[];
+  const cards=num(f.coupon),g=num(f.guests);if(cards>0&&g>0&&cards>g)hard.push(`¥500 कुपन कार्ड: ${cards.toLocaleString("en-US")} कार्ड लेखिएको छ, तर ग्राहक ${g} जना मात्र। कार्डको <b>संख्या</b> लेख्नुहोस्, रकम होइन।`);
+  if(dep()){if(t.gap!==0)cash.push(`AEON मा जम्मा गरेको पैसा मिलेन। जम्मा गर्नुपर्ने ${ny(t.cash)}, लेखिएको ${ny(t.deposit)} — <b>${ny(t.gap)} ${t.gap<0?"कम":"बढी"}</b>।`);
+    if(t.bagGap!==null&&t.bagGap!==0)cash.push(`रेस्टुरेन्ट क्यास मिलेन। हुनुपर्ने ${ny(t.storeExtra)}, गनेर लेखिएको ${ny(t.bagCount)} — <b>${ny(t.bagGap)} ${t.bagGap<0?"कम":"बढी"}</b>।`+(Math.abs(t.bagGap)>=Math.max(100000,t.storeExtra*0.5)?" अंक धेरै फरक छ, एउटा अंक बढी/कम टाइप भयो कि हेर्नुहोस्।":""));}
+  else{const R=regInfo(reports(),cur.date,t);if(R.gap!==null&&R.gap!==0)cash.push(`रेजीको पैसा मिलेन। हुनुपर्ने ${ny(R.expected)} — <b>${ny(R.gap)} ${R.gap<0?"कम":"बढी"}</b>।`)}
+  return{hard,cash}}
+function showErr(E){const bg=$("errBg"),L=[...E.hard,...E.cash];
+  $("errList").innerHTML=L.map(x=>`<li>${x}</li>`).join("");$("errWhy").classList.toggle("hidden",!(E.cash.length&&!E.hard.length));$("errWhyBox").classList.add("hidden");$("errReason").value="";
+  $("errOk").onclick=()=>bg.classList.remove("open");
+  $("errWhy").onclick=()=>{$("errWhyBox").classList.remove("hidden");$("errReason").focus()};
+  $("errSend").onclick=()=>{const v=$("errReason").value.trim();if(v.length<5){toast("कारण लेख्नुहोस्");$("errReason").focus();return}cur.form.diffReason=v;cur.dirty=true;bg.classList.remove("open");$("btnSubmit").click()};
+  bg.classList.add("open")}
 const cntGet=()=>{try{return JSON.parse(sessionStorage.getItem("gb_cnt")||"null")}catch{return null}};
 function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
