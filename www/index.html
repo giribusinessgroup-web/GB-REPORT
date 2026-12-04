@@ -1207,7 +1207,8 @@ async function cloudSyncAll(){await cdbReady;if(!cdb||!session||isOwner())return
   if(n){const a=reports();for(const k in all)if(a[k]&&all[k].syncedAt)a[k].syncedAt=all[k].syncedAt;save(session.branch,a);if(cur&&!$("vToday").classList.contains("hidden"))render()}
   $("syncTxt")&&($("syncTxt").textContent=cdb?`${Object.values(reports()).filter(r=>r.syncedAt&&r.syncedAt===r.submittedAt).length} reports sent to the owner`:"Online saving unavailable. Reports stay on this device.");}
 function showWarn(next){const bg=$("warnBg"),dp=!!(BRANCHES[session&&session.branch]||{}).dep;$("warnErr").classList.toggle("hidden",(window.__noticeDay||bizDay())<"2026-12-05"); // submit-check notice from 5 Dec (user, 2026-12-04)
-  $("warnDep").classList.toggle("hidden",!dp);$("newP").classList.toggle("newp",dp);$("cntNameBox").classList.add("hidden");$("cntStop").classList.add("hidden");$("cntName").value="";$("cntYes").classList.remove("sel");$("cntNo").classList.remove("sel");
+  $("warnDep").classList.add("hidden");$("newP").classList.add("hidden"); // both notices removed (user, 2026-12-04); the boxes stay
+  $("cntNameBox").classList.add("hidden");$("cntStop").classList.add("hidden");$("cntName").value="";$("cntYes").classList.remove("sel");$("cntNo").classList.remove("sel");
   $("cntYes").onclick=()=>{$("cntYes").classList.add("sel");$("cntNo").classList.remove("sel");$("cntStop").classList.add("hidden");$("cntNameBox").classList.remove("hidden");$("cntName").focus()};
   $("cntNo").onclick=()=>{$("cntNo").classList.add("sel");$("cntYes").classList.remove("sel");$("cntNameBox").classList.add("hidden");$("cntStop").classList.remove("hidden")};
   $("cntGo").onclick=()=>{const n=$("cntName").value.trim();if(!n){$("cntName").focus();toast("नाम लेख्नुहोस्");return}
