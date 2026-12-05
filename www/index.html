@@ -314,6 +314,10 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 #warnBg .ab button{padding:15px 8px;font-size:21px;border:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 #warnBg .ab .yes{background:#1E7B3A;color:#fff}#warnBg .ab .no{background:#5B6472;color:#fff}#warnBg .ab button.sel{outline:4px solid #F2B705;outline-offset:2px}
 #warnBg .ok{background:#1E7B3A}
+/* owner expenses card (user, 2026-12-05) */
+.exb{border-top:1px solid var(--line)}.exh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 16px 4px;font-size:15px}.exh span{font-size:13px;font-weight:700;color:var(--muted)}.exh.ut{border-top:2px solid #B42318;margin-top:4px;color:#B42318}
+.exs2{padding:4px 16px 2px;font-size:12px;font-weight:800;color:#9A5B13;text-transform:uppercase;letter-spacing:.4px}
+.row.exi{min-height:34px;font-size:14px;border-top:none;padding-left:26px}.row.exi.util .k,.row.exi.util .v{color:#B42318;font-weight:800}.row.exi .v small{font-size:12px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -992,6 +996,23 @@ function renderStats(){
         (r.form.diffReason?line("Manager's reason",`<span style="font-size:13px;color:var(--bad)">${esc(r.form.diffReason)}</span>`):"")+
         sumRow(`Difference <small style='font-weight:600;color:var(--muted)'>= F − E${cnt?` = ${fmt(t.bagCount)} − ${fmt(t.storeExtra)}`:""}</small>`,!cnt?"—":ok?"✓ ¥0":yen(gap),ok)}
     h+=sec("#5B6472","#EEF0F3",mixed?"Restaurant cash check · AEON/OBC":"Restaurant cash check",days.length>1?"Latest day":"",body);}
+  // Owner: food & non-food spend by branch, utilities in red + monthly utilities % of sales (user, 2026-12-05)
+  if(isOwner()){const UTIL=/gas|electric|elec|denki|water|suido|ガス|電気|水道|ग्यास|बिजुली|पानी/i,isU=n=>UTIL.test(n||"");
+    const agg=L=>{const m={};L.forEach(x=>{const a=num(x.a);if(!a)return;const k=String(x.n||"—").trim()||"—";m[k]=(m[k]||0)+a});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+    const itemRows=(L,util)=>{const top=L.slice(0,10),rest=L.slice(10).reduce((s,x)=>s+x[1],0);return top.map(([n,a])=>{const u=util&&isU(n);return `<div class="row exi${u?" util":""}"><span class="k">${u?"⚡ ":""}${esc(n)}</span><span class="v">${yen(a)}</span></div>`}).join("")+(rest?`<div class="row exi"><span class="k">Others</span><span class="v">${yen(rest)}</span></div>`:"")};
+    let body="",anyE=false;
+    BL.forEach(b=>{const R=days.map(d=>AB[b][d]).filter(Boolean);if(!R.length)return;const fo=agg(R.flatMap(r=>r.form.food||[])),ot=agg(R.flatMap(r=>r.form.other||[]));
+      const tf=fo.reduce((s,x)=>s+x[1],0),to=ot.reduce((s,x)=>s+x[1],0),bs=R.reduce((s,r)=>s+r.totals.sales-(r.totals.delInAmt||0),0);if(tf+to)anyE=true;
+      body+=`<div class="exb"><div class="exh"><b>${esc(BRANCHES[b].name)}</b><span>${yen(tf+to)}${bs?` · ${((tf+to)/bs*100).toFixed(1)}% of sales`:""}</span></div>`+
+        (tf+to?`<div class="exs2">Food ${yen(tf)}</div>${itemRows(fo,false)||'<div class="row exi"><span class="k" style="color:var(--muted)">none</span></div>'}<div class="exs2">Non-food ${yen(to)}</div>${itemRows(ot,true)||'<div class="row exi"><span class="k" style="color:var(--muted)">none</span></div>'}`:`<div class="row exi"><span class="k" style="color:var(--muted)">No expenses</span></div>`)+`</div>`});
+    // utilities for the month of the last selected day
+    const ym=days[days.length-1].slice(0,7),mo=fmtD(ym+"-01",{month:"long"});let ub="",UT=0,US=0;
+    BL.forEach(b=>{const R=Object.keys(AB[b]).filter(d=>d.startsWith(ym)&&d<=days[days.length-1]).map(d=>AB[b][d]);if(!R.length)return;
+      const u=R.flatMap(r=>r.form.other||[]).filter(x=>isU(x.n)).reduce((s,x)=>s+num(x.a),0),ms=R.reduce((s,r)=>s+r.totals.sales-(r.totals.delInAmt||0),0);UT+=u;US+=ms;
+      ub+=`<div class="row exi${u?" util":""}"><span class="k">${esc(SHORT[b]||b)}</span><span class="v">${u?yen(u)+` <small>${ms?(u/ms*100).toFixed(1):"0"}%</small>`:"—"}</span></div>`});
+    if(BL.length>1)ub+=sumRow(`All branches <small style="font-weight:600;color:var(--muted)">${US?(UT/US*100).toFixed(1):"0"}% of sales</small>`,yen(UT));
+    body+=`<div class="exh ut"><b>⚡ Utilities in ${mo}</b><span>gas · electricity · water</span></div>${ub}`;
+    h+=sec("#9A5B13","#FBF1E4",days.length>1?"Food & non-food spend":"Food & non-food spend today",grpMode?"by branch":"",body);}
   if(regB.length){const rr=rs.filter(r=>!BRANCHES[r.branch].dep),deps=rr.filter(r=>r.totals.bankDeposit),c2=rr.reduce((s,r)=>s+r.totals.cash,0),bd=rr.reduce((s,r)=>s+r.totals.bankDeposit,0),rg=regB.length>1;
     const lastOf=b=>Object.keys(AB[b]).filter(x=>x<=days[days.length-1]&&AB[b][x].totals.counted!==null&&AB[b][x].totals.counted!==undefined).sort().pop();
     const lasts=regB.map(b=>[b,lastOf(b)]),regTot=lasts.reduce((s,[b,x])=>s+(x?AB[b][x].totals.counted:0),0),anyL=lasts.some(x=>x[1]);
