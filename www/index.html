@@ -319,6 +319,11 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .exbox{margin:2px 12px 8px;border-radius:10px;padding:6px 10px 4px;border-left:5px solid}.exbox.food{background:#EEF7F0;border-color:#2E8B4A}.exbox.nonf{background:#EEF3FC;border-color:#2F6BC6}
 .exbh{display:flex;justify-content:space-between;font-weight:800;font-size:14px;padding:2px 0 4px}.exbox.food .exbh{color:#1E6B34}.exbox.nonf .exbh{color:#1F4E9A}
 .exr{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0 4px 6px;border-top:1px solid rgba(0,0,0,.06)}.exr b{font-weight:700}.exr.none{color:var(--muted);border-top:none}.exr.util{color:#B42318;font-weight:800}.exr.util b{font-weight:900}
+details.exb>summary,details.exbox>summary{list-style:none;cursor:pointer}details.exb>summary::-webkit-details-marker,details.exbox>summary::-webkit-details-marker{display:none}
+details.exb>summary.exh{padding:12px 16px;align-items:center}details.exb>summary.exh>span{white-space:nowrap;flex:none}details.exb>summary.exh>b{min-width:0}details.exb[open]>summary.exh{background:#FBF6EE}details.exb[open]{padding-bottom:6px}
+.chev{display:inline-block;font-style:normal;font-weight:900;font-size:18px;margin-left:6px;transition:transform .2s;color:#9A5B13}details[open]>summary .chev{transform:rotate(90deg)}
+details.exbox>summary.exbh{padding:6px 0;align-items:center}details.exbox:not([open]){padding-bottom:6px}
+.utag{font-style:normal;font-size:12px;font-weight:800;color:#B42318;background:#FDECEC;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
 /* owner expenses card (user, 2026-12-05) */
 .exb{border-top:1px solid var(--line)}.exh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 16px 4px;font-size:15px}.exh span{font-size:13px;font-weight:700;color:var(--muted)}.exh.ut{border-top:2px solid #B42318;margin-top:4px;color:#B42318}
 .exs2{padding:4px 16px 2px;font-size:12px;font-weight:800;color:#9A5B13;text-transform:uppercase;letter-spacing:.4px}
@@ -914,6 +919,7 @@ function sec(c,ct,title,aside,body){return `<div class="card sec" style="--c:${c
 const line=(k,v,sub,strong)=>`<div class="row${strong?" sum":""}"><span class="k">${k}${sub?`<small>${sub}</small>`:""}</span><span class="v">${v}</span></div>`;
 function autoFit(){document.querySelectorAll("#statBody .hero .big,#statBody .wd b,#statBody .wd small,#statBody .exs b,#statBody .hero .g b,#statBody .kpi .v").forEach(el=>{el.style.fontSize="";let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&f>10){f-=1;el.style.fontSize=f+"px"}})}
 addEventListener("resize",()=>autoFit());
+const EXOPEN=new Set();document.addEventListener("toggle",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.ex;if(k){e.target.open?EXOPEN.add(k):EXOPEN.delete(k)}},true);
 function renderStats(){
   const BL=statBranches(),AB=Object.fromEntries(BL.map(b=>[b,reportsFor(b)])),grpMode=BL.length>1,NB=BL.length;
   $("grpBar").classList.toggle("hidden",!isOwner());if(isOwner())fillGrpBranch();
@@ -1001,16 +1007,18 @@ function renderStats(){
         (r.form.diffReason?line("Manager's reason",`<span style="font-size:13px;color:var(--bad)">${esc(r.form.diffReason)}</span>`):"")+
         sumRow(`Difference <small style='font-weight:600;color:var(--muted)'>= F − E${cnt?` = ${fmt(t.bagCount)} − ${fmt(t.storeExtra)}`:""}</small>`,!cnt?"—":ok?"✓ ¥0":yen(gap),ok)}
     h+=sec("#5B6472","#EEF0F3",mixed?"Restaurant cash check · AEON/OBC":"Restaurant cash check",days.length>1?"Latest day":"",body);}
-  // Owner: food & non-food spend by branch, utilities in red + monthly utilities % of sales (user, 2026-12-05)
+  // Owner: food & non-food spend by branch (tap branch -> Food / Non-food, tap again -> items; user 2026-12-05), utilities in red + monthly utilities % of sales (user, 2026-12-05)
   if(isOwner()){const UTIL=/gas|electric|elec|denki|water|suido|ガス|電気|水道|ग्यास|बिजुली|पानी/i,isU=n=>UTIL.test(n||"");
     const agg=L=>{const m={};L.forEach(x=>{const a=num(x.a);if(!a)return;const k=String(x.n||"—").trim()||"—";m[k]=(m[k]||0)+a});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
     const itemRows=(L,util)=>{const top=L.slice(0,10),rest=L.slice(10).reduce((s,x)=>s+x[1],0);return top.map(([n,a])=>{const u=util&&isU(n);return `<div class="exr${u?" util":""}"><span>${u?"⚡ ":""}${esc(n)}</span><b>${yen(a)}</b></div>`}).join("")+(rest?`<div class="exr"><span>Others</span><b>${yen(rest)}</b></div>`:"")};
-    const box=(cls,lab,tot,rows)=>`<div class="exbox ${cls}"><div class="exbh"><span>${lab}</span><b>${yen(tot)}</b></div>${rows||'<div class="exr none"><span>none</span></div>'}</div>`;
+    const op=k=>EXOPEN.has(k)?" open":"";
+    const box=(k,cls,lab,tot,rows,extra)=>`<details class="exbox ${cls}" data-ex="${k}"${op(k)}><summary class="exbh"><span>${lab}${extra||""}</span><b>${yen(tot)} <i class="chev">›</i></b></summary>${rows||'<div class="exr none"><span>none</span></div>'}</details>`;
     let body=`<div class="exleg"><span class="lf">🍛 Food</span><span class="ln">📦 Non-food</span><span class="lu">⚡ Gas · electricity · water</span></div>`,anyE=false;
     BL.forEach(b=>{const R=days.map(d=>AB[b][d]).filter(Boolean);if(!R.length)return;const fo=agg(R.flatMap(r=>r.form.food||[])),ot=agg(R.flatMap(r=>r.form.other||[]));
       const tf=fo.reduce((s,x)=>s+x[1],0),to=ot.reduce((s,x)=>s+x[1],0),bs=R.reduce((s,r)=>s+r.totals.sales-(r.totals.delInAmt||0),0);if(tf+to)anyE=true;
-      body+=`<div class="exb"><div class="exh"><b>${esc(BRANCHES[b].name)}</b><span>Total <b>${yen(tf+to)}</b>${bs?` · ${((tf+to)/bs*100).toFixed(0)}% of sales`:""}</span></div>`+
-        (tf+to?box("food","🍛 Food",tf,itemRows(fo,false))+box("nonf","📦 Non-food",to,itemRows(ot,true)):`<div class="exr none" style="padding:0 16px 10px"><span>No expenses</span></div>`)+`</div>`});
+      const ut=ot.filter(x=>isU(x[0])).reduce((s,x)=>s+x[1],0);
+      body+=`<details class="exb" data-ex="${b}"${op(b)}><summary class="exh"><b>${esc(BRANCHES[b].name)}${ut?` <em class="utag">⚡ ${yen(ut)}</em>`:""}</b><span><b>${yen(tf+to)}</b>${bs?` · ${((tf+to)/bs*100).toFixed(0)}%`:""} <i class="chev">›</i></span></summary>`+
+        (tf+to?box(b+"_f","food","🍛 Food",tf,itemRows(fo,false))+box(b+"_n","nonf","📦 Non-food",to,itemRows(ot,true),ut?` <em class="utag">⚡ ${yen(ut)}</em>`:""):`<div class="exr none" style="padding:0 16px 10px"><span>No expenses</span></div>`)+`</details>`});
     // utilities for the month of the last selected day
     const ym=days[days.length-1].slice(0,7),mo=fmtD(ym+"-01",{month:"long"});let ub="",UT=0,US=0;
     BL.forEach(b=>{const R=Object.keys(AB[b]).filter(d=>d.startsWith(ym)&&d<=days[days.length-1]).map(d=>AB[b][d]);if(!R.length)return;
