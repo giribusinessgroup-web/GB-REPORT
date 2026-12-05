@@ -314,6 +314,11 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 #warnBg .ab button{padding:15px 8px;font-size:21px;border:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 #warnBg .ab .yes{background:#1E7B3A;color:#fff}#warnBg .ab .no{background:#5B6472;color:#fff}#warnBg .ab button.sel{outline:4px solid #F2B705;outline-offset:2px}
 #warnBg .ok{background:#1E7B3A}
+.exleg{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 10px}.exleg span{font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px}.exleg .lf{background:#E3F2E7;color:#1E6B34}.exleg .ln{background:#E4EDFB;color:#1F4E9A}.exleg .lu{background:#FDECEC;color:#B42318}
+.exh b{font-size:16px}.exh span b{font-size:14px;color:#16130F}
+.exbox{margin:2px 12px 8px;border-radius:10px;padding:6px 10px 4px;border-left:5px solid}.exbox.food{background:#EEF7F0;border-color:#2E8B4A}.exbox.nonf{background:#EEF3FC;border-color:#2F6BC6}
+.exbh{display:flex;justify-content:space-between;font-weight:800;font-size:14px;padding:2px 0 4px}.exbox.food .exbh{color:#1E6B34}.exbox.nonf .exbh{color:#1F4E9A}
+.exr{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0 4px 6px;border-top:1px solid rgba(0,0,0,.06)}.exr b{font-weight:700}.exr.none{color:var(--muted);border-top:none}.exr.util{color:#B42318;font-weight:800}.exr.util b{font-weight:900}
 /* owner expenses card (user, 2026-12-05) */
 .exb{border-top:1px solid var(--line)}.exh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 16px 4px;font-size:15px}.exh span{font-size:13px;font-weight:700;color:var(--muted)}.exh.ut{border-top:2px solid #B42318;margin-top:4px;color:#B42318}
 .exs2{padding:4px 16px 2px;font-size:12px;font-weight:800;color:#9A5B13;text-transform:uppercase;letter-spacing:.4px}
@@ -999,12 +1004,13 @@ function renderStats(){
   // Owner: food & non-food spend by branch, utilities in red + monthly utilities % of sales (user, 2026-12-05)
   if(isOwner()){const UTIL=/gas|electric|elec|denki|water|suido|ガス|電気|水道|ग्यास|बिजुली|पानी/i,isU=n=>UTIL.test(n||"");
     const agg=L=>{const m={};L.forEach(x=>{const a=num(x.a);if(!a)return;const k=String(x.n||"—").trim()||"—";m[k]=(m[k]||0)+a});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
-    const itemRows=(L,util)=>{const top=L.slice(0,10),rest=L.slice(10).reduce((s,x)=>s+x[1],0);return top.map(([n,a])=>{const u=util&&isU(n);return `<div class="row exi${u?" util":""}"><span class="k">${u?"⚡ ":""}${esc(n)}</span><span class="v">${yen(a)}</span></div>`}).join("")+(rest?`<div class="row exi"><span class="k">Others</span><span class="v">${yen(rest)}</span></div>`:"")};
-    let body="",anyE=false;
+    const itemRows=(L,util)=>{const top=L.slice(0,10),rest=L.slice(10).reduce((s,x)=>s+x[1],0);return top.map(([n,a])=>{const u=util&&isU(n);return `<div class="exr${u?" util":""}"><span>${u?"⚡ ":""}${esc(n)}</span><b>${yen(a)}</b></div>`}).join("")+(rest?`<div class="exr"><span>Others</span><b>${yen(rest)}</b></div>`:"")};
+    const box=(cls,lab,tot,rows)=>`<div class="exbox ${cls}"><div class="exbh"><span>${lab}</span><b>${yen(tot)}</b></div>${rows||'<div class="exr none"><span>none</span></div>'}</div>`;
+    let body=`<div class="exleg"><span class="lf">🍛 Food</span><span class="ln">📦 Non-food</span><span class="lu">⚡ Gas · electricity · water</span></div>`,anyE=false;
     BL.forEach(b=>{const R=days.map(d=>AB[b][d]).filter(Boolean);if(!R.length)return;const fo=agg(R.flatMap(r=>r.form.food||[])),ot=agg(R.flatMap(r=>r.form.other||[]));
       const tf=fo.reduce((s,x)=>s+x[1],0),to=ot.reduce((s,x)=>s+x[1],0),bs=R.reduce((s,r)=>s+r.totals.sales-(r.totals.delInAmt||0),0);if(tf+to)anyE=true;
-      body+=`<div class="exb"><div class="exh"><b>${esc(BRANCHES[b].name)}</b><span>${yen(tf+to)}${bs?` · ${((tf+to)/bs*100).toFixed(1)}% of sales`:""}</span></div>`+
-        (tf+to?`<div class="exs2">Food ${yen(tf)}</div>${itemRows(fo,false)||'<div class="row exi"><span class="k" style="color:var(--muted)">none</span></div>'}<div class="exs2">Non-food ${yen(to)}</div>${itemRows(ot,true)||'<div class="row exi"><span class="k" style="color:var(--muted)">none</span></div>'}`:`<div class="row exi"><span class="k" style="color:var(--muted)">No expenses</span></div>`)+`</div>`});
+      body+=`<div class="exb"><div class="exh"><b>${esc(BRANCHES[b].name)}</b><span>Total <b>${yen(tf+to)}</b>${bs?` · ${((tf+to)/bs*100).toFixed(0)}% of sales`:""}</span></div>`+
+        (tf+to?box("food","🍛 Food",tf,itemRows(fo,false))+box("nonf","📦 Non-food",to,itemRows(ot,true)):`<div class="exr none" style="padding:0 16px 10px"><span>No expenses</span></div>`)+`</div>`});
     // utilities for the month of the last selected day
     const ym=days[days.length-1].slice(0,7),mo=fmtD(ym+"-01",{month:"long"});let ub="",UT=0,US=0;
     BL.forEach(b=>{const R=Object.keys(AB[b]).filter(d=>d.startsWith(ym)&&d<=days[days.length-1]).map(d=>AB[b][d]);if(!R.length)return;
