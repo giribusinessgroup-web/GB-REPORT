@@ -333,6 +333,7 @@ details.exb{border:1.5px solid #E2D6C6;border-radius:12px;margin:8px 12px;backgr
 details.exb>summary.exh{min-height:56px;padding:12px 12px 12px 14px}details.exb>summary.exh>b{font-size:16px}
 details.exb .chev{width:28px;height:28px;border-radius:50%;background:#F3E7D6;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1;margin-left:8px;vertical-align:middle}
 details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.8);display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.otg-mb{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.otg-mb .miss{color:#B42318;font-weight:800;white-space:nowrap}.otg-mb .over{color:#1E7B3A;font-weight:800;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -965,9 +966,9 @@ function renderStats(){
     for(const b of BL){const p=tgPace(ownerFor(b),b);if(!TARGETS[b])continue;
       if(!p){body+=`<div class="otg"><div class="otg-a"><b>${esc(SHORT[b])}</b><span style="color:var(--muted)">No reports yet</span></div><div class="otg-m">Target ${yen(TARGETS[b])}</div></div>`;T.tg+=TARGETS[b];continue}
       T.mtd+=p.mtd;T.tg+=p.tg;T.fc+=p.fc;const cl=!late?"neu":p.pct<80?"bad":p.pct<100?"mid":"good";
-      body+=`<div class="otg ${cl}"><div class="otg-a"><b>${esc(SHORT[b])}</b><span>${late?`Forecast ${p.pct}%`:`${Math.round(p.mtd/p.tg*100)}% done`}</span></div><span class="tb"><i style="width:${Math.min(100,p.mtd/p.tg*100).toFixed(1)}%"></i><u style="left:${(p.el/p.dim*100).toFixed(1)}%"></u></span><div class="otg-m">Sales ${yen(p.mtd)} · target ${yen(p.tg)}${late?` · forecast ${yen(p.fc)}`:""}</div></div>`}
-    if(body){const mo=dObj(bizDay()).toLocaleDateString("en-GB",{month:"long"});if(BL.length>1&&T.tg)body+=line("All shown branches",yen(T.mtd),`Target ${yen(T.tg)}${late&&T.fc?` · forecast ${yen(T.fc)} (${Math.round(T.fc/T.tg*100)}%)`:` · ${Math.round(T.mtd/T.tg*100)}% done`}`,true);
-      h+=sec("#2a6fc7","#EEF4FF",`${mo} sales target`,late?"Forecast":"Status",`<div class="otgw">${body}</div>`+(late?"":`<div class="otg-n">Forecast starts on the ${TGT_FROM}th</div>`));}}
+      body+=`<div class="otg ${cl}"><div class="otg-a"><b>${esc(SHORT[b])}</b><span>${late?`Forecast ${p.pct}%`:`${Math.round(p.mtd/p.tg*100)}% done`}</span></div><span class="tb"><i style="width:${Math.min(100,p.mtd/p.tg*100).toFixed(1)}%"></i><u style="left:${(p.el/p.dim*100).toFixed(1)}%"></u></span><div class="otg-m otg-mb"><span>Sales ${yen(p.mtd)} · target ${yen(p.tg)}</span>${p.fc<p.tg?`<b class="miss">Miss by ${yen(p.tg-p.fc)}</b>`:`<b class="over">Over by ${yen(p.fc-p.tg)}</b>`}</div></div>`}
+    if(body){const mo=dObj(bizDay()).toLocaleDateString("en-GB",{month:"long"});if(BL.length>1&&T.tg)body+=line("All shown branches",yen(T.mtd),`Target ${yen(T.tg)} · ${Math.round(T.mtd/T.tg*100)}% done${T.fc?` · <b style="color:${T.fc<T.tg?"#B42318":"#1E7B3A"}">${T.fc<T.tg?"Miss by "+yen(T.tg-T.fc):"Over by "+yen(T.fc-T.tg)}</b>`:""}`,true);
+      h+=sec("#2a6fc7","#EEF4FF",`${mo} sales target`,late?"Forecast":"Status",`<div class="otgw">${body}</div>`+`<div class="otg-n">Miss / over = month-end forecast (sales so far ÷ days reported × days in month) vs target</div>`);}}
   if(isOwner()&&grp==="T"&&!grpB){const gs=["B","A"].map(g=>[g,rs.filter(r=>GROUPS[g].list.includes(r.branch)).reduce((s,r)=>s+r.totals.sales,0)]);
     h+=sec("#A8232A","#FBEDED","Groups","",gs.map(([g,v])=>`<div class="row" style="cursor:pointer" data-grp="${g}"><span class="k">${GROUPS[g].name}<small>${GROUPS[g].list.map(b=>SHORT[b]).join(" · ")}</small></span><span class="v">${yen(v)}${P(v)}</span></div>`).join("")+sumRow("= Total sales",yen(gs[0][1]+gs[1][1]),gs[0][1]+gs[1][1]===sales));}
   // branches
