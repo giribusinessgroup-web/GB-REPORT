@@ -335,7 +335,7 @@ details.exb .chev{width:28px;height:28px;border-radius:50%;background:#F3E7D6;di
 details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.8);display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
 .otg-mb{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.otg-mb>b{margin-left:auto;text-align:right}.otg-mb .miss{color:#B42318;font-weight:800;white-space:nowrap}.otg-mb .over{color:#1E7B3A;font-weight:800;white-space:nowrap}
 .tg8 .tg8d{display:block;text-align:right;margin:6px 0 0;font-size:15px;font-weight:800}.tg8 .tg8d b{font-size:17px}.tg8.behind .tg8d{color:#B42318}.tg8.ahead .tg8d{color:#1E7B3A}
-.sst .etm{font-style:normal;font-weight:700;color:#2a6fc7;white-space:nowrap}
+.sst .etm.no{color:#B42318}.sst .etm{font-style:normal;font-weight:700;color:#2a6fc7;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -952,7 +952,7 @@ function renderStats(){
   let h="";
   if(isOwner()&&OWN){const sd=days[days.length-1],SL=Object.keys(BRANCHES),sub=SL.filter(b=>OWN[b]&&OWN[b][sd]).length,fd=fmtD(sd,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
     h+=sec(sub===SL.length?"#1E8E4E":"#B42318",sub===SL.length?"#E8F4EC":"#FBEDED","Submission status",`${sub} of ${SL.length} · ${fmtD(sd,{day:"numeric",month:"short"})}`,SL.map(b=>{const r=OWN[b]&&OWN[b][sd],at=r&&r.submittedAt?new Date(r.submittedAt):null;
-      return `<div class="hrow sst ${r?"ok":"no"}" data-fix="${sd}" data-fb="${b}"><div class="mid"><b>${esc(BRANCHES[b].name)}</b><span>${r?(at?"Sent "+at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Submitted"):"No report yet"}${r&&r.form&&(r.form.entryMin||(r.form.logins||[]).length)?"<br>":""}${r&&r.form&&r.form.entryMin?`<em class="etm">⏱ entry ${r.form.entryMin} min</em>`:""}${r&&r.form&&r.form.logins&&r.form.logins.length?`${r.form.entryMin?" · ":""}<em class="etm">🔑 ${r.form.logins.length} login${r.form.logins.length>1?"s":""}</em>`:""}</span></div><span class="spill ${r?"ok":"no"}">${r?"✓ "+fd:"✕ Not submitted"}</span></div>`}).join(""));}
+      return `<div class="hrow sst ${r?"ok":"no"}" data-fix="${sd}" data-fb="${b}"><div class="mid"><b>${esc(BRANCHES[b].name)}</b><span>${r?(at?"Sent "+at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Submitted"):"No report yet"}${(()=>{const em=r&&r.form&&r.form.entryMin,lg=new Set([...((r&&r.form&&r.form.logins)||[]),...((OWNLG[b]||{})[sd]||[])]).size;return (em||lg)?`<br>${em?`<em class="etm">⏱ entry ${em} min</em>`:""}${lg?`${em?" · ":""}<em class="etm${r?"":" no"}">🔑 ${lg} login${lg>1?"s":""}</em>`:""}`:""})()}</span></div><span class="spill ${r?"ok":"no"}">${r?"✓ "+fd:"✕ Not submitted"}</span></div>`}).join(""));}
   const multi=days.length>1;
   const sumRow=(k,v,ok)=>`<div class="row sum ${ok===true?"good":ok===false?"wrong":""}"><span class="k">${k}</span><span class="v">${v}</span></div>`;
   const chart=id=>multi?`<div class="chartbox"><canvas id="${id}"></canvas></div>`:"";
@@ -1250,9 +1250,11 @@ document.querySelectorAll(".view").forEach(v=>v.addEventListener("scroll",()=>$(
 /* online copy: real (non-test) reports are copied to the shared store so the owner side can read them */
 let cdb=null;const cdbReady=(async()=>{if(!window.GB)await new Promise(ok=>{addEventListener("gb-ready",ok,{once:true});setTimeout(ok,8000)});cdb=window.GB&&GB.db||null})();
 async function cloudPut(r){await cdbReady;if(!cdb||r.demo)return false;try{await cdb.doc(`mreports/${r.branch}_${r.date}`).set({...r,syncedAt:new Date().toISOString()});return true}catch{return false}}
+let OWNLG={};
 async function ownerConnect(){await cdbReady;if(!isOwner())return;
   if(!cdb){ownState="off";liveNote();return}
   ownState="loading";liveNote();const tm=setTimeout(()=>{if(ownState==="loading"){ownState="slow";liveNote()}},10000);
+  try{cdb.collection("mlogins").onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{const r=d.data();if(r&&BRANCHES[r.branch]&&r.date)(m[r.branch]??={})[r.date]=r.logins||[]});OWNLG=m;if(!$("vStats").classList.contains("hidden"))renderStats()},()=>{})}catch{}
   ownUnsub=cdb.collection("mreports").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const r=d.data();if(!r||!BRANCHES[r.branch]||!r.date||!r.form)return;(m[r.branch]??={})[r.date]=r});
       OWN=m;if(statAuto)statDay=null;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live";}liveNote();
       if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled],#repBody button[disabled]"))renderStats();
@@ -1359,6 +1361,7 @@ const cntGet=()=>{try{return JSON.parse(sessionStorage.getItem("gb_cnt")||"null"
 const LGK=(b,d)=>`gb_logins_${b}_${d}`;
 function noteLogin(){try{const k=LGK(session.branch,bizDay()),L=JSON.parse(localStorage.getItem(k)||"[]");L.push(new Date().toISOString());localStorage.setItem(k,JSON.stringify(L.slice(-50)))}catch{}}
 function mergeLogins(form,b,d){let L=[];try{L=JSON.parse(localStorage.getItem(LGK(b,d))||"[]")}catch{}const m=[...new Set([...(form.logins||[]),...L])].sort();const ch=m.length!==(form.logins||[]).length;form.logins=m;return ch}
+async function pushLoginDoc(){await cdbReady;if(!cdb||!session||isOwner())return;const b=session.branch,d=bizDay();try{const ref=cdb.doc(`mlogins/${b}_${d}`),g=await ref.get(),o=g.exists?g.data():{};const x={logins:o.logins||[]};mergeLogins(x,b,d);await ref.set({branch:b,date:d,logins:x.logins})}catch{}}
 async function pushLogins(){try{const d=bizDay(),all=reports(),r=all[d];if(!r||!r.submittedAt||r.hist)return;if(mergeLogins(r.form,session.branch,d)){save(session.branch,all);await cloudPut(r)}}catch{}}
 function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
@@ -1366,7 +1369,7 @@ function enterApp(){
   $("vAccount").querySelector(".sub").textContent=own?"Owner":"Branch manager";
   if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();tab("Stats");liveNote();return}
   const B=BRANCHES[session.branch];$("abTitle").textContent=B.name;$("abSub").textContent="Branch manager · "+session.id;
-  noteLogin();tab("Today");openDate(bizDay());showWarn(()=>{if(!cur.submittedAt)askDate()});cloudPull().then(cloudSyncAll).then(pushLogins);
+  noteLogin();tab("Today");openDate(bizDay());showWarn(()=>{if(!cur.submittedAt)askDate()});cloudPull().then(cloudSyncAll).then(pushLogins);pushLoginDoc();
 }
 
 /* ================= share / toast ================= */
