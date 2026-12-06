@@ -733,6 +733,7 @@ function openDate(date){
   cur={date,form:r?JSON.parse(JSON.stringify(r.form)):blankForm(),submittedAt:r?r.submittedAt:null,dirty:false,dateOk:!!r};
   if(!cur.form.food.length)cur.form.food.push({n:"",a:""});if(!cur.form.other.length)cur.form.other.push({n:"",a:""});
   $("date").value=date;
+  BFOOD.forEach(([k])=>{if(blank(cur.form.f[k]))cur.form.f[k]="0"}); // bank food boxes default to 0 (user, 2026-12-06: filled at month end)
   document.querySelectorAll("#vToday [data-k]").forEach(e=>e.value=e.dataset.k==="zno"?(cur.form.f.zno??""):fmt(cur.form.f[e.dataset.k]));
   document.querySelectorAll("[data-cl]").forEach(e=>e.value=fmt((cur.form.cl[e.dataset.cl]||{})[e.dataset.f]));
   document.querySelectorAll("[data-del]").forEach(e=>e.value=fmt((cur.form.del[e.dataset.del]||{})[e.dataset.f]));
