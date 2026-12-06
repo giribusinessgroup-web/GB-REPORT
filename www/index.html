@@ -325,7 +325,11 @@ details.exb>summary.exh{padding:12px 16px;align-items:center}details.exb>summary
 details.exbox>summary.exbh{padding:6px 0;align-items:center}details.exbox:not([open]){padding-bottom:6px}
 .utag{font-style:normal;font-size:12px;font-weight:800;color:#B42318;background:#FDECEC;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
 /* owner expenses card (user, 2026-12-05) */
-.exb{border-top:1px solid var(--line)}.exh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 16px 4px;font-size:15px}.exh span{font-size:13px;font-weight:700;color:var(--muted)}.row.sum:has(+.cut){border-radius:0}#statBody .row.sum.cut{background:#FFF4D6}#statBody .row.sum.cut .v{color:#9A6A00;font-size:16px}.row.sum.cut small{display:block;font-size:12px;font-weight:600;color:#9A6A00}.exh.ut{border-top:2px solid #B42318;margin-top:4px;color:#B42318}.row.uty{padding:3px 16px 3px 34px;min-height:0;border:0;font-size:14px;color:#7A271A}.row.uty .k{color:#7A271A;font-weight:600}.row.uty .v{font-weight:700;color:#B42318}.row.uty small{color:#B42318;opacity:.8;font-weight:600}
+.exb{border-top:1px solid var(--line)}.exh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 16px 4px;font-size:15px}.exh span{font-size:13px;font-weight:700;color:var(--muted)}.row.sum:has(+.cut){border-radius:0}#statBody .row.sum.cut{background:#FFF4D6}#statBody .row.sum.cut .v{color:#9A6A00;font-size:16px}.row.sum.cut small{display:block;font-size:12px;font-weight:600;color:#9A6A00}.row.b2{display:grid;grid-template-columns:1fr 94px 94px;column-gap:8px;align-items:center}.row.b2 .v{text-align:right}.row.b2 .k{min-width:0}.brow.b2 .k{font-size:14px}.brow.b2 .v{font-size:15px}.row.b2 .c2{color:#9A6A00}
+.b2h{padding-top:6px;padding-bottom:6px;min-height:0;background:#FAF8F5}.b2h .v{font-size:12px;font-weight:700;color:var(--ink)}.b2h .v small{display:block;font-size:11px;font-weight:600;color:var(--muted)}.b2h .c2,.b2h .c2 small{color:#9A6A00}
+.bhead.b2g{display:grid;grid-template-columns:1fr 94px 94px;column-gap:8px}.bhead.b2g .c1,.bhead.b2g .c2{text-align:right}
+#statBody .row.sum.b2t .v{font-size:16px}#statBody .row.sum.b2t .c1{color:var(--good)}#statBody .row.sum.b2t .c2{color:#9A6A00}
+.exh.ut{border-top:2px solid #B42318;margin-top:4px;color:#B42318}.row.uty{padding:3px 16px 3px 34px;min-height:0;border:0;font-size:14px;color:#7A271A}.row.uty .k{color:#7A271A;font-weight:600}.row.uty .v{font-weight:700;color:#B42318}.row.uty small{color:#B42318;opacity:.8;font-weight:600}
 .exs2{padding:4px 16px 2px;font-size:12px;font-weight:800;color:#9A5B13;text-transform:uppercase;letter-spacing:.4px}
 .row.exi{min-height:34px;font-size:14px;border-top:none;padding-left:26px}.row.exi.util .k,.row.exi.util .v{color:#B42318;font-weight:800}.row.exi .v small{font-size:12px;margin-left:4px}
 /* each branch in its own tappable panel (user, 2026-12-05) */
@@ -979,15 +983,16 @@ function renderStats(){
     h+=sec("#A8232A","#FBEDED","Groups","",gs.map(([g,v])=>`<div class="row" style="cursor:pointer" data-grp="${g}"><span class="k">${GROUPS[g].name}<small>${GROUPS[g].list.map(b=>SHORT[b]).join(" · ")}</small></span><span class="v">${yen(v)}${P(v)}</span></div>`).join("")+sumRow("= Total sales",yen(gs[0][1]+gs[1][1]),gs[0][1]+gs[1][1]===sales));}
   // branches
   if(grpMode){const bs=BL.map(b=>{const r=days.map(x=>AB[b][x]).filter(Boolean),sl=r.reduce((s,x)=>s+x.totals.sales,0),dp=BRANCHES[b].dep;
-      const diff=dp?r.reduce((s,x)=>s+(x.hist?0:x.totals.gap),0):r.reduce((s,x)=>{if(x.hist)return s;const g=regInfo(AB[b],x.date,x.totals).gap;return s+(g||0)},0);return [b,r.length,sl,diff,dp]});
-    const one=days.length===1,brow=([b,n,sl,df,dp])=>{const st=!n?`<span class="pill no">${one?"Not submitted":"No reports"}</span>`:df?`<span class="pill bad">${dp?"AEON deposit":"Register"} ${df>0?"over":"short"} ${yen(Math.abs(df))}</span>`:`<span class="pill ok">✓ ${one?"Submitted":n+"/"+days.length+" days"}</span>`;
-      return `<div class="row brow" style="cursor:pointer" data-br="${b}"><span class="k">${BRANCHES[b].name}<small>${st}</small></span><span class="v">${n?yen(sl):'<span style="color:var(--muted);font-weight:500">—</span>'}${n&&sales?`<small>${(sl/sales*100).toFixed(1)}%</small>`:""}</span></div>`};
+      const diff=dp?r.reduce((s,x)=>s+(x.hist?0:x.totals.gap),0):r.reduce((s,x)=>{if(x.hist)return s;const g=regInfo(AB[b],x.date,x.totals).gap;return s+(g||0)},0);const fu=r.reduce((s,x)=>s+x.totals.sales+(x.totals.delivery||0)-(x.totals.delInAmt||0),0),cu=r.reduce((s,x)=>s+x.totals.sales-(x.totals.delInAmt||0)+(x.totals.delivery||0)*0.65,0);return [b,r.length,sl,diff,dp,fu,cu]});
+    const one=days.length===1,brow=([b,n,sl,df,dp,fu,cu])=>{const st=!n?`<span class="pill no">${one?"Not submitted":"No reports"}</span>`:df?`<span class="pill bad">${dp?"AEON deposit":"Register"} ${df>0?"over":"short"} ${yen(Math.abs(df))}</span>`:`<span class="pill ok">✓ ${one?"Submitted":n+"/"+days.length+" days"}</span>`;
+      const dash='<span style="color:var(--muted);font-weight:500">—</span>';
+      return `<div class="row brow b2" style="cursor:pointer" data-br="${b}"><span class="k">${BRANCHES[b].name.replace(/^DIYO /,"")}<small>${st}</small></span><span class="v c1">${n?yen(fu):dash}</span><span class="v c2">${n?yen(Math.round(cu)):dash}</span></div>`};
     const both=bs.some(x=>x[4])&&bs.some(x=>!x[4]),sub=g=>bs.filter(x=>(g==="B")===!!x[4]),gsum=a=>a.reduce((s,x)=>s+x[2],0);
-    const body=both?["B","A"].map(g=>`<div class="bhead">${g==="B"?"AEON/OBC":"Non AEON"} · ${yen(gsum(sub(g)))}</div>`+sub(g).map(brow).join("")).join(""):bs.map(brow).join("");
+    const csum=(a,i)=>a.reduce((s,x)=>s+x[i],0),colh=`<div class="row b2 b2h"><span class="k"></span><span class="v c1">Full delivery<small>no cut</small></span><span class="v c2">After cut<small>delivery −35%</small></span></div>`;
+    const body=colh+(both?["B","A"].map(g=>`<div class="bhead b2g"><span>${g==="B"?"AEON/OBC":"Non AEON"}</span><span class="c1">${yen(csum(sub(g),5))}</span><span class="c2">${yen(Math.round(csum(sub(g),6)))}</span></div>`+sub(g).map(brow).join("")).join(""):bs.map(brow).join(""));
     h+=sec("#16130F","#F1EEEA","Branches",`${bs.filter(x=>x[1]).length} of ${bs.length} submitted`,body+
-      // two totals (user, 2026-12-06): full delivery, and after the 35% delivery cut
-      sumRow(`= Total sales <small style="font-weight:600;color:var(--muted)">with full delivery · no cut</small>`,yen(sales+delOutS),bs.reduce((s,x)=>s+x[2],0)===sales)+
-      `<div class="row sum cut"><span class="k">= Total sales <small>after 35% delivery cut</small></span><span class="v">${yen(Math.round(sales-delInS+(delOutS+delInS)*0.65))}</span></div>`);}
+      // two columns (user, 2026-12-06): full delivery (no cut) | after 35% delivery cut, total of each at the bottom
+      `<div class="row sum b2 b2t"><span class="k">= Total</span><span class="v c1">${yen(csum(bs,5))}</span><span class="v c2">${yen(Math.round(csum(bs,6)))}</span></div>`);}
   // years / months table for long ranges
   if(longR){const byY=days.length>731,key=x=>byY?fyStart(x):x.slice(0,7),m=new Map();
     for(const x of days)m.set(key(x),0);for(const r of rs)m.set(key(r.date),(m.get(key(r.date))||0)+r.totals.sales);
