@@ -825,6 +825,7 @@ $("btnSubmit").onclick=()=>{
   const all=reports(),form=JSON.parse(JSON.stringify(cur.form));
   form.food=form.food.filter(r=>r.n||!blank(r.a));form.other=form.other.filter(r=>r.n||!blank(r.a));
   {const c=cntGet();if(c)form.cnt=c}
+  mergeLogins(form,session.branch,cur.date);cur.form.logins=form.logins;
   const now=new Date().toISOString();
   if(form.startedAt&&form.entryMin===undefined){form.entryMin=Math.max(1,Math.round((Date.parse(now)-Date.parse(form.startedAt))/60000));cur.form.entryMin=form.entryMin} // first submit only
   if(Array.isArray(form.errLog)&&form.errLog.length){form.errLog.push({at:now,submitted:true,withReason:form.diffReason||null});if(form.errLog.length>30)form.errLog.splice(0,form.errLog.length-30);cur.form.errLog=form.errLog}
@@ -951,7 +952,7 @@ function renderStats(){
   let h="";
   if(isOwner()&&OWN){const sd=days[days.length-1],SL=Object.keys(BRANCHES),sub=SL.filter(b=>OWN[b]&&OWN[b][sd]).length,fd=fmtD(sd,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
     h+=sec(sub===SL.length?"#1E8E4E":"#B42318",sub===SL.length?"#E8F4EC":"#FBEDED","Submission status",`${sub} of ${SL.length} · ${fmtD(sd,{day:"numeric",month:"short"})}`,SL.map(b=>{const r=OWN[b]&&OWN[b][sd],at=r&&r.submittedAt?new Date(r.submittedAt):null;
-      return `<div class="hrow sst ${r?"ok":"no"}" data-fix="${sd}" data-fb="${b}"><div class="mid"><b>${esc(BRANCHES[b].name)}</b><span>${r?(at?"Sent "+at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Submitted"):"No report yet"}${r&&r.form&&r.form.entryMin?` · <em class="etm">⏱ entry ${r.form.entryMin} min</em>`:""}</span></div><span class="spill ${r?"ok":"no"}">${r?"✓ "+fd:"✕ Not submitted"}</span></div>`}).join(""));}
+      return `<div class="hrow sst ${r?"ok":"no"}" data-fix="${sd}" data-fb="${b}"><div class="mid"><b>${esc(BRANCHES[b].name)}</b><span>${r?(at?"Sent "+at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Submitted"):"No report yet"}${r&&r.form&&(r.form.entryMin||(r.form.logins||[]).length)?"<br>":""}${r&&r.form&&r.form.entryMin?`<em class="etm">⏱ entry ${r.form.entryMin} min</em>`:""}${r&&r.form&&r.form.logins&&r.form.logins.length?`${r.form.entryMin?" · ":""}<em class="etm">🔑 ${r.form.logins.length} login${r.form.logins.length>1?"s":""}</em>`:""}</span></div><span class="spill ${r?"ok":"no"}">${r?"✓ "+fd:"✕ Not submitted"}</span></div>`}).join(""));}
   const multi=days.length>1;
   const sumRow=(k,v,ok)=>`<div class="row sum ${ok===true?"good":ok===false?"wrong":""}"><span class="k">${k}</span><span class="v">${v}</span></div>`;
   const chart=id=>multi?`<div class="chartbox"><canvas id="${id}"></canvas></div>`:"";
@@ -1354,13 +1355,18 @@ function showErr(E){logErr(E);const bg=$("errBg"),L=E.hard.length?E.hard:E.cash;
   $("errSend").onclick=()=>{const v=$("errReason").value.trim();if(v.length<5){toast("कारण लेख्नुहोस्");$("errReason").focus();return}cur.form.diffReason=v;cur.dirty=true;bg.classList.remove("open");$("btnSubmit").click()};
   bg.classList.add("open")}
 const cntGet=()=>{try{return JSON.parse(sessionStorage.getItem("gb_cnt")||"null")}catch{return null}};
+// Sign-in count per business day (user, 2026-12-06): kept on the phone, merged into that day's report (form.logins) on submit / next sign-in.
+const LGK=(b,d)=>`gb_logins_${b}_${d}`;
+function noteLogin(){try{const k=LGK(session.branch,bizDay()),L=JSON.parse(localStorage.getItem(k)||"[]");L.push(new Date().toISOString());localStorage.setItem(k,JSON.stringify(L.slice(-50)))}catch{}}
+function mergeLogins(form,b,d){let L=[];try{L=JSON.parse(localStorage.getItem(LGK(b,d))||"[]")}catch{}const m=[...new Set([...(form.logins||[]),...L])].sort();const ch=m.length!==(form.logins||[]).length;form.logins=m;return ch}
+async function pushLogins(){try{const d=bizDay(),all=reports(),r=all[d];if(!r||!r.submittedAt||r.hist)return;if(mergeLogins(r.form,session.branch,d)){save(session.branch,all);await cloudPut(r)}}catch{}}
 function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
   const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelector('.tabs [data-tab="Reports"]').classList.toggle("hidden",!own);
   $("vAccount").querySelector(".sub").textContent=own?"Owner":"Branch manager";
   if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();tab("Stats");liveNote();return}
   const B=BRANCHES[session.branch];$("abTitle").textContent=B.name;$("abSub").textContent="Branch manager · "+session.id;
-  tab("Today");openDate(bizDay());showWarn(()=>{if(!cur.submittedAt)askDate()});cloudPull().then(cloudSyncAll);
+  noteLogin();tab("Today");openDate(bizDay());showWarn(()=>{if(!cur.submittedAt)askDate()});cloudPull().then(cloudSyncAll).then(pushLogins);
 }
 
 /* ================= share / toast ================= */
