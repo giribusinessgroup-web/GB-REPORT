@@ -1352,8 +1352,13 @@ function entryErrors(t){const f=cur.form.f,hard=[],cash=[];
     if(t.regSales>av*2.5||t.regSales<av*0.4)cash.push(`आजको बिक्री ${ny(t.regSales)} छ, सधैं ${ny(Math.round(av/1000)*1000)} जति हुन्छ। <b>एउटा अंक बढी/कम</b> टाइप भयो कि हेर्नुहोस्।`)}
   const pd=prev.length?prev[prev.length-1]:null,pz=pd&&all[pd].form&&all[pd].form.f?String(all[pd].form.f.zno||"").trim():"";
   if(z&&pz&&/^\d+$/.test(z)&&/^\d+$/.test(pz)&&dayDiff(pd,cur.date)===1&&+z!==+pz+1)cash.push(`Z नम्बर ${z} लेखिएको छ। हिजोको Z ${pz} थियो, आज ${+pz+1} हुनुपर्ने। रसिद हेरेर जाँच्नुहोस्।`);
+  // utility bills must be one line each (user, 2026-12-06): gas / electricity / water mixed in one line = BLOCK, also in this branch's earlier reports
+  cur.form.food.concat(cur.form.other).forEach(r=>{const m=utilMix(r.n);if(m)hard.push(`खर्च "<b>${esc(r.n)}</b>" ${ny(num(r.a))} मा ${m} एउटै लाइनमा छ। ग्यास, बिजुली, पानी <b>छुट्टाछुट्टै लाइनमा</b> लेख्नुहोस् (हरेक बिलको आफ्नै लाइन)।`)});
+  Object.keys(all).filter(d=>d<cur.date&&dayDiff(d,cur.date)<=45).sort().forEach(d=>{const F=all[d].form;if(!F)return;(F.food||[]).concat(F.other||[]).forEach(r=>{const m=utilMix(r.n);if(m)hard.push(`<b>${fmtD(d,{day:"numeric",month:"short"})}</b> को रिपोर्टमा "<b>${esc(r.n)}</b>" ${ny(num(r.a))} मा ${m} एउटै लाइनमा छ। पहिले त्यो दिनको रिपोर्ट खोलेर (मिति ${fmtD(d,{day:"numeric",month:"short"})} छान्नुहोस्) ${m} <b>छुट्टाछुट्टै लाइनमा</b> लेख्नुहोस्। त्यसपछि मात्र आजको रिपोर्ट पठाउन मिल्छ।`)})});
 cur.form.food.concat(cur.form.other).forEach(r=>{if(num(r.a)>=100000)cash.push(`खर्च "${esc(r.n||"—")}" ${ny(num(r.a))} धेरै ठूलो छ। <b>एउटा 0 बढी</b> भयो कि हेर्नुहोस्।`)});
   return{hard,cash,money:money>0}}
+const UTYN=[["ग्यास",/gas|ガス|ग्यास/i],["बिजुली",/electric|elec|denki|電気|बिजुली/i],["पानी",/water|suido|水道|पानी/i]];
+const utilMix=n=>{const t=UTYN.filter(x=>x[1].test(n||""));return t.length>1?t.map(x=>x[0]).join(" र "):""};
 const dayDiff=(a,b)=>Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/864e5);
 // Hidden error log (user, 2026-12-06): every popup shown is saved with the report (form.errLog), never displayed in the app; Claude reads it on request.
 function logErr(E){try{const f=cur.form,tx=h=>String(h).replace(/<[^>]+>/g,""),t=calcForm(f);const L=f.errLog=Array.isArray(f.errLog)?f.errLog:[];
