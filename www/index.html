@@ -329,7 +329,7 @@ details.exbox>summary.exbh{padding:6px 0;align-items:center}details.exbox:not([o
 .b2h{padding-top:6px;padding-bottom:6px;min-height:0;background:#FAF8F5}.b2h .v{font-size:12px;font-weight:700;color:var(--ink)}.b2h .v small{display:block;font-size:11px;font-weight:600;color:var(--muted)}.b2h .c2,.b2h .c2 small{color:#9A6A00}
 .bhead.b2g{display:grid;grid-template-columns:1fr 94px 94px;column-gap:8px}.bhead.b2g .c1,.bhead.b2g .c2{text-align:right}
 #statBody .row.sum.b2t .v{font-size:16px}#statBody .row.sum.b2t .c1{color:var(--good)}#statBody .row.sum.b2t .c2{color:#9A6A00}
-.exh.ut{border-top:2px solid #B42318;margin-top:4px;color:#B42318}.row.uty{padding:3px 16px 3px 34px;min-height:0;border:0;font-size:14px;color:#7A271A}.row.uty .k{color:#7A271A;font-weight:600}.row.uty .v{font-weight:700;color:#B42318}.row.uty small{color:#B42318;opacity:.8;font-weight:600}
+.mtd{padding:8px 16px;font-size:13px;color:var(--muted);background:#F7F5F2;border-top:1px solid var(--line)}.mtd b{color:var(--ink)}.exh.ut{border-top:2px solid #B42318;margin-top:4px;color:#B42318}.row.uty{padding:3px 16px 3px 34px;min-height:0;border:0;font-size:14px;color:#7A271A}.row.uty .k{color:#7A271A;font-weight:600}.row.uty .v{font-weight:700;color:#B42318}.row.uty small{color:#B42318;opacity:.8;font-weight:600}
 .exs2{padding:4px 16px 2px;font-size:12px;font-weight:800;color:#9A5B13;text-transform:uppercase;letter-spacing:.4px}
 .row.exi{min-height:34px;font-size:14px;border-top:none;padding-left:26px}.row.exi.util .k,.row.exi.util .v{color:#B42318;font-weight:800}.row.exi .v small{font-size:12px;margin-left:4px}
 /* each branch in its own tappable panel (user, 2026-12-05) */
@@ -941,6 +941,9 @@ function renderStats(){
   $("grpBar").classList.toggle("hidden",!isOwner());if(isOwner())fillGrpBranch();
   if(!statDay){const ks=BL.flatMap(b=>Object.keys(AB[b])).filter(x=>x<=bizDay()).sort();statDay=ks.pop()||bizDay()}
   const days=rangeDays(),today=bizDay(),rs=BL.flatMap(b=>days.map(d=>AB[b][d]).filter(Boolean));
+  // food & non-food cost is judged on MONTH data (user, 2026-12-06): a range inside one month widens to 1st → last selected day
+  const dLast=days[days.length-1],oneMon=days[0].slice(0,7)===dLast.slice(0,7),mdays=oneMon?Array.from({length:+dLast.slice(8,10)},(_,i)=>dLast.slice(0,8)+String(i+1).padStart(2,"0")):days,
+    mLab=oneMon?(+dLast.slice(8,10)===1?fmtD(dLast):"1–"+fmtD(dLast)):"",mrs=BL.flatMap(b=>mdays.map(d=>AB[b][d]).filter(Boolean)),MS=k=>mrs.reduce((s,r)=>s+(r.totals[k]||0),0);
   const depB=BL.filter(b=>BRANCHES[b].dep),regB=BL.filter(b=>!BRANCHES[b].dep),mixed=depB.length&&regB.length,d=!!depB.length&&!regB.length;
   const NDAYS=days.length*NB,longR=days.length>62;
   $("dayPick").classList.toggle("hidden",range!=="day");$("monthPick").classList.toggle("hidden",range!=="custom");$("statDate").value=days[0];$("statDate").max=today;
@@ -967,8 +970,8 @@ function renderStats(){
   const wd=isOwner()&&regB.length>0;
   h+=`<div class="hero __STATE__">${wd?`<div class="wdrow"><div><div class="l">Total sales without delivery</div><div class="big">${yen(sales-delInS)}</div></div><div class="wd"><div class="l">Total sales with delivery</div><b>${yen(sales+delOutS)}</b><small>+ delivery ${yen(delOutS+delInS)}</small></div></div><div class="exs"><div><div class="l">Exact sales</div><small>Without delivery ${yen(sales-delInS)} + 65% of delivery (${yen(delOutS+delInS)}) = ${yen(Math.round((delOutS+delInS)*0.65))}</small></div><b>${yen(Math.round(sales-delInS+(delOutS+delInS)*0.65))}</b></div>`:`<div class="l">Total sales</div><div class="big">${yen(sales)}</div>${isOwner()&&d?`<div class="exs" style="margin-top:12px"><div><div class="l">Exact sales</div><small>Without delivery ${yen(sales-delInS)} + 65% of delivery (${yen(delInS)}) = ${yen(Math.round(delInS*0.65))}</small></div><b>${yen(Math.round(sales-delInS+delInS*0.65))}</b></div>`:""}`}<div class="stt">__STT__</div><div class="g"><div>${NB>1?"Reports":"Days reported"}<b>${rs.length.toLocaleString("en-US")} / ${NDAYS.toLocaleString("en-US")}</b></div><div>Daily average<b>${yen(nDates?(isOwner()?sales-delInS:sales)/nDates:0)}</b></div><div>${d?"Cash deposited":"Cash sales"}<b>${yen(d?S("deposit"):cash)}</b></div></div></div>`;
   // KPI tiles
-  const food=S("food"),other=S("other"),pc=v=>sales?(v/sales*100).toFixed(1)+"% of sales":"—",XS0=rs.reduce((s,r)=>s+exS(r),0),pcx=v=>XS0?(v/XS0*100).toFixed(1)+"% of exact sales":"—";
-  h+=`<div class="kpis">`+[["Cashless",yen(cl),pc(cl)],["Delivery",yen(del),!delInS&&del?"Record only, not in sales":delOutS?yen(delOutS)+" record only":pc(del)],["Food cost",yen(food),pcx(food)],["Non-food",yen(other),pcx(other)]]
+  const food=S("food"),other=S("other"),pc=v=>sales?(v/sales*100).toFixed(1)+"% of sales":"—",XS0=mrs.reduce((s,r)=>s+exS(r),0),foodM=MS("food"),otherM=MS("other"),pcx=v=>(mLab?mLab+" · ":"")+(XS0?(v/XS0*100).toFixed(1)+"% of exact sales":"—");
+  h+=`<div class="kpis">`+[["Cashless",yen(cl),pc(cl)],["Delivery",yen(del),!delInS&&del?"Record only, not in sales":delOutS?yen(delOutS)+" record only":pc(del)],["Food cost",yen(foodM),pcx(foodM)],["Non-food",yen(otherM),pcx(otherM)]]
     .map(([l,v,x])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${x}</div></div>`).join("")+`</div>`;
   const typeOk=S("eatin")+S("takeout")+S("delInAmt")===sales;
   // groups (Total only)
@@ -1033,7 +1036,7 @@ function renderStats(){
     const op=k=>EXOPEN.has(k)?" open":"";
     const box=(k,cls,lab,tot,rows,extra)=>`<details class="exbox ${cls}" data-ex="${k}"${op(k)}><summary class="exbh"><span>${lab}${extra||""}</span><b>${yen(tot)} <i class="chev">›</i></b></summary>${rows||'<div class="exr none"><span>none</span></div>'}</details>`;
     let body=`<div class="exleg"><span class="lf">🍛 Food</span><span class="ln">📦 Non-food</span><span class="lu">⚡ Gas · electricity · water</span></div>`,anyE=false;
-    BL.forEach(b=>{const R=days.map(d=>AB[b][d]).filter(Boolean);if(!R.length)return;const fo=agg(R.flatMap(r=>r.form.food||[])),ot=agg(R.flatMap(r=>r.form.other||[]));
+    BL.forEach(b=>{const R=mdays.map(d=>AB[b][d]).filter(Boolean);if(!R.length)return;const fo=agg(R.flatMap(r=>r.form.food||[])),ot=agg(R.flatMap(r=>r.form.other||[]));
       const tf=fo.reduce((s,x)=>s+x[1],0),to=ot.reduce((s,x)=>s+x[1],0),bs=R.reduce((s,r)=>s+exS(r),0);if(tf+to)anyE=true;
       const ut=ot.filter(x=>isU(x[0])).reduce((s,x)=>s+x[1],0);
       body+=`<details class="exb" data-ex="${b}"${op(b)}><summary class="exh"><b>${esc(BRANCHES[b].name)}${ut?` <em class="utag">⚡ ${yen(ut)}</em>`:""}</b><span><b>${yen(tf+to)}</b>${bs?` · ${((tf+to)/bs*100).toFixed(0)}%`:""} <i class="chev">›</i></span></summary>`+
@@ -1053,7 +1056,7 @@ function renderStats(){
     if(BL.length>1){ub+=sumRow(`All branches <small style="font-weight:600;color:var(--muted)">${US?(UT/US*100).toFixed(1):"0"}% of exact sales</small>`,yen(UT));
       Object.keys(AK).sort((a,b)=>uOrd(a)-uOrd(b)).forEach(k=>{ub+=`<div class="row uty"><span class="k">${uLab(k)}</span><span class="v">${yen(AK[k])} ${pc(AK[k],US)}</span></div>`})}
     body+=`<div class="exh ut"><b>⚡ Utilities in ${mo}</b><span>gas · electricity · water</span></div>${ub}`;
-    h+=sec("#9A5B13","#FBF1E4",days.length>1?"Food & non-food spend":"Food & non-food spend today",grpMode?"by branch":"",body);}
+    h+=sec("#9A5B13","#FBF1E4","Food & non-food spend",mLab?"month to date · "+mLab:(grpMode?"by branch":""),body);}
   if(regB.length){const rr=rs.filter(r=>!BRANCHES[r.branch].dep),deps=rr.filter(r=>r.totals.bankDeposit),c2=rr.reduce((s,r)=>s+r.totals.cash,0),bd=rr.reduce((s,r)=>s+r.totals.bankDeposit,0),rg=regB.length>1;
     const lastOf=b=>Object.keys(AB[b]).filter(x=>x<=days[days.length-1]&&AB[b][x].totals.counted!==null&&AB[b][x].totals.counted!==undefined).sort().pop();
     const lasts=regB.map(b=>[b,lastOf(b)]),regTot=lasts.reduce((s,[b,x])=>s+(x?AB[b][x].totals.counted:0),0),anyL=lasts.some(x=>x[1]);
@@ -1061,8 +1064,8 @@ function renderStats(){
       (rg?lasts.map(([b,x])=>line(BRANCHES[b].name+" (B)",x?yen(AB[b][x].totals.counted):"—",x?"Counted "+fmtD(x):"")).join(""):"")+
       sumRow((rg?"Total in registers":"Register total (B)")+(!rg&&lasts[0][1]?" · "+fmtD(lasts[0][1]):""),anyL?yen(regTot):"—"));}
   // 5 Expenses: % of exact sales (user, 2026-12-06)
-  const XS=rs.reduce((s,r)=>s+exS(r),0),PX=v=>XS?` <span style="color:var(--muted);font-weight:500;font-size:12px">${(v/XS*100).toFixed(1)}%</span>`:"";
-  h+=sec("#2E7D4F","#EAF5EE","Expenses",mixed?"":d?"Record only":"Paid from register",leg([["#2a78d6","Food"],["#eb6834","Non-food"]])+chart("chExp")+line("Food (C)",yen(food)+PX(food))+line("Non-food (D)",yen(other)+PX(other))+sumRow("Total expenses",yen(food+other)));
+  const XS=mrs.reduce((s,r)=>s+exS(r),0),PX=v=>XS?` <span style="color:var(--muted);font-weight:500;font-size:12px">${(v/XS*100).toFixed(1)}%</span>`:"";
+  h+=sec("#2E7D4F","#EAF5EE","Expenses",mixed?"":d?"Record only":"Paid from register",leg([["#2a78d6","Food"],["#eb6834","Non-food"]])+chart("chExp")+(mLab?`<div class="mtd">Month to date · <b>${mLab}</b> · exact sales ${yen(Math.round(XS))}</div>`:"")+line("Food (C)",yen(foodM)+PX(foodM))+line("Non-food (D)",yen(otherM)+PX(otherM))+sumRow("Total expenses",yen(foodM+otherM)+PX(foodM+otherM)));
   // 6 Discounts
   const cp=rs.reduce((s,r)=>s+num(r.form.f.coupon),0);
   h+=sec("#7A4BC2","#F3EEFB","Discounts","",line("¥500 coupon cards",yen(cp*500),cp.toLocaleString("en-US")+" cards × ¥500")+line("% discount",yen(S("discount")-cp*500))+sumRow("Total discounts",yen(S("discount"))));
