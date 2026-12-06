@@ -325,7 +325,7 @@ details.exb>summary.exh{padding:12px 16px;align-items:center}details.exb>summary
 details.exbox>summary.exbh{padding:6px 0;align-items:center}details.exbox:not([open]){padding-bottom:6px}
 .utag{font-style:normal;font-size:12px;font-weight:800;color:#B42318;background:#FDECEC;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
 /* owner expenses card (user, 2026-12-05) */
-.exb{border-top:1px solid var(--line)}.exh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 16px 4px;font-size:15px}.exh span{font-size:13px;font-weight:700;color:var(--muted)}.exh.ut{border-top:2px solid #B42318;margin-top:4px;color:#B42318}.row.uty{padding:3px 16px 3px 34px;min-height:0;border:0;font-size:14px;color:#7A271A}.row.uty .k{color:#7A271A;font-weight:600}.row.uty .v{font-weight:700;color:#B42318}.row.uty small{color:#B42318;opacity:.8;font-weight:600}
+.exb{border-top:1px solid var(--line)}.exh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 16px 4px;font-size:15px}.exh span{font-size:13px;font-weight:700;color:var(--muted)}.row.sum:has(+.cut){border-radius:0}#statBody .row.sum.cut{background:#FFF4D6}#statBody .row.sum.cut .v{color:#9A6A00;font-size:16px}.row.sum.cut small{display:block;font-size:12px;font-weight:600;color:#9A6A00}.exh.ut{border-top:2px solid #B42318;margin-top:4px;color:#B42318}.row.uty{padding:3px 16px 3px 34px;min-height:0;border:0;font-size:14px;color:#7A271A}.row.uty .k{color:#7A271A;font-weight:600}.row.uty .v{font-weight:700;color:#B42318}.row.uty small{color:#B42318;opacity:.8;font-weight:600}
 .exs2{padding:4px 16px 2px;font-size:12px;font-weight:800;color:#9A5B13;text-transform:uppercase;letter-spacing:.4px}
 .row.exi{min-height:34px;font-size:14px;border-top:none;padding-left:26px}.row.exi.util .k,.row.exi.util .v{color:#B42318;font-weight:800}.row.exi .v small{font-size:12px;margin-left:4px}
 /* each branch in its own tappable panel (user, 2026-12-05) */
@@ -985,7 +985,9 @@ function renderStats(){
     const both=bs.some(x=>x[4])&&bs.some(x=>!x[4]),sub=g=>bs.filter(x=>(g==="B")===!!x[4]),gsum=a=>a.reduce((s,x)=>s+x[2],0);
     const body=both?["B","A"].map(g=>`<div class="bhead">${g==="B"?"AEON/OBC":"Non AEON"} · ${yen(gsum(sub(g)))}</div>`+sub(g).map(brow).join("")).join(""):bs.map(brow).join("");
     h+=sec("#16130F","#F1EEEA","Branches",`${bs.filter(x=>x[1]).length} of ${bs.length} submitted`,body+
-      sumRow("= Total sales",yen(bs.reduce((s,x)=>s+x[2],0)),bs.reduce((s,x)=>s+x[2],0)===sales));}
+      // two totals (user, 2026-12-06): full delivery, and after the 35% delivery cut
+      sumRow(`= Total sales <small style="font-weight:600;color:var(--muted)">with full delivery · no cut</small>`,yen(sales+delOutS),bs.reduce((s,x)=>s+x[2],0)===sales)+
+      `<div class="row sum cut"><span class="k">= Total sales <small>after 35% delivery cut</small></span><span class="v">${yen(Math.round(sales-delInS+(delOutS+delInS)*0.65))}</span></div>`);}
   // years / months table for long ranges
   if(longR){const byY=days.length>731,key=x=>byY?fyStart(x):x.slice(0,7),m=new Map();
     for(const x of days)m.set(key(x),0);for(const r of rs)m.set(key(r.date),(m.get(key(r.date))||0)+r.totals.sales);
