@@ -335,6 +335,7 @@ details.exb .chev{width:28px;height:28px;border-radius:50%;background:#F3E7D6;di
 details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.8);display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
 .otg-mb{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.otg-mb>b{margin-left:auto;text-align:right}.otg-mb .miss{color:#B42318;font-weight:800;white-space:nowrap}.otg-mb .over{color:#1E7B3A;font-weight:800;white-space:nowrap}
 .tg8 .tg8d{display:block;text-align:right;margin:6px 0 0;font-size:15px;font-weight:800}.tg8 .tg8d b{font-size:17px}.tg8.behind .tg8d{color:#B42318}.tg8.ahead .tg8d{color:#1E7B3A}
+.sst .etm{font-style:normal;font-weight:700;color:#2a6fc7;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -789,6 +790,7 @@ document.addEventListener("input",e=>{
     if(zero&&blank(o.a)){o.a="0";o.auto=1;a.value="0"}else if(!zero&&o.auto&&num(o.a)===0){o.a="";delete o.auto;a.value=""}} // count 0 → amount 0
   if(ds.cl&&ds.f==="a")delete (f.cl[ds.cl]??={}).auto;
   if(ds.k)f.f[ds.k]=el.value;else if(ds.cl)(f.cl[ds.cl]??={})[ds.f]=el.value;else if(ds.del)(f.del[ds.del]??={})[ds.f]=el.value;else if(ds.line)f[ds.line][+ds.i][ds.f]=el.value;else return;
+  if(!cur.submittedAt&&!f.startedAt)f.startedAt=new Date().toISOString(); // data-entry timer starts at first typed number (user, 2026-12-06)
   cur.dirty=true;render();
 });
 document.addEventListener("focusout",e=>{const el=e.target;if(el.matches("input[inputmode=numeric]")&&el.value&&el.dataset.k!=="zno")el.value=fmt(el.value)});
@@ -824,6 +826,7 @@ $("btnSubmit").onclick=()=>{
   form.food=form.food.filter(r=>r.n||!blank(r.a));form.other=form.other.filter(r=>r.n||!blank(r.a));
   {const c=cntGet();if(c)form.cnt=c}
   const now=new Date().toISOString();
+  if(form.startedAt&&form.entryMin===undefined){form.entryMin=Math.max(1,Math.round((Date.parse(now)-Date.parse(form.startedAt))/60000));cur.form.entryMin=form.entryMin} // first submit only
   if(Array.isArray(form.errLog)&&form.errLog.length){form.errLog.push({at:now,submitted:true,withReason:form.diffReason||null});if(form.errLog.length>30)form.errLog.splice(0,form.errLog.length-30);cur.form.errLog=form.errLog}
   all[cur.date]={date:cur.date,branch:session.branch,form,totals:t,submittedAt:now};
   if(!save(session.branch,all)){toast("Could not save on this device");return}
@@ -948,7 +951,7 @@ function renderStats(){
   let h="";
   if(isOwner()&&OWN){const sd=days[days.length-1],SL=Object.keys(BRANCHES),sub=SL.filter(b=>OWN[b]&&OWN[b][sd]).length,fd=fmtD(sd,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
     h+=sec(sub===SL.length?"#1E8E4E":"#B42318",sub===SL.length?"#E8F4EC":"#FBEDED","Submission status",`${sub} of ${SL.length} · ${fmtD(sd,{day:"numeric",month:"short"})}`,SL.map(b=>{const r=OWN[b]&&OWN[b][sd],at=r&&r.submittedAt?new Date(r.submittedAt):null;
-      return `<div class="hrow sst ${r?"ok":"no"}" data-fix="${sd}" data-fb="${b}"><div class="mid"><b>${esc(BRANCHES[b].name)}</b><span>${r?(at?"Sent "+at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Submitted"):"No report yet"}</span></div><span class="spill ${r?"ok":"no"}">${r?"✓ "+fd:"✕ Not submitted"}</span></div>`}).join(""));}
+      return `<div class="hrow sst ${r?"ok":"no"}" data-fix="${sd}" data-fb="${b}"><div class="mid"><b>${esc(BRANCHES[b].name)}</b><span>${r?(at?"Sent "+at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Submitted"):"No report yet"}${r&&r.form&&r.form.entryMin?` · <em class="etm">⏱ entry ${r.form.entryMin} min</em>`:""}</span></div><span class="spill ${r?"ok":"no"}">${r?"✓ "+fd:"✕ Not submitted"}</span></div>`}).join(""));}
   const multi=days.length>1;
   const sumRow=(k,v,ok)=>`<div class="row sum ${ok===true?"good":ok===false?"wrong":""}"><span class="k">${k}</span><span class="v">${v}</span></div>`;
   const chart=id=>multi?`<div class="chartbox"><canvas id="${id}"></canvas></div>`:"";
