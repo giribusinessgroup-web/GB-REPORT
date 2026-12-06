@@ -824,6 +824,7 @@ $("btnSubmit").onclick=()=>{
   form.food=form.food.filter(r=>r.n||!blank(r.a));form.other=form.other.filter(r=>r.n||!blank(r.a));
   {const c=cntGet();if(c)form.cnt=c}
   const now=new Date().toISOString();
+  if(Array.isArray(form.errLog)&&form.errLog.length){form.errLog.push({at:now,submitted:true,withReason:form.diffReason||null});if(form.errLog.length>30)form.errLog.splice(0,form.errLog.length-30);cur.form.errLog=form.errLog}
   all[cur.date]={date:cur.date,branch:session.branch,form,totals:t,submittedAt:now};
   if(!save(session.branch,all)){toast("Could not save on this device");return}
   cloudSyncAll();
@@ -1340,7 +1341,10 @@ function entryErrors(t){const f=cur.form.f,hard=[],cash=[];
 cur.form.food.concat(cur.form.other).forEach(r=>{if(num(r.a)>=100000)cash.push(`खर्च "${esc(r.n||"—")}" ${ny(num(r.a))} धेरै ठूलो छ। <b>एउटा 0 बढी</b> भयो कि हेर्नुहोस्।`)});
   return{hard,cash,money:money>0}}
 const dayDiff=(a,b)=>Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/864e5);
-function showErr(E){const bg=$("errBg"),L=E.hard.length?E.hard:E.cash; // fix hard mistakes first; cash/unusual checks show after
+// Hidden error log (user, 2026-12-06): every popup shown is saved with the report (form.errLog), never displayed in the app; Claude reads it on request.
+function logErr(E){try{const f=cur.form,tx=h=>String(h).replace(/<[^>]+>/g,""),t=calcForm(f);const L=f.errLog=Array.isArray(f.errLog)?f.errLog:[];
+  L.push({at:new Date().toISOString(),hard:E.hard.map(tx),check:E.cash.map(tx),snap:Object.assign({},f.f,{cashless:t.cashless,delivery:t.delivery,food:t.food,other:t.other})});if(L.length>30)L.splice(0,L.length-30)}catch(e){}}
+function showErr(E){logErr(E);const bg=$("errBg"),L=E.hard.length?E.hard:E.cash; // fix hard mistakes first; cash/unusual checks show after
   $("errList").innerHTML=L.map(x=>`<li>${x}</li>`).join("");$("errWhy").classList.toggle("hidden",!(E.cash.length&&!E.hard.length));$("errWhy").textContent=E.money?"गनेर हेर्दा पनि पैसा साँच्चै फरक छ":"जाँचें, यो अंक सही नै हो";$("errWhyBox").classList.add("hidden");$("errReason").value="";
   $("errOk").onclick=()=>{bg.classList.remove("open");render();const el=document.querySelector("#vToday .in.req input");if(el)focusField(el)};
   $("errWhy").onclick=()=>{$("errWhyBox").classList.remove("hidden");$("errReason").focus()};
