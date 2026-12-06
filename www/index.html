@@ -967,8 +967,8 @@ function renderStats(){
   const wd=isOwner()&&regB.length>0;
   h+=`<div class="hero __STATE__">${wd?`<div class="wdrow"><div><div class="l">Total sales without delivery</div><div class="big">${yen(sales-delInS)}</div></div><div class="wd"><div class="l">Total sales with delivery</div><b>${yen(sales+delOutS)}</b><small>+ delivery ${yen(delOutS+delInS)}</small></div></div><div class="exs"><div><div class="l">Exact sales</div><small>Without delivery ${yen(sales-delInS)} + 65% of delivery (${yen(delOutS+delInS)}) = ${yen(Math.round((delOutS+delInS)*0.65))}</small></div><b>${yen(Math.round(sales-delInS+(delOutS+delInS)*0.65))}</b></div>`:`<div class="l">Total sales</div><div class="big">${yen(sales)}</div>${isOwner()&&d?`<div class="exs" style="margin-top:12px"><div><div class="l">Exact sales</div><small>Without delivery ${yen(sales-delInS)} + 65% of delivery (${yen(delInS)}) = ${yen(Math.round(delInS*0.65))}</small></div><b>${yen(Math.round(sales-delInS+delInS*0.65))}</b></div>`:""}`}<div class="stt">__STT__</div><div class="g"><div>${NB>1?"Reports":"Days reported"}<b>${rs.length.toLocaleString("en-US")} / ${NDAYS.toLocaleString("en-US")}</b></div><div>Daily average<b>${yen(nDates?(isOwner()?sales-delInS:sales)/nDates:0)}</b></div><div>${d?"Cash deposited":"Cash sales"}<b>${yen(d?S("deposit"):cash)}</b></div></div></div>`;
   // KPI tiles
-  const food=S("food"),other=S("other"),pc=v=>sales?(v/sales*100).toFixed(1)+"% of sales":"—";
-  h+=`<div class="kpis">`+[["Cashless",yen(cl),pc(cl)],["Delivery",yen(del),!delInS&&del?"Record only, not in sales":delOutS?yen(delOutS)+" record only":pc(del)],["Food cost",yen(food),pc(food)],["Non-food",yen(other),pc(other)]]
+  const food=S("food"),other=S("other"),pc=v=>sales?(v/sales*100).toFixed(1)+"% of sales":"—",XS0=rs.reduce((s,r)=>s+exS(r),0),pcx=v=>XS0?(v/XS0*100).toFixed(1)+"% of exact sales":"—";
+  h+=`<div class="kpis">`+[["Cashless",yen(cl),pc(cl)],["Delivery",yen(del),!delInS&&del?"Record only, not in sales":delOutS?yen(delOutS)+" record only":pc(del)],["Food cost",yen(food),pcx(food)],["Non-food",yen(other),pcx(other)]]
     .map(([l,v,x])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${x}</div></div>`).join("")+`</div>`;
   const typeOk=S("eatin")+S("takeout")+S("delInAmt")===sales;
   // groups (Total only)
@@ -1034,7 +1034,7 @@ function renderStats(){
     const box=(k,cls,lab,tot,rows,extra)=>`<details class="exbox ${cls}" data-ex="${k}"${op(k)}><summary class="exbh"><span>${lab}${extra||""}</span><b>${yen(tot)} <i class="chev">›</i></b></summary>${rows||'<div class="exr none"><span>none</span></div>'}</details>`;
     let body=`<div class="exleg"><span class="lf">🍛 Food</span><span class="ln">📦 Non-food</span><span class="lu">⚡ Gas · electricity · water</span></div>`,anyE=false;
     BL.forEach(b=>{const R=days.map(d=>AB[b][d]).filter(Boolean);if(!R.length)return;const fo=agg(R.flatMap(r=>r.form.food||[])),ot=agg(R.flatMap(r=>r.form.other||[]));
-      const tf=fo.reduce((s,x)=>s+x[1],0),to=ot.reduce((s,x)=>s+x[1],0),bs=R.reduce((s,r)=>s+r.totals.sales-(r.totals.delInAmt||0),0);if(tf+to)anyE=true;
+      const tf=fo.reduce((s,x)=>s+x[1],0),to=ot.reduce((s,x)=>s+x[1],0),bs=R.reduce((s,r)=>s+exS(r),0);if(tf+to)anyE=true;
       const ut=ot.filter(x=>isU(x[0])).reduce((s,x)=>s+x[1],0);
       body+=`<details class="exb" data-ex="${b}"${op(b)}><summary class="exh"><b>${esc(BRANCHES[b].name)}${ut?` <em class="utag">⚡ ${yen(ut)}</em>`:""}</b><span><b>${yen(tf+to)}</b>${bs?` · ${((tf+to)/bs*100).toFixed(0)}%`:""} <i class="chev">›</i></span></summary>`+
         (tf+to?box(b+"_f","food","🍛 Food",tf,itemRows(fo,false))+box(b+"_n","nonf","📦 Non-food",to,itemRows(ot,true),ut?` <em class="utag">⚡ ${yen(ut)}</em>`:""):`<div class="exr none" style="padding:0 16px 10px"><span>No expenses</span></div>`)+`</details>`});
@@ -1047,10 +1047,10 @@ function renderStats(){
     const AK={};
     BL.forEach(b=>{const R=Object.keys(AB[b]).filter(d=>d.startsWith(ym)&&d<=days[days.length-1]).map(d=>AB[b][d]);if(!R.length)return;
       const K={};R.flatMap(r=>r.form.other||[]).filter(x=>isU(x.n)).forEach(x=>{const a=num(x.a);if(!a)return;const k=uKind(x.n);K[k]=(K[k]||0)+a;AK[k]=(AK[k]||0)+a});
-      const u=Object.values(K).reduce((s,a)=>s+a,0),ms=R.reduce((s,r)=>s+r.totals.sales-(r.totals.delInAmt||0),0);UT+=u;US+=ms;
+      const u=Object.values(K).reduce((s,a)=>s+a,0),ms=R.reduce((s,r)=>s+exS(r),0);UT+=u;US+=ms;
       ub+=`<div class="row exi${u?" util":""}"><span class="k">${esc(SHORT[b]||b)}</span><span class="v">${u?yen(u)+" "+pc(u,ms):"—"}</span></div>`;
       Object.keys(K).sort((a,b)=>uOrd(a)-uOrd(b)).forEach(k=>{ub+=`<div class="row uty"><span class="k">${uLab(k)}</span><span class="v">${yen(K[k])} ${pc(K[k],ms)}</span></div>`})});
-    if(BL.length>1){ub+=sumRow(`All branches <small style="font-weight:600;color:var(--muted)">${US?(UT/US*100).toFixed(1):"0"}% of sales</small>`,yen(UT));
+    if(BL.length>1){ub+=sumRow(`All branches <small style="font-weight:600;color:var(--muted)">${US?(UT/US*100).toFixed(1):"0"}% of exact sales</small>`,yen(UT));
       Object.keys(AK).sort((a,b)=>uOrd(a)-uOrd(b)).forEach(k=>{ub+=`<div class="row uty"><span class="k">${uLab(k)}</span><span class="v">${yen(AK[k])} ${pc(AK[k],US)}</span></div>`})}
     body+=`<div class="exh ut"><b>⚡ Utilities in ${mo}</b><span>gas · electricity · water</span></div>${ub}`;
     h+=sec("#9A5B13","#FBF1E4",days.length>1?"Food & non-food spend":"Food & non-food spend today",grpMode?"by branch":"",body);}
@@ -1060,8 +1060,9 @@ function renderStats(){
     h+=sec("#B7860B","#FCF5E3",mixed?"Register cash · Non AEON":"Register cash","",line("Cash sales",yen(c2),"Sales − cashless")+line("Furikomi (F)",yen(bd),deps.length?(deps.length>8?deps.length+" deposits":deps.sort((a,b)=>a.date<b.date?-1:1).map(r=>(rg?BRANCHES[r.branch].name.replace(/^DIYO |^SURYA /,"")+" ":"")+fmtD(r.date)+" "+yenK(r.totals.bankDeposit)).join(" · ")):"No deposit in this period")+
       (rg?lasts.map(([b,x])=>line(BRANCHES[b].name+" (B)",x?yen(AB[b][x].totals.counted):"—",x?"Counted "+fmtD(x):"")).join(""):"")+
       sumRow((rg?"Total in registers":"Register total (B)")+(!rg&&lasts[0][1]?" · "+fmtD(lasts[0][1]):""),anyL?yen(regTot):"—"));}
-  // 5 Expenses
-  h+=sec("#2E7D4F","#EAF5EE","Expenses",mixed?"":d?"Record only":"Paid from register",leg([["#2a78d6","Food"],["#eb6834","Non-food"]])+chart("chExp")+line("Food (C)",yen(food)+P(food))+line("Non-food (D)",yen(other)+P(other))+sumRow("Total expenses",yen(food+other)));
+  // 5 Expenses: % of exact sales (user, 2026-12-06)
+  const XS=rs.reduce((s,r)=>s+exS(r),0),PX=v=>XS?` <span style="color:var(--muted);font-weight:500;font-size:12px">${(v/XS*100).toFixed(1)}%</span>`:"";
+  h+=sec("#2E7D4F","#EAF5EE","Expenses",mixed?"":d?"Record only":"Paid from register",leg([["#2a78d6","Food"],["#eb6834","Non-food"]])+chart("chExp")+line("Food (C)",yen(food)+PX(food))+line("Non-food (D)",yen(other)+PX(other))+sumRow("Total expenses",yen(food+other)));
   // 6 Discounts
   const cp=rs.reduce((s,r)=>s+num(r.form.f.coupon),0);
   h+=sec("#7A4BC2","#F3EEFB","Discounts","",line("¥500 coupon cards",yen(cp*500),cp.toLocaleString("en-US")+" cards × ¥500")+line("% discount",yen(S("discount")-cp*500))+sumRow("Total discounts",yen(S("discount"))));
@@ -1366,6 +1367,8 @@ cur.form.food.concat(cur.form.other).forEach(r=>{if(num(r.a)>=100000)cash.push(`
   return{hard,cash,money:money>0}}
 const UTYN=[["ग्यास",/gas|ガス|ग्यास/i],["बिजुली",/electric|elec|denki|電気|बिजुली/i],["पानी",/water|suido|水道|पानी/i]];
 const utilMix=n=>{const t=UTYN.filter(x=>x[1].test(n||""));return t.length>1?t.map(x=>x[0]).join(" र "):""};
+// exact sales = sales without delivery + 65% of all delivery (base for food / non-food / utility %, user 2026-12-06)
+const exS=r=>r.totals.sales-(r.totals.delInAmt||0)+(r.totals.delivery||0)*0.65;
 const dayDiff=(a,b)=>Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/864e5);
 // Hidden error log (user, 2026-12-06): every popup shown is saved with the report (form.errLog), never displayed in the app; Claude reads it on request.
 function logErr(E){try{const f=cur.form,tx=h=>String(h).replace(/<[^>]+>/g,""),t=calcForm(f);const L=f.errLog=Array.isArray(f.errLog)?f.errLog:[];
