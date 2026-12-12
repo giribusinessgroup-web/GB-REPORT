@@ -149,6 +149,7 @@ body.native{--top:env(safe-area-inset-top)}
 .submitbar{margin:4px 16px 0}
 .btn.done,.btn.done:hover{background:#1E8E4E}
 .in.req,.card.sec .in.req{border-color:#B42318;background:#FDF0EF}
+.in.nan,.card.sec .in.nan{border-color:#B42318;border-width:2px;background:#FBE2DF}
 .okcirc{width:76px;height:76px;margin:4px auto 6px;border-radius:50%;background:#1E8E4E;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,142,78,.35)}
 .okcirc svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .okt{font-weight:700;font-size:16px;color:#1E8E4E;margin-bottom:6px}
@@ -625,6 +626,18 @@ const expBlank=rows=>!rows.some(r=>!blank(r.a));
 function reqMissing(f){const m=[];for(const [k,l] of Object.entries(reqKeys()))if(blank(f.f[k]))m.push(l);
   f.food.concat(f.other).forEach(r=>{if(r.n&&blank(r.a))m.push(r.n+" amount")}); // expenses may stay empty
   CASHLESS.forEach(([k,l])=>{const o=f.cl[k]||{};if(blank(o.c))m.push(l+" count");if(blank(o.a))m.push(l+" amount")});DELIVERY.forEach(([k,l])=>{if(blank((f.del[k]||{}).d))m.push(l)});return m}
+// numbers-only boxes (user, 2026-12-12): a space, letter, dot or other sign inside a number box (e.g. "37 87") is BLOCKED; it stopped the nightly backup.
+const zen=v=>String(v??"").replace(/[\uFF10-\uFF19]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[\uFF0C]/g,","); // Japanese full-width digits -> normal digits
+const badNum=v=>!blank(v)&&!/^(\d+|\d{1,3}(,\d{3})+)$/.test(zen(v).trim().replace(/^[¥￥]/,""));
+const rowLbl=el=>{const k=el&&el.closest(".row")&&el.closest(".row").querySelector(".k");return k?(k.firstChild&&k.firstChild.nodeType===3?k.firstChild.textContent:k.textContent).trim():""};
+function badNums(f){const L=[],add=(l,v)=>L.push(`${l} "${esc(String(v))}"`);
+  document.querySelectorAll("#vToday input[data-k][inputmode=numeric]").forEach(el=>{const k=el.dataset.k;if(!el.closest(".hidden")&&badNum(f.f[k]))add(rowLbl(el)||k,f.f[k])});
+  if(badNum(f.f.bagPrev))add("Yesterday restaurant cash",f.f.bagPrev);
+  CASHLESS.forEach(([k,l])=>{const o=f.cl[k]||{};if(badNum(o.c))add(l+" count",o.c);if(badNum(o.a))add(l+" amount",o.a)});
+  DELIVERY.forEach(([k,l])=>{const v=(f.del[k]||{}).d;if(badNum(v))add(l,v)});
+  [["food","Food"],["other","Non-food"]].forEach(([g,G])=>(f[g]||[]).forEach((r,i)=>{if(badNum(r.a))add((r.n||G+" line "+(i+1))+" amount",r.a)}));
+  return L}
+const nanMsg=L=>`यी बाकसमा <b>अंक मात्र</b> लेख्नुहोस्। बीचमा <b>खाली ठाउँ (space)</b>, अक्षर वा थोप्लो राख्न मिल्दैन: <b>${L.join(", ")}</b>। उदाहरण: <b>3787</b> वा <b>3,787</b>। Numbers only, no spaces.`;
 function clMismatch(f){return CASHLESS.filter(([k])=>{const o=f.cl[k]||{};return !blank(o.c)&&!blank(o.a)&&(!num(o.c))!==(!num(o.a))}).map(([,l])=>l)}
 function issuesFor(all,date,t){
   t=t||all[date].totals;const B=BRANCHES[session.branch],a=[];
@@ -731,7 +744,7 @@ function buildStatic(){
 }
 function lines(kind){
   const f=cur.form;
-  $(kind+"Group").innerHTML=f[kind].map((r,i)=>`<div class="row"><label class="in name"><input data-line="${kind}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Item"></label><label class="in" style="width:118px"><span>¥</span><input style="width:76px" data-line="${kind}" data-i="${i}" data-f="a" value="${esc(fmt(r.a))}" inputmode="numeric" placeholder="0"></label><button class="rm" data-rm="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")+
+  $(kind+"Group").innerHTML=f[kind].map((r,i)=>`<div class="row"><label class="in name"><input data-line="${kind}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Item"></label><label class="in" style="width:118px"><span>¥</span><input style="width:76px" data-line="${kind}" data-i="${i}" data-f="a" value="${esc(badNum(r.a)?r.a:fmt(r.a))}" inputmode="numeric" placeholder="0"></label><button class="rm" data-rm="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")+
    `<button class="addline" data-add="${kind}"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add expense</button><div class="row sum"><span class="k">Total</span><span class="v" id="${kind}Total">¥0</span></div>`;
 }
 function openDate(date){
@@ -741,9 +754,10 @@ function openDate(date){
   $("date").value=date;
   BFOOD.forEach(([k])=>{if(blank(cur.form.f[k]))cur.form.f[k]="0"});
   {const L=BNONF[session&&session.branch]||[];$("bnBlock").classList.toggle("hidden",!L.length);L.forEach(([k])=>{if(blank(cur.form.f[k]))cur.form.f[k]="0"})} // bank food boxes default to 0 (user, 2026-12-06: filled at month end)
-  document.querySelectorAll("#vToday [data-k]").forEach(e=>e.value=e.dataset.k==="zno"?(cur.form.f.zno??""):fmt(cur.form.f[e.dataset.k]));
-  document.querySelectorAll("[data-cl]").forEach(e=>e.value=fmt((cur.form.cl[e.dataset.cl]||{})[e.dataset.f]));
-  document.querySelectorAll("[data-del]").forEach(e=>e.value=fmt((cur.form.del[e.dataset.del]||{})[e.dataset.f]));
+  const fmtS=v=>badNum(v)?String(v):fmt(v); // a wrong entry is shown as typed, never silently changed
+  document.querySelectorAll("#vToday [data-k]").forEach(e=>e.value=e.dataset.k==="zno"?(cur.form.f.zno??""):fmtS(cur.form.f[e.dataset.k]));
+  document.querySelectorAll("[data-cl]").forEach(e=>e.value=fmtS((cur.form.cl[e.dataset.cl]||{})[e.dataset.f]));
+  document.querySelectorAll("[data-del]").forEach(e=>e.value=fmtS((cur.form.del[e.dataset.del]||{})[e.dataset.f]));
   lines("food");lines("other");markEnter();
   const isToday=date===bizDay();$("editing").classList.toggle("hidden",isToday);
   $("editingTxt").textContent=date>bizDay()?"This date is in the future":"Viewing "+dObj(date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
@@ -776,6 +790,7 @@ function render(){
   $("cashCard").classList.toggle("hidden",!d);$("fundCard").classList.toggle("hidden",!d);let sn=0;document.querySelectorAll("#vToday .card.sec").forEach(c=>{const b=c.querySelector(".sn");if(c.classList.contains("hidden")||b.querySelector("svg"))return;b.textContent=++sn});
   $("typeFlag").innerHTML=(t.type||t.regSales)?`<span class="badge ${t.typeOk?"ok":"bad"}">${t.typeOk?I.check+"Matches":I.alert+(t.takeout<0?"Takeout < delivery":"Off "+yen(t.type-t.regSales))}</span>`:"";
   const C=[];
+  {const bn=badNums(cur.form);if(bn.length)C.push({s:"bad",t:"Numbers only · no spaces or letters",d:"Fix: "+bn.join(", ").replace(/&quot;/g,'"')})}
   {const m=reqMissing(cur.form);if(t.sales&&m.length)C.push({s:"bad",t:"Fill every box · 0 if none",d:"Put 0 if none · missing: "+m.join(", ")})}
   C.push(t.sales?{s:t.typeOk?"ok":"bad",t:"Eat-in + takeout = total sales",d:t.typeOk?yen(t.regSales):t.takeout<0?"Takeout must include delivery":`${yen(t.eatin+t.takeoutIn)} vs ${yen(t.regSales)}`}:{s:"neutral",t:"Enter today's sales",d:"Lunch and dinner"});
   if(d)C.push(!t.deposit&&!t.sales?{s:"neutral",t:"Cash deposit",d:"Enter the AEON deposit"}:{s:t.gap===0?"ok":"bad",t:t.gap===0?"Deposit matches expected cash":`Cash ${t.gap>0?"over":"short"} by ${yen(Math.abs(t.gap))}`,d:`Deposited ${yen(t.deposit)} · expected ${yen(t.expected)}`});
@@ -795,7 +810,9 @@ function render(){
   const showReq=!!t.sales,RK=reqKeys();document.querySelectorAll("#vToday [data-cl],#vToday [data-del],#vToday [data-k],#vToday [data-line][data-f=a]").forEach(i=>{const d=i.dataset;let need=false;
     if(d.cl)need=blank((cur.form.cl[d.cl]||{})[d.f]);else if(d.del)need=blank((cur.form.del[d.del]||{}).d);else if(d.k)need=!!RK[d.k]&&blank(cur.form.f[d.k]);
     else{const rows=cur.form[d.line],r=rows[+d.i];need=blank(r.a)&&!!r.n}
-    i.closest(".in").classList.toggle("req",showReq&&need)});
+    let v;if(d.cl)v=(cur.form.cl[d.cl]||{})[d.f];else if(d.del)v=(cur.form.del[d.del]||{}).d;else if(d.k)v=cur.form.f[d.k];else v=cur.form[d.line][+d.i].a;
+    const nan=badNum(v);
+    i.closest(".in").classList.toggle("nan",nan);i.closest(".in").classList.toggle("req",showReq&&need||nan)});
   const locked=!!cur.submittedAt&&!cur.dirty&&!cur.editing;
   $("vToday").classList.toggle("locked",locked);
   document.querySelectorAll("#vToday input:not([type=date])").forEach(i=>i.readOnly=locked);
@@ -805,6 +822,7 @@ function render(){
 }
 document.addEventListener("input",e=>{
   const el=e.target,ds=el.dataset;if(!el.closest("#vToday")||el.id==="date")return;
+  if(el.inputMode==="numeric"&&/[\uFF10-\uFF19\uFF0C]/.test(el.value))el.value=zen(el.value);
   const f=cur.form;
   if(ds.cl&&ds.f==="c"){const o=(f.cl[ds.cl]??={}),a=document.querySelector(`[data-cl="${ds.cl}"][data-f="a"]`),zero=el.value.trim()!==""&&num(el.value)===0;
     if(zero&&blank(o.a)){o.a="0";o.auto=1;a.value="0"}else if(!zero&&o.auto&&num(o.a)===0){o.a="";delete o.auto;a.value=""}} // count 0 → amount 0
@@ -813,7 +831,9 @@ document.addEventListener("input",e=>{
   if(!cur.submittedAt&&!f.startedAt)f.startedAt=new Date().toISOString(); // data-entry timer starts at first typed number (user, 2026-12-06)
   cur.dirty=true;render();
 });
-document.addEventListener("focusout",e=>{const el=e.target;if(el.matches("input[inputmode=numeric]")&&el.value&&el.dataset.k!=="zno")el.value=fmt(el.value)});
+document.addEventListener("focusout",e=>{const el=e.target;if(!el.matches("input[inputmode=numeric]")||!el.value)return;
+  if(badNum(el.value)){if(el.closest("#vToday"))toast("अंक मात्र लेख्नुहोस् · space नराख्नुहोस् · Numbers only",3500);return} // keep what was typed so the manager sees the mistake
+  if(el.dataset.k!=="zno")el.value=fmt(el.value)});
 $("date").addEventListener("change",e=>{if(e.target.value){openDate(e.target.value);cur.dateOk=true}});
 // a new report always starts by choosing which business day it is for
 function askDate(){const td=bizDay(),yd=addDays(td,-1),L=d=>dObj(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
@@ -837,6 +857,7 @@ $("ownDate").onclick=()=>{$("vStats").scrollTo({top:0,behavior:"smooth"})};
 $("btnEdit").onclick=()=>{cur.editing=true;render();toast("Edit the mistakes, then tap Submit corrected report",3500);const fs=fields();if(fs[0])focusField(fs[0])};
 $("btnSubmit").onclick=()=>{
   if(cur.submittedAt&&!cur.dirty&&!cur.editing){toast("Already submitted · tap Edit mistakes to change");return}
+  {const bn=badNums(cur.form);if(bn.length){showErr({hard:[nanMsg(bn)],cash:[]});return}} // numbers-only BLOCK comes first (user, 2026-12-12)
   const t=calcForm(cur.form);
   if(!t.sales){showErr({hard:["पहिले <b>लन्च र डिनरको बिक्री</b> लेख्नुहोस्।"],cash:[]});return}
   if(cur.date>bizDay()){toast("Can't submit a future date");return}
@@ -899,7 +920,7 @@ $("knext").addEventListener("mousedown",e=>e.preventDefault());$("kprev").addEve
 $("knext").onclick=()=>go(1);$("kprev").onclick=()=>go(-1);$("kdone").onclick=()=>{document.activeElement&&document.activeElement.blur();hideKbar()};
 const prevBag=(all,date)=>Object.keys(all).filter(x=>x<date&&all[x].totals&&all[x].form&&!blank(all[x].form.f.bagPrev)).sort().pop();
 function ydAsk(el){const bg=$("ydBg");$("ydIn").value=cur.form.f.bagPrev?fmt(cur.form.f.bagPrev):"";bg.classList.add("open");setTimeout(()=>$("ydIn").focus(),50);
-  $("ydOk").onclick=()=>{const v=$("ydIn").value.trim();if(v===""){toast("रकम लेख्नुहोस् · 0 if none");$("ydIn").focus();return}cur.form.f.bagPrev=String(num(v));cur.dirty=true;bg.classList.remove("open");render();if(el)setTimeout(()=>el.focus(),50)}}
+  $("ydOk").onclick=()=>{const v=$("ydIn").value.trim();if(v===""){toast("रकम लेख्नुहोस् · 0 if none");$("ydIn").focus();return}if(badNum(v)){toast("अंक मात्र लेख्नुहोस् · space नराख्नुहोस् · Numbers only",3500);$("ydIn").focus();return}cur.form.f.bagPrev=String(num(v));cur.dirty=true;bg.classList.remove("open");render();if(el)setTimeout(()=>el.focus(),50)}}
 function bagAsk(el){const bg=$("bagBg"),c=cntGet();$("bagWho").textContent=c&&c.by?c.by+" जी, ":"";$("bagStop").classList.add("hidden");$("bagYes").classList.remove("sel");$("bagNo").classList.remove("sel");
   $("bagYes").onclick=()=>{try{sessionStorage.setItem("gb_bag",cur.date)}catch{}bg.classList.remove("open");if(blank(cur.form.f.bagPrev))ydAsk(el);else setTimeout(()=>el.focus(),50)};
   $("bagNo").onclick=()=>{$("bagNo").classList.add("sel");$("bagStop").classList.remove("hidden");setTimeout(()=>bg.classList.remove("open"),2500)};bg.classList.add("open")}
