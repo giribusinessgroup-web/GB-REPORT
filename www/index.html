@@ -342,6 +342,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
 .otg-mb{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.otg-mb>b{margin-left:auto;text-align:right}.otg-mb .miss{color:#B42318;font-weight:800;white-space:nowrap}.otg-mb .over{color:#1E7B3A;font-weight:800;white-space:nowrap}
 .tg8 .tg8d{display:block;text-align:right;margin:6px 0 0;font-size:15px;font-weight:800}.tg8 .tg8d b{font-size:17px}.tg8.behind .tg8d{color:#B42318}.tg8.ahead .tg8d{color:#1E7B3A}
 .sst .etm.no{color:#B42318}.sst .etm{font-style:normal;font-weight:700;color:#2a6fc7;white-space:nowrap}
+.hnote{display:none;margin:8px 12px 10px;padding:10px 12px;border:2px dashed #B7860B;border-radius:10px;background:#FFF8E6;color:#5C4200;font-size:15px;font-weight:700;line-height:1.5}.hnote small{display:block;font-size:12px;font-weight:600;color:#8A6A2A}#vToday.hc .hnote{display:block}.hcash{display:none !important}
 </style>
 </head>
 <body>
@@ -422,7 +423,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
 
     <div class="card sec" style="--c:#B7860B;--ct:#FCF5E3" id="cashCard"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Cash deposit</h3></div>
       <div class="row"><span class="k">Deposited to AEON</span><label class="in"><span>¥</span><input data-k="deposit" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row"><span class="k">Expected cash<small>Sales − cashless − delivery</small></span><span class="v" id="expected">¥0</span></div>
+      <div class="row"><span class="k">Expected cash<small>Sales − cashless − delivery</small></span><span class="v" id="expected">¥0</span></div><div class="hnote">🔒 हुनुपर्ने रकम र फरक <b>Submit पछि मात्र</b> देखिन्छ। पैसा गनेर लेख्नुहोस्।<small>Expected amount and difference are shown only after Submit</small></div>
       <div class="row sum"><span class="k">Difference</span><span class="v" id="gap">¥0</span></div>
     </div>
     <div class="card sec" style="--c:#5B6472;--ct:#EEF0F3" id="fundCard"><div class="card-h"><h3><span class="sn">0</span><svg class="si" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 9.5h.01M18 15.5h.01"/></svg>Funds &amp; restaurant cash</h3></div>
@@ -431,7 +432,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
       <div class="row" id="fOpenRow"><span class="k" style="color:var(--ink2)">Yesterday restaurant cash<small id="fOpenSrc">—</small></span><span class="v" id="fOpen">—</span></div>
       <div class="row"><span class="k" style="color:var(--ink2)">+ Withdrawal − food − non-food</span><span class="v" id="fMove">¥0</span></div>
       <div class="row sum"><span class="k">= आज रेस्टुरेन्टमा हुनुपर्ने क्यास<small>Should be in restaurant today · automatic</small></span><span class="v" id="fExp">—</span></div>
-      <div class="row"><span class="k">गनेर राखिएको पैसा<small>Counted cash kept · ५ मान बाहेक</small></span><label class="in"><span>¥</span><input data-k="bagCount" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">गनेर राखिएको पैसा<small>Counted cash kept · ५ मान बाहेक</small></span><label class="in"><span>¥</span><input data-k="bagCount" inputmode="numeric" placeholder="—"></label></div><div class="hnote">🔒 हुनुपर्ने रकम र फरक <b>Submit पछि मात्र</b> देखिन्छ। पैसा गनेर लेख्नुहोस्।<small>Expected amount and difference are shown only after Submit</small></div>
       <div class="row sum"><span class="k">Difference</span><span class="v" id="fGap">—</span></div>
       <div style="margin:10px 12px 12px;padding:10px 12px;border:2px solid #B42318;border-radius:10px;background:#FDECEA;color:#8A1A12;font-size:17px;font-weight:700;line-height:1.5;text-align:center">यदि नगनिकन राखिएको छ भने कमी भएको पैसा तपाईंले राख्नुपर्छ।</div>
     </div>
@@ -444,7 +445,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
     <div class="card sec hidden" style="--c:#B7860B;--ct:#FCF5E3" id="regCard"><div class="card-h"><h3><span class="sn">8</span><svg class="si" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="2.5"/><path d="M6 7V5h12v2"/></svg>Register cash</h3><span class="aside num" id="regHdr"></span></div>
       <div class="row hidden" id="openRow"><span class="k">Yesterday total (A)<small>First report only</small></span><label class="in"><span>¥</span><input data-k="opening" inputmode="numeric" placeholder="0"></label></div>
       <div class="row"><span class="k">Cash in register<small>Notes + coins at closing</small></span><label class="in"><span>¥</span><input data-k="counted" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row"><span class="k">Coins in stock<small>Coin stock kept separately</small></span><label class="in"><span>¥</span><input data-k="coinStock" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row"><span class="k">Coins in stock<small>Coin stock kept separately</small></span><label class="in"><span>¥</span><input data-k="coinStock" inputmode="numeric" placeholder="—"></label></div><div class="hnote">🔒 हुनुपर्ने रकम र फरक <b>Submit पछि मात्र</b> देखिन्छ। पैसा गनेर लेख्नुहोस्।<small>Expected amount and difference are shown only after Submit</small></div>
       <div class="row"><span class="k">Today total (B)</span><span class="v" id="rB">¥0</span></div>
       <div class="row"><span class="k" style="color:var(--ink2)">Yesterday total (A) <small id="openSrc">From yesterday's count</small></span><span class="v" id="rOpen">¥0</span></div>
       <div class="row"><span class="k" style="color:var(--ink2)">+ Sales (E) − cashless (G)<small id="rSalesNote">Cash taken today</small></span><span class="v" id="rSales">¥0</span></div>
@@ -796,11 +797,16 @@ function render(){
   if(d)C.push(!t.deposit&&!t.sales?{s:"neutral",t:"Cash deposit",d:"Enter the AEON deposit"}:{s:t.gap===0?"ok":"bad",t:t.gap===0?"Deposit matches expected cash":`Cash ${t.gap>0?"over":"short"} by ${yen(Math.abs(t.gap))}`,d:`Deposited ${yen(t.deposit)} · expected ${yen(t.expected)}`});
   else C.push(R.gap===null?{s:"neutral",t:"Count the register cash",d:`Should be ${yen(R.expected)}`}:{s:R.gap===0?"ok":"bad",t:R.gap===0?"Register cash matches":`Register ${R.gap>0?"over":"short"} by ${yen(Math.abs(R.gap))}`,d:`Counted ${yen(t.counted)} · should be ${yen(R.expected)}`});
   if(d&&t.bagGap!==null)C.push({s:t.bagGap===0?"ok":"bad",t:t.bagGap===0?"Restaurant cash matches":`Restaurant cash ${t.bagGap>0?"over":"short"} by ${yen(Math.abs(t.bagGap))}`,d:`Counted ${yen(t.bagCount)} · should be ${yen(t.storeExtra)}`});
+  {const HC=!cur.submittedAt||!!cur.editing;$("vToday").classList.toggle("hc",HC);
+   ["expected","gap","fOpen","fMove","fExp","fGap","rB","rOpen","rSales","rExp","rDep","rExpected","rGap"].forEach(i=>{const r=$(i)&&$(i).closest(".row");if(r)r.classList.toggle("hcash",HC)});
+   if(HC){const cashRe=/^(Cash deposit|Deposit matches|Cash (over|short)|Count the register|Register (cash|over|short)|Restaurant cash)/;for(let i=C.length-1;i>=0;i--)if(cashRe.test(C[i].t))C.splice(i,1);
+     C.push({s:"neutral",t:"Cash handling · checked after Submit",d:"हुनुपर्ने रकम Submit पछि मात्र देखिन्छ।"});
+     const v=d?(blank(cur.form.f.deposit)?null:t.deposit):t.counted;$("hExp").textContent=v===null?"—":yen(v);$("hDepWrap").firstChild.textContent=d?"AEON deposit":"Cash in register";}}
   $("checks").innerHTML=C.map(c=>`<div class="check"><div class="dot ${c.s}">${c.s==="ok"?I.check:c.s==="bad"?I.alert:I.info}</div><div><b>${c.t}</b><span>${c.d}</span></div></div>`).join("");
   // hero colour: green = everything matches, red = something to correct, grey = not entered yet
   const bad=C.some(c=>c.s==="bad"),pending=!t.sales||C.some(c=>c.s==="neutral"&&!/No AEON|Cash handling/.test(c.t));
   const hs=!t.sales?"idle":bad?"bad":pending?"idle":"ok";$("todayHero").className="hero "+hs;
-  $("hStt").innerHTML=hs==="ok"?I.check+"Total sales correct · all checks match":hs==="bad"?I.alert+"Check needed · see Checks below":(t.sales?"Finish entering to check":"Enter today's sales");
+  $("hStt").innerHTML=hs==="ok"?I.check+(cur.submittedAt&&!cur.editing?"Total sales correct · all checks match":"Sales correct · cash checked after Submit"):hs==="bad"?I.alert+"Check needed · see Checks below":(t.sales?"Finish entering to check":"Enter today's sales");
   const sr=$("salesE").closest(".row");sr.classList.toggle("good",hs==="ok");sr.classList.toggle("wrong",!t.typeOk&&!!t.sales);
   const st=$("status");
   if(cur.submittedAt&&!cur.dirty){const rec=load(session.branch)[cur.date],on=rec&&rec.syncedAt&&rec.syncedAt===rec.submittedAt;st.className="badge "+(on||!cdb?"ok":"warn");st.innerHTML=on?I.check+"Submitted · sent to owner":cdb?"Submitted · uploading…":I.check+"Submitted · this device only"}
@@ -1387,9 +1393,9 @@ function entryErrors(t){const f=cur.form.f,hard=[],cash=[];
   if(t.delIn&&t.takeout<0)hard.push(`टेकआउटमा डेलिभरी (${ny(t.delivery)}) पनि जोड्नुपर्छ। अहिले टेकआउट <b>${ny(t.takeoutIn)}</b> मात्र छ।`);
   else if(!t.typeOk)hard.push(`इट-इन + टेकआउट = कुल बिक्री (${ny(t.regSales)}) हुनुपर्छ। अहिले ${ny(t.eatin+t.takeoutIn)} छ — <b>${ny(t.eatin+t.takeoutIn-t.regSales)} फरक</b>। इट-इन ${ny(t.regSales-t.takeoutIn)} हुनुपर्छ।`);
   const cards=num(f.coupon),g=num(f.guests);if(cards>0&&g>0&&cards>g)hard.push(`¥500 कुपन कार्ड: ${cards.toLocaleString("en-US")} कार्ड लेखिएको छ, तर ग्राहक ${g} जना मात्र। कार्डको <b>संख्या</b> लेख्नुहोस्, रकम होइन।`);
-  if(dep()){if(t.gap!==0)cash.push(`AEON मा जम्मा गरेको पैसा मिलेन। जम्मा गर्नुपर्ने ${ny(t.cash)}, लेखिएको ${ny(t.deposit)} — <b>${ny(t.gap)} ${t.gap<0?"कम":"बढी"}</b>।`);
-    if(t.bagGap!==null&&t.bagGap!==0)cash.push(`रेस्टुरेन्ट क्यास मिलेन। हुनुपर्ने ${ny(t.storeExtra)}, गनेर लेखिएको ${ny(t.bagCount)} — <b>${ny(t.bagGap)} ${t.bagGap<0?"कम":"बढी"}</b>।`+(Math.abs(t.bagGap)>=Math.max(100000,t.storeExtra*0.5)?" अंक धेरै फरक छ, एउटा अंक बढी/कम टाइप भयो कि हेर्नुहोस्।":""));}
-  else{const R=regInfo(reports(),cur.date,t);if(R.gap!==null&&R.gap!==0)cash.push(`रेजीको पैसा मिलेन। हुनुपर्ने ${ny(R.expected)}, गनेर लेखिएको ${ny(num(f.counted))} — <b>${ny(R.gap)} ${R.gap<0?"कम":"बढी"}</b>।`)}
+  if(dep()){if(t.gap!==0)cash.push(`AEON मा जम्मा गरेको पैसा <b>मिलेन</b>। पैसा र रसिद फेरि गनेर जाँच्नुहोस्।`);
+    if(t.bagGap!==null&&t.bagGap!==0)cash.push(`रेस्टुरेन्ट (ब्याग) को पैसा <b>मिलेन</b>। फेरि गन्नुहोस्।`);}
+  else{const R=regInfo(reports(),cur.date,t);if(R.gap!==null&&R.gap!==0)cash.push(`रेजीको पैसा <b>मिलेन</b>। फेरि गन्नुहोस्।`)}
   const money=cash.length;
   // extra checks (user, 2026-12-04): impossible numbers = hard; unusual numbers = check, can send with a reason
   if(t.cashless>t.regSales)hard.push(`क्यासलेस (${ny(t.cashless)}) कुल बिक्री (${ny(t.regSales)}) भन्दा बढी हुन सक्दैन। क्यासलेस वा बिक्रीको अंक जाँच्नुहोस्।`);
