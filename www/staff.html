@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>社会保険 加入情報フォーム</title>
+<link rel="icon" type="image/png" href="icons/favicon-48.png?v=2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+<style>
+:root{color-scheme:light;--bg:#fbf7f1;--card:#fffdf9;--ink:#2b2220;--mut:#6f6058;--line:#e3d6c8;--red:#a8322d;--redt:#f8e9e6;--gold:#c9a24a;--goldt:#f9f0db;--ok:#236c44;--okt:#e5f3ea;--r:10px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans Devanagari","Kohinoor Devanagari",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;border-radius:var(--r)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:820px;margin:0 auto;padding:20px 20px 40px}
+.wrap.wide{max-width:1080px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid var(--red);margin-bottom:22px}
+.bar b{font-size:20px;display:block;line-height:1.3}.bar small{color:var(--mut);font-size:14px}
+.langs{display:flex;gap:6px}.langs button{padding:9px 14px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:16px;min-height:44px}
+.langs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px;text-wrap:balance}.lead{color:var(--mut);margin:0 0 22px}
+.steps{display:flex;gap:6px;margin:0 0 20px;padding:0;list-style:none}.steps li{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps li.on{background:var(--red)}
+.f{margin:0 0 20px}.f>label,.f>.lb{display:block;font-weight:700;margin-bottom:6px}.f .h{display:block;font-weight:400;color:var(--mut);font-size:15px}
+.req{color:var(--red);font-size:14px;font-weight:600;margin-left:6px}
+input[type=text],input[type=tel],input[type=password],select,textarea{width:100%;min-height:54px;padding:10px 14px;border:1.5px solid #cdbdae;border-radius:var(--r);background:#fff;font-size:19px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.ymd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ymd input{width:74px;text-align:center}.ymd input:first-child{width:104px}.ymd span{color:var(--mut)}
+.zip{display:flex;gap:8px;align-items:center}.zip input{width:100px;text-align:center}
+.opt{display:flex;gap:10px;flex-wrap:wrap}.opt label{position:relative;flex:1 1 130px;max-width:260px}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:grid;place-items:center;text-align:center;min-height:56px;padding:8px 14px;border:1.5px solid #cdbdae;border-radius:var(--r);background:#fff;font-weight:600}
+.opt input:checked+span{background:var(--red);border-color:var(--red);color:#fff}.opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.er{color:#b3261e;font-weight:600;font-size:16px;margin:6px 0 0}.bad input,.bad select,.bad .opt span{border-color:#b3261e}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:26px}
+.btn{min-height:58px;padding:12px 26px;font-weight:700;font-size:19px;background:var(--red);color:#fff}.btn.sec{background:var(--card);color:var(--ink);border:1.5px solid #cdbdae}.btn:disabled{opacity:.55;cursor:default}.btn.sm{min-height:44px;padding:8px 16px;font-size:16px}.btn.warn{background:#fff;color:#b3261e;border:1.5px solid #b3261e}
+.note{background:var(--goldt);border-radius:var(--r);padding:12px 16px;margin:0 0 20px;font-size:16px}
+.fam{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:18px;margin-bottom:16px}.fam h3{margin:0;font-size:19px}.fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+dl{margin:0;display:grid;grid-template-columns:minmax(120px,240px) 1fr;border-top:1px solid var(--line)}dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}dt{color:var(--mut);font-size:16px;padding-right:12px}dd{font-weight:600}
+h2{font-size:20px;margin:26px 0 8px}
+.done{min-height:60vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px}.tick{width:96px;height:96px;border-radius:12px;background:var(--okt);color:var(--ok);display:grid;place-items:center}
+.pick{display:grid;gap:14px;max-width:480px;margin:10vh auto 0}.pick button{min-height:76px;font-size:24px;font-weight:700;background:var(--card);border:2px solid var(--line)}.pick button:active{border-color:var(--red)}
+.login{max-width:420px;margin:8vh auto 0}
+.list{display:grid;gap:10px}.it{display:grid;grid-template-columns:1fr auto;gap:4px 14px;text-align:left;padding:14px 18px;border:1.5px solid var(--line);background:var(--card);width:100%}.it b{font-size:19px}.it small{color:var(--mut);font-size:15px}
+.st{align-self:center;grid-row:1/3;grid-column:2;border-radius:8px;padding:4px 12px;font-size:15px;font-weight:600;background:var(--goldt);color:#6d4d07}.st.filed{background:var(--okt);color:var(--ok)}
+.flags{margin:0 0 8px;padding:12px 16px 12px 36px;background:var(--goldt);border-radius:var(--r);font-size:16px}
+.sum{font-size:20px;font-weight:700;margin:0 0 20px;font-variant-numeric:tabular-nums}
+.demo{background:#2b2220;color:#fff;text-align:center;font-size:15px;padding:8px 12px}
+@media(max-width:620px){.two{grid-template-columns:1fr}.wrap{padding:16px 16px 32px}h1{font-size:24px}dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:0}}
+@media print{body{background:#fff;font-size:11pt}.np,.demo{display:none!important}.wrap{max-width:none;padding:0}@page{size:A4;margin:14mm}dt,dd{padding:4px 0}dl{break-inside:avoid;grid-template-columns:60mm 1fr}h2{margin:12px 0 4px;break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>PREVIEW: nothing you type here is saved or sent. プレビュー（保存されません）</div>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+{
+const BRANCHES={otaru:"DIYO Wing Bay Otaru",teine:"DIYO Teine",ishikari:"DIYO Ishikari",kushiro:"DIYO Kushiro",batachi:"BATACHI Iwamizawa",shinhassamu:"DIYO Shin-Hassamu",iwamizawa:"DIYO Iwamizawa",surya:"SURYA Zenibako"};
+const LANGS=["ja","en","ne"],IDLE=5*60*1000;
+const W={ // ja, en, ne
+title:["社会保険 加入情報フォーム","Shakai hoken details form","सामाजिक बिमा (शाकाई होकेन) विवरण फारम"],
+use:["入力した情報は、社会保険の手続きだけに使います。会社の代表者だけが見ることができます。","Your details are used only for your shakai hoken procedures. Only the company owner can see them.","तपाईंको विवरण शाकाई होकेनको प्रक्रियाको लागि मात्र प्रयोग हुन्छ। कम्पनीको मालिकले मात्र हेर्न सक्नुहुन्छ।"],
+s1:["本人の情報","Your details","तपाईंको विवरण"],s2:["住所と年金","Address and pension","ठेगाना र पेन्सन"],s3:["4つの質問","Four questions","चारवटा प्रश्न"],s4:["扶養に入れる家族","Family members to add","बिमामा थप्ने परिवार"],s5:["内容の確認","Check your answers","विवरण जाँच्नुहोस्"],
+req:["必須","Required","अनिवार्य"],
+nameRomaji:["氏名（ローマ字）","Full name in English letters","पूरा नाम (अंग्रेजी अक्षरमा)"],nameRomajiH:["在留カードと同じように書いてください","Exactly as on your residence card","रेसिडेन्स कार्डमा भएजस्तै लेख्नुहोस्"],
+nameKana:["フリガナ（カタカナ）","Name in katakana","काताकानामा नाम"],nameKanaH:["わからない場合は空欄で大丈夫です","Leave blank if you are not sure","थाहा नभए खाली छोड्नुहोस्"],
+nameKanji:["漢字氏名・通称名","Kanji name or registered alias","कान्जी नाम वा दर्ता गरिएको अर्को नाम"],ifany:["ある場合だけ","Only if you have one","भएमा मात्र"],
+dob:["生年月日（西暦）","Date of birth","जन्म मिति (ई.सं.)"],y:["年","Year","साल"],m:["月","Month","महिना"],d:["日","Day","तारिख"],
+sex:["性別","Sex","लिङ्ग"],M:["男","Male","पुरुष"],F:["女","Female","महिला"],phone:["電話番号","Phone number","फोन नम्बर"],
+zip:["郵便番号","Postal code","हुलाक नम्बर (〒)"],address:["住所","Address","ठेगाना"],addressH:["住民票のとおり。建物名と部屋番号も書いてください","As on your residence record (juminhyo), with building and room number","जुमिन्ह्योमा भएजस्तै, भवनको नाम र कोठा नम्बर सहित"],
+pension:["基礎年金番号（10けた）","Basic pension number (10 digits)","पेन्सन नम्बर (१० अंक)"],pensionH:["わからない場合は空欄。マイナンバー（12けた）は書かないでください","Leave blank if you don't know it. Do not enter your 12-digit My Number","थाहा नभए खाली छोड्नुहोस्। १२ अंकको माइ नम्बर नलेख्नुहोस्"],
+mynum:["マイナンバーはここに入力しません。カードまたは通知を事務所に見せてください。","Do not enter your My Number here. Show your card or notice to the office.","माइ नम्बर यहाँ नलेख्नुहोस्। कार्ड वा सूचनापत्र अफिसमा देखाउनुहोस्।"],
+qPension:["以前、日本の年金に加入したことがありますか","Have you ever joined a pension in Japan?","के तपाईं पहिले जापानको पेन्सनमा सहभागी हुनुभएको छ?"],
+qOther:["現在、ほかの会社でも社会保険に加入していますか","Are you also enrolled in shakai hoken at another company now?","के अहिले अर्को कम्पनीबाट पनि तपाईंको शाकाई होकेन छ?"],
+qStudent:["現在、学生ですか","Are you a student now?","के तपाईं अहिले विद्यार्थी हुनुहुन्छ?"],
+qHoken:["マイナンバーカードを健康保険証として登録していますか","Is your My Number Card registered as your health insurance card?","के तपाईंको माइ नम्बर कार्ड स्वास्थ्य बिमा कार्डको रूपमा दर्ता छ?"],
+yes:["はい","Yes","छ"],no:["いいえ","No","छैन"],yesS:["はい","Yes","हो"],noS:["いいえ","No","होइन"],
+famNote:["原則、日本に住んでいる家族が対象です。","Family members must normally live in Japan.","परिवार सामान्यतया जापानमा बसेको हुनुपर्छ।"],
+hasFam:["扶養に入れたい家族がいますか","Do you want to add family members?","के तपाईं परिवारलाई बिमामा थप्न चाहनुहुन्छ?"],yesF:["はい","Yes","चाहन्छु"],noF:["いいえ","No","चाहन्न"],
+member:["家族","Family member","परिवारको सदस्य"],addFam:["家族を追加","Add another person","अर्को व्यक्ति थप्नुहोस्"],del:["削除","Remove","हटाउनुहोस्"],
+fName:["氏名（ローマ字または漢字）","Full name","पूरा नाम"],rel:["続柄","Relationship","नाता"],sel:["選んでください","Choose","छान्नुहोस्"],
+wife:["妻","Wife","श्रीमती"],husband:["夫","Husband","श्रीमान्"],child:["子","Child","छोरा/छोरी"],parent:["父母","Parent","बुबा/आमा"],otherR:["その他","Other","अन्य"],
+live:["住んでいる場所","Where they live","कहाँ बस्नुहुन्छ"],together:["同居","With me","मसँगै"],separate:["別居（日本）","Separately in Japan","जापानमै छुट्टै"],abroad:["海外","Outside Japan","जापान बाहिर"],
+famAddr:["その家族の住所","Their address","उहाँको ठेगाना"],job:["職業","Job","पेशा"],jobH:["例：無職、パート、学生","For example: none, part-time, student","जस्तै: काम छैन, पार्ट-टाइम, विद्यार्थी"],
+income:["これから1年間の収入見込み（円）","Expected income for the next 12 months (yen)","आउने १ वर्षको अनुमानित आय (येन)"],incomeH:["ない場合は 0","Enter 0 if none","नभए 0 लेख्नुहोस्"],
+card:["マイナ保険証を使えますか","Can they use a My Number Card as a health insurance card?","के उहाँको माइ नम्बर कार्ड स्वास्थ्य बिमा कार्डको रूपमा चल्छ?"],
+next:["次へ","Next","अर्को"],back:["戻る","Back","पछाडि"],send:["送信する","Send","पठाउनुहोस्"],sending:["送信中…","Sending…","पठाउँदै…"],cancel:["やめる","Cancel","रद्द गर्नुहोस्"],
+okT:["送信しました","Sent","पठाइयो"],okP:["ありがとうございました。iPadを返してください。","Thank you. Please return the iPad.","धन्यवाद। कृपया iPad फिर्ता दिनुहोस्।"],finish:["終了","Finish","समाप्त"],
+eReq:["入力してください","Please fill this in","कृपया भर्नुहोस्"],eSel:["選んでください","Please choose one","कृपया एउटा छान्नुहोस्"],eDate:["正しい日付を入力してください","Enter a real date","सही मिति लेख्नुहोस्"],eRomaji:["英字で入力してください","Use English letters only","अंग्रेजी अक्षर मात्र प्रयोग गर्नुहोस्"],eKana:["カタカナで入力してください","Use katakana only","काताकाना मात्र प्रयोग गर्नुहोस्"],eZip:["7けたで入力してください","Enter 7 digits","७ अंक लेख्नुहोस्"],ePen:["10けたで入力してください","Enter 10 digits, or leave it blank","१० अंक लेख्नुहोस् वा खाली छोड्नुहोस्"],ePhone:["電話番号を確認してください","Check the phone number","फोन नम्बर जाँच्नुहोस्"],eNum:["数字で入力してください","Enter a number","अंक लेख्नुहोस्"],
+eSend:["送信できませんでした。Wi-Fiを確認して、もう一度「送信する」を押してください。入力内容は残っています。","Not sent. Check the Wi-Fi and press Send again. Your answers are still here.","पठाउन सकिएन। Wi-Fi जाँचेर फेरि पठाउनुहोस्। तपाईंको विवरण यहीँ छ।"],
+eDeny:["送信できませんでした。店長に知らせてください。入力内容は残っています。","Not sent. Please tell your manager. Your answers are still here.","पठाउन सकिएन। म्यानेजरलाई भन्नुहोस्। तपाईंको विवरण यहीँ छ।"]};
+const app=document.getElementById("app"),DEMO=!!window.STAFF_DEMO;
+let lang="ja",who=null,step=0,A=null,errs={},timer=null,forms=[],unsub=null,openId=null,sending=false;
+const t=k=>W[k][LANGS.indexOf(lang)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const half=s=>String(s??"").replace(/[０-９Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[०-९]/g,c=>c.charCodeAt(0)-0x966);
+const digits=s=>half(s).replace(/\D/g,"");
+const blank=()=>({nameRomaji:"",nameKana:"",nameKanji:"",dob:["","",""],sex:"",phone:"",zip:"",address:"",pension:"",qPension:"",qOther:"",qStudent:"",qHoken:"",hasFamily:"",family:[]});
+const blankFam=()=>({name:"",kana:"",rel:"",dob:["","",""],sex:"",live:"",address:"",job:"",income:"",card:""});
+const iso=a=>{const[y,m,d]=a.map(x=>+digits(x)),z=new Date(Date.UTC(y,m-1,d));return y>1900&&z.getUTCFullYear()===y&&z.getUTCMonth()===m-1&&z.getUTCDate()===d?z.toISOString().slice(0,10):""};
+const todayJ=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const get=p=>p.split(".").reduce((o,k)=>o[k],A),put=(p,v)=>{const k=p.split("."),l=k.pop();k.reduce((o,x)=>o[x],A)[l]=v};
+
+/* ---- field builders ---- */
+const err=p=>errs[p]?`<p class="er" id="e-${p}">${esc(t(errs[p]))}</p>`:"";
+const lab=(k,req,h)=>`${esc(t(k))}${req?`<span class="req">${esc(t("req"))}</span>`:""}${h?`<span class="h">${esc(t(h))}</span>`:""}`;
+const F=(p,k,o={})=>`<div class="f ${errs[p]?"bad":""}"><label for="${p}">${lab(k,o.req,o.h)}</label><input type="${o.type||"text"}" id="${p}" data-p="${p}" value="${esc(get(p))}" maxlength="${o.max||100}" autocomplete="off" autocorrect="off" spellcheck="false" ${o.attr||""}>${err(p)}</div>`;
+const O=(p,k,opts)=>`<div class="f ${errs[p]?"bad":""}" role="radiogroup" aria-label="${esc(t(k))}"><div class="lb">${lab(k,1)}</div><div class="opt">${opts.map(([v,l])=>`<label><input type="radio" name="${p}" data-p="${p}" value="${v}" ${get(p)===v?"checked":""}><span>${esc(t(l))}</span></label>`).join("")}</div>${err(p)}</div>`;
+const Dt=(p,k)=>`<div class="f ${errs[p]?"bad":""}"><div class="lb">${lab(k,1)}</div><div class="ymd">${["y","m","d"].map((u,i)=>`<input type="text" inputmode="numeric" maxlength="${i?2:4}" id="${p}${i?"."+i:""}" data-p="${p}.${i}" value="${esc(get(p)[i])}" aria-label="${esc(t(u))}" autocomplete="off"><span>${esc(t(u))}</span>`).join("")}</div>${err(p)}</div>`;
+const YN=[["yes","yes"],["no","no"]];
+
+function famHTML(i){const p=`family.${i}`,f=A.family[i];return `<section class="fam"><div class="fh"><h3>${esc(t("member"))} ${i+1}</h3>${A.family.length>1?`<button class="btn sec sm" data-a="delfam" data-i="${i}">${esc(t("del"))}</button>`:""}</div>
+${F(p+".name","fName",{req:1})}${F(p+".kana","nameKana",{h:"nameKanaH"})}
+<div class="f ${errs[p+".rel"]?"bad":""}"><label for="${p}.rel">${lab("rel",1)}</label><select id="${p}.rel" data-p="${p}.rel"><option value="">${esc(t("sel"))}</option>${["wife","husband","child","parent","otherR"].map(r=>`<option value="${r}" ${f.rel===r?"selected":""}>${esc(t(r))}</option>`).join("")}</select>${err(p+".rel")}</div>
+${Dt(p+".dob","dob")}${O(p+".sex","sex",[["M","M"],["F","F"]])}${O(p+".live","live",[["together","together"],["separate","separate"],["abroad","abroad"]])}
+${f.live&&f.live!=="together"?F(p+".address","famAddr",{req:1,max:200}):""}
+${F(p+".job","job",{req:1,h:"jobH"})}${F(p+".income","income",{req:1,h:"incomeH",attr:'inputmode="numeric"',max:12})}${O(p+".card","card",YN)}</section>`}
+
+const STEPS=[
+()=>F("nameRomaji","nameRomaji",{req:1,h:"nameRomajiH",attr:'autocapitalize="characters"'})+F("nameKana","nameKana",{h:"nameKanaH"})+F("nameKanji","nameKanji",{h:"ifany"})+Dt("dob","dob")+O("sex","sex",[["M","M"],["F","F"]])+F("phone","phone",{req:1,type:"tel",max:20}),
+()=>F("zip","zip",{req:1,attr:'inputmode="numeric" placeholder="0470000"',max:8})+F("address","address",{req:1,h:"addressH",max:200})+F("pension","pension",{h:"pensionH",attr:'inputmode="numeric"',max:11})+`<p class="note">${esc(t("mynum"))}</p>`,
+()=>O("qPension","qPension",YN)+O("qOther","qOther",YN)+O("qStudent","qStudent",[["yes","yesS"],["no","noS"]])+O("qHoken","qHoken",YN),
+()=>`<p class="note">${esc(t("famNote"))}</p>`+O("hasFamily","hasFam",[["yes","yesF"],["no","noF"]])+(A.hasFamily==="yes"?A.family.map((_,i)=>famHTML(i)).join("")+(A.family.length<6?`<button class="btn sec" data-a="addfam">${esc(t("addFam"))}</button>`:""):""),
+()=>`${errs.send?`<p class="er" role="alert" style="margin-bottom:16px">${esc(t(errs.send))}</p>`:""}${review(clean(),t)}`];
+
+function check(){const e={},need=p=>{if(!String(get(p)).trim())e[p]="eReq"},sel=p=>{if(!get(p))e[p]="eSel"},dt=p=>{const v=iso(get(p));if(!v||v>todayJ())e[p]="eDate"},kana=p=>{const v=get(p).trim();if(v&&!/^[ァ-ヶー・\s　ｦ-ﾟ]+$/.test(v))e[p]="eKana"};
+if(step===0){need("nameRomaji");if(!e.nameRomaji&&!/^[A-Za-z .,'\-]+$/.test(half(A.nameRomaji)))e.nameRomaji="eRomaji";kana("nameKana");dt("dob");sel("sex");const n=digits(A.phone).length;if(n<10||n>13)e.phone="ePhone"}
+if(step===1){if(digits(A.zip).length!==7)e.zip="eZip";need("address");const n=half(A.pension).trim();if(n&&digits(n).length!==10)e.pension="ePen"}
+if(step===2)["qPension","qOther","qStudent","qHoken"].forEach(sel);
+if(step===3){sel("hasFamily");if(A.hasFamily==="yes")A.family.forEach((f,i)=>{const p=`family.${i}.`;need(p+"name");kana(p+"kana");sel(p+"rel");dt(p+"dob");sel(p+"sex");sel(p+"live");if(f.live&&f.live!=="together")need(p+"address");need(p+"job");if(!digits(f.income))e[p+"income"]="eNum";sel(p+"card")})}
+return e}
+function clean(){const s=v=>String(v).trim();return{nameRomaji:half(s(A.nameRomaji)).toUpperCase(),nameKana:s(A.nameKana),nameKanji:s(A.nameKanji),dob:iso(A.dob),sex:A.sex,phone:s(half(A.phone)),zip:digits(A.zip),address:s(A.address),pension:digits(A.pension),qPension:A.qPension,qOther:A.qOther,qStudent:A.qStudent,qHoken:A.qHoken,lang,
+family:A.hasFamily==="yes"?A.family.map(f=>({name:s(f.name),kana:s(f.kana),rel:f.rel,dob:iso(f.dob),sex:f.sex,live:f.live,address:f.live==="together"?"":s(f.address),job:s(f.job),income:+digits(f.income),card:f.card})):[]}}
+const T3=(rows)=>`<dl>${rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b===""||b==null?"—":b)}</dd>`).join("")}</dl>`;
+function review(s,t){const yn=v=>v==="yes"?t("yes"):t("no"),z=s.zip?`〒${s.zip.slice(0,3)}-${s.zip.slice(3)}`:"";
+return `<h2>${esc(t("s1"))}</h2>`+T3([[t("nameRomaji"),s.nameRomaji],[t("nameKana"),s.nameKana],[t("nameKanji"),s.nameKanji],[t("dob"),s.dob],[t("sex"),t(s.sex)],[t("phone"),s.phone]])
++`<h2>${esc(t("s2"))}</h2>`+T3([[t("address"),`${z} ${s.address}`],[t("pension"),s.pension?s.pension.slice(0,4)+"-"+s.pension.slice(4):""]])
++`<h2>${esc(t("s3"))}</h2>`+T3([[t("qPension"),yn(s.qPension)],[t("qOther"),yn(s.qOther)],[t("qStudent"),s.qStudent==="yes"?t("yesS"):t("noS")],[t("qHoken"),yn(s.qHoken)]])
++`<h2>${esc(t("s4"))}</h2>`+(s.family.length?s.family.map((f,i)=>`<h3 style="margin:14px 0 6px">${esc(t("member"))} ${i+1}</h3>`+T3([[t("fName"),f.name],[t("nameKana"),f.kana],[t("rel"),t(f.rel)],[t("dob"),f.dob],[t("sex"),t(f.sex)],[t("live"),t(f.live)],...(f.address?[[t("famAddr"),f.address]]:[]),[t("job"),f.job],[t("income"),"¥"+Number(f.income).toLocaleString("en-US")],[t("card"),yn(f.card)]])).join(""):`<p>${esc(t("hasFam"))}: ${esc(t("noF"))}</p>`)}
+
+/* ---- staff screens ---- */
+const langBar=()=>`<div class="langs np">${[["ja","日本語"],["en","English"],["ne","नेपाली"]].map(([k,l])=>`<button data-a="lang" data-l="${k}" aria-pressed="${lang===k}">${l}</button>`).join("")}</div>`;
+function start(){A=null;errs={};step=0;sending=false;clearTimeout(timer);app.className="wrap";document.documentElement.lang="ja";
+app.innerHTML=`<div class="bar"><div><b>社会保険 加入情報フォーム</b><small>${esc(BRANCHES[who]||"")}</small></div><button class="btn sec sm" data-a="out">Sign out</button></div><div class="pick"><h1 style="text-align:center">言語 / Language / भाषा</h1><button data-a="begin" data-l="ne">नेपाली</button><button data-a="begin" data-l="en">English</button><button data-a="begin" data-l="ja">日本語</button></div>`;scrollTo(0,0)}
+function draw(top){document.documentElement.lang=lang;app.className="wrap";
+app.innerHTML=`<div class="bar"><div><b>${esc(t("title"))}</b><small>${esc(BRANCHES[who]||"")}</small></div>${langBar()}</div><ol class="steps" aria-label="${step+1} / 5">${STEPS.map((_,i)=>`<li class="${i<=step?"on":""}"></li>`).join("")}</ol>
+<h1>${step+1}. ${esc(t("s"+(step+1)))}</h1>${step===0?`<p class="lead">${esc(t("use"))}</p>`:`<div style="height:14px"></div>`}<form id="fm" novalidate>${STEPS[step]()}<div class="nav"><button type="button" class="btn sec" data-a="${step?"back":"cancel"}">${esc(t(step?"back":"cancel"))}</button><button class="btn" id="go" ${sending?"disabled":""}>${esc(t(step<4?"next":sending?"sending":"send"))}</button></div></form>`;if(top)scrollTo(0,0)}
+function done(){A=null;app.innerHTML=`<div class="done" role="status"><div class="tick"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div><h1>${esc(t("okT"))}</h1><p class="lead">${esc(t("okP"))}</p><button class="btn" data-a="home">${esc(t("finish"))}</button></div>`;clearTimeout(timer);timer=setTimeout(start,20000);scrollTo(0,0)}
+async function send(){if(sending)return;sending=true;errs={};draw();const mine=A;
+try{await Promise.race([SF.submit(who,clean()),new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),20000))]);sending=false;if(A===mine)done()}
+catch(e){console.warn("staff form not sent:",e&&e.code||e&&e.message);sending=false;if(A!==mine)return;errs={send:/permission|unauth/.test(e&&e.code||"")?"eDeny":"eSend"};draw(1)}}
+// Clear a half-filled form when nobody has touched the iPad for 5 minutes.
+function touch(){if(!A)return;clearTimeout(timer);timer=setTimeout(()=>{if(sending)return touch();start()},IDLE)}
+["pointerdown","keydown","input"].forEach(n=>document.addEventListener(n,touch,true));
+
+/* ---- owner screens (English) ---- */
+const tE=k=>W[k][0]+" "+W[k][1],PAY=[["base","基本給 Base pay"],["commute","通勤手当 Commuting, per month"],["allow","その他の手当 Other allowances"],["overtime","残業代の見込み Expected overtime"],["kind","現物（食事・住宅）Meals or housing, 0 if none"]];
+const when=d=>new Date(d.getTime()+9*3600e3).toISOString().slice(0,16).replace("T"," ");
+const ST={new:"New",ready:"Company part done",filed:"Filed"};
+function owner(){app.className="wrap wide";document.documentElement.lang="en";const x=forms.find(f=>f.id===openId);if(x)return detail(x);openId=null;
+app.innerHTML=`<div class="bar"><div><b>Staff shakai hoken forms</b><small>Owner</small></div><button class="btn sec sm" data-a="out">Sign out</button></div>${errs.list?`<p class="er">Could not load the forms. Check the internet connection and reload. If it keeps happening, the new Firestore rule may not be published yet.</p>`:forms.length?`<div class="list">${forms.map(f=>`<button class="it" data-a="open" data-id="${esc(f.id)}"><b>${esc(f.staff.nameRomaji)}</b><small>${esc(BRANCHES[f.branch]||f.branch)}, sent ${when(f.createdAt)}</small><span class="st ${f.status}">${esc(ST[f.status]||f.status)}</span></button>`).join("")}</div>`:`<p>No forms yet. They appear here as soon as a staff member presses Send on a store iPad.</p>`}`}
+function flags(s,c){const L=[];
+if(s.qPension==="no"||!s.pension)L.push((s.pension?"Says this is their first pension in Japan, but gave a pension number.":"No pension number given.")+" Check whether ローマ字氏名届 is needed (foreign staff whose My Number is not linked to a pension number).");
+if(!s.nameKana)L.push("Furigana is blank. Fill it in before filing.");
+if(s.qOther==="yes")L.push("Also enrolled at another company: mark 二以上事業所勤務者 and file the 二以上事業所勤務届.");
+if(s.qHoken==="no")L.push("No My Number health insurance card: request a 資格確認書 (発行が必要).");
+if(s.qStudent==="yes")L.push("Student: the 20-hour short-time worker rule does not apply. The 3/4 rule still does.");
+if(s.family.length)L.push("Has family to add: 被扶養者（異動）届 is also needed.");
+if(s.family.some(f=>f.live==="abroad"))L.push("A family member lives outside Japan. They normally cannot be a dependent, apart from exceptions such as study abroad.");
+if(s.family.some(f=>f.live!=="abroad"&&f.income>=1300000))L.push("A family member expects ¥1,300,000 or more a year. Check the income limit.");
+if(c.join){const d=new Date(c.join+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+5);L.unshift(`File 資格取得届 by ${d.toISOString().slice(0,10)} (5 days from the joining date).`)}return L}
+function detail(x){const s=x.staff,c=x.company||{},v=k=>esc(c[k]??""),I=(k,l,a="")=>`<div class="f"><label for="c-${k}">${l}</label><input type="text" id="c-${k}" data-c="${k}" value="${v(k)}" autocomplete="off" ${a}></div>`;
+app.innerHTML=`<div class="bar"><button class="btn sec sm np" data-a="list">Back to list</button><div style="flex:1"><b>${esc(s.nameRomaji)}</b><small>${esc(BRANCHES[x.branch]||x.branch)}, sent ${when(x.createdAt)}</small></div><button class="btn sec sm np" data-a="print">Print A4</button></div>
+${flags(s,c).length?`<ul class="flags">${flags(s,c).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}${review(s,tE)}
+<h2>会社側の情報 Company details</h2><form id="co"><div class="two"><div class="f"><label for="c-join">入社日 Joining date</label><input type="date" id="c-join" data-c="join" value="${v("join")}" style="width:100%;min-height:54px;padding:10px 14px;border:1.5px solid #cdbdae;border-radius:10px;background:#fff"></div>
+<div class="f"><label for="c-type">雇用区分 Employment type</label><select id="c-type" data-c="type">${[["",""],["full","正社員 Full-time"],["part","パート Part-time"]].map(([a,b])=>`<option value="${a}" ${c.type===a?"selected":""}>${b}</option>`).join("")}</select></div>
+${I("hours","週の所定労働時間 Hours per week",'inputmode="decimal"')}${I("days","月の所定労働日数 Days per month",'inputmode="decimal"')}${PAY.map(([k,l])=>I(k,l+" ¥",'inputmode="numeric"')).join("")}
+<div class="f"><label for="c-status">Status</label><select id="c-status" data-c="status">${Object.entries(ST).map(([a,b])=>`<option value="${a}" ${x.status===a?"selected":""}>${b}</option>`).join("")}</select></div></div>
+<p class="sum" id="tot"></p>${I("memo","Memo (do not write My Number)")}
+<p class="er" id="cerr" role="alert"></p><div class="nav np"><button type="button" class="btn warn" data-a="ask">Delete this form</button><button class="btn" id="csave">Save</button></div><div id="sure" class="note np" hidden style="margin-top:16px">Delete ${esc(s.nameRomaji)}'s form for good? This cannot be undone. <button type="button" class="btn warn sm" data-a="remove">Yes, delete</button></div></form>`;total()}
+const num=k=>+digits((document.querySelector(`[data-c="${k}"]`)||{}).value||"");
+function total(){const el=document.getElementById("tot");if(!el)return;const cash=["base","commute","allow","overtime"].reduce((a,k)=>a+num(k),0),y=n=>"¥"+n.toLocaleString("en-US");el.textContent=`報酬月額: ㋐ 通貨 ${y(cash)} + ㋑ 現物 ${y(num("kind"))} = ㋒ 合計 ${y(cash+num("kind"))}`}
+async function saveCo(){const c={};document.querySelectorAll("[data-c]").forEach(e=>{const k=e.dataset.c;if(k!=="status")c[k]=PAY.some(p=>p[0]===k)?(e.value.trim()?+digits(e.value):""):e.value.trim()});const st=document.getElementById("c-status").value,b=document.getElementById("csave"),m=document.getElementById("cerr");b.disabled=true;m.textContent="";
+try{await SF.saveCompany(openId,c,st);b.textContent="Saved";const x=forms.find(f=>f.id===openId);if(x){x.company=c;x.status=st;owner()}}catch(e){b.disabled=false;m.textContent="Not saved. Check the internet connection and press Save again."}}
+
+/* ---- sign in ---- */
+function login(){app.className="wrap";const b=new URLSearchParams(location.search).get("b");
+app.innerHTML=`<form class="login" id="lg"><h1>社会保険フォーム</h1><p class="lead">Manager: sign in once with your GB Report login. This iPad then stays ready for staff.</p><div class="f"><label for="lid">Login ID</label><input type="text" id="lid" value="${esc(BRANCHES[b]?b:"")}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="username"></div><div class="f"><label for="lpw">Password</label><input type="password" id="lpw" autocomplete="current-password"></div><p class="er" id="lerr" role="alert"></p><button class="btn" id="lgo" style="width:100%">Sign in</button></form>`}
+document.addEventListener("submit",async e=>{e.preventDefault();const id=e.target.id;
+if(id==="lg"){const b=document.getElementById("lgo"),m=document.getElementById("lerr");b.disabled=true;m.textContent="";try{await SF.signIn(document.getElementById("lid").value,document.getElementById("lpw").value)}catch(x){const c=x&&x.code||"";m.textContent=/network/.test(c)?"No internet connection. Try again.":/too-many/.test(c)?"Too many tries. Wait a few minutes.":"Login ID or password is incorrect.";b.disabled=false}}
+if(id==="co")saveCo();
+if(id==="fm"){errs=check();const k=Object.keys(errs)[0];if(k){draw();const el=document.getElementById(k)||document.querySelector(`[name="${k}"]`);if(el){el.focus({preventScroll:true});el.closest(".f").scrollIntoView({block:"center"})}return}if(step<4){step++;draw(1)}else send()}});
+document.addEventListener("input",e=>{const p=e.target.dataset.p;if(p&&A){put(p,e.target.value);if(/\.(0|1)$/.test(p)&&/dob/.test(p)&&e.target.value.length>=+e.target.maxLength){const n=e.target.parentNode.querySelectorAll("input")[+p.slice(-1)+1];if(n)n.focus()}}if(e.target.dataset.c)total()});
+document.addEventListener("change",e=>{const p=e.target.dataset.p;if(!p||!A)return;put(p,e.target.value);if(p==="hasFamily"&&e.target.value==="yes"&&!A.family.length)A.family.push(blankFam());if(p==="hasFamily"||/\.live$/.test(p)){delete errs[p];draw();const r=document.querySelector(`[name="${p}"]:checked`);if(r)r.focus({preventScroll:true})}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+if(a==="begin"){lang=b.dataset.l;A=blank();step=0;errs={};draw(1);touch()}
+else if(a==="lang"){lang=b.dataset.l;draw()}
+else if(a==="back"&&!sending){errs={};step--;draw(1)}
+else if(a==="cancel"||a==="home")start();
+else if(a==="addfam"){A.family.push(blankFam());draw()}
+else if(a==="delfam"){A.family.splice(+b.dataset.i,1);errs={};draw()}
+else if(a==="out")SF.signOut();
+else if(a==="open"){openId=b.dataset.id;owner();scrollTo(0,0)}
+else if(a==="list"){openId=null;owner();scrollTo(0,0)}
+else if(a==="print")print();
+else if(a==="ask")document.getElementById("sure").hidden=false;
+else if(a==="remove"){b.disabled=true;SF.remove(openId).then(()=>{forms=forms.filter(f=>f.id!==openId);openId=null;owner()},()=>{b.disabled=false;document.getElementById("cerr").textContent="Not deleted. Check the internet connection and try again."})}});
+function boot(){document.getElementById("demo").hidden=!DEMO;SF.onAuth(id=>{who=id;forms=[];openId=null;errs={};if(unsub){unsub();unsub=null}
+if(!id)return login();if(id==="owner"){owner();unsub=SF.list(L=>{forms=L.sort((a,b)=>b.createdAt-a.createdAt);errs={};if(!openId)owner()},()=>{errs={list:1};if(!openId)owner()})}else if(BRANCHES[id])start();else SF.signOut()})}
+if(window.SF)boot();else{app.innerHTML="<p>Loading…</p>";addEventListener("sf-ready",boot,{once:true})}
+}
+</script>
+<script src="staff-backend.js"></script>
+</body>
+</html>

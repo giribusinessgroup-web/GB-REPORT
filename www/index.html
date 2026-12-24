@@ -514,6 +514,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
       <div class="row"><span class="k">Sent to owner<small id="syncTxt">Checking…</small></span></div></div>
     <div class="submitbar"><button class="btn sec" id="logout">Sign out</button></div>
     <div class="card hidden" id="loginAdmin"><div class="card-h"><h3>Branch logins</h3></div><div id="loginRows"></div></div>
+    <div class="submitbar hidden" id="staffForms"><a class="btn sec" href="staff.html" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Staff shakai hoken forms</a></div>
     <p class="hint" id="accHint">Logins are created and reset by the owner. Each report is saved on this phone and sent online to the owner.</p>
   </div>
 
@@ -1293,7 +1294,7 @@ function pdfSheet(blob,file,fname,pages){
 }
 /* ================= Account ================= */
 function renderLogins(){
-  $("loginAdmin").classList.toggle("hidden",!isOwner());if(!isOwner())return;
+  $("staffForms").classList.toggle("hidden",!isOwner());$("loginAdmin").classList.toggle("hidden",!isOwner());if(!isOwner())return;
   $("loginRows").innerHTML=Object.keys(BRANCHES).map(b=>`<div class="row" data-lg="${b}" style="flex-wrap:wrap;gap:6px"><span class="k" style="flex:1 1 100%">${BRANCHES[b].name}<small>Login ID: ${b}</small></span><label class="in" style="flex:1"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="New password (6+ characters)" data-lgpw></label><button class="btn" style="width:auto;padding:9px 14px;font-size:14px;border-radius:10px" data-lgbtn>Create</button><small class="lgmsg" style="flex:1 1 100%;color:var(--muted)"></small></div>`).join("");
 }
 $("loginRows")&&$("loginRows").addEventListener("click",async e=>{const btn=e.target.closest("[data-lgbtn]");if(!btn)return;const row=btn.closest("[data-lg]"),b=row.dataset.lg,pw=row.querySelector("[data-lgpw]").value.trim(),msg=row.querySelector(".lgmsg");

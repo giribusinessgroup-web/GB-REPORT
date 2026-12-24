@@ -27,6 +27,19 @@ service cloud.firestore {
             && request.resource.data.logins is list && request.resource.data.logins.size() <= 60;
       allow delete: if isOwner();
     }
+    // shakai hoken staff details (user, 2026-12-24): a store iPad can only send a new form.
+    // Only the owner can read, complete or delete one.
+    match /staffforms/{id} {
+      allow create: if isBranch(request.resource.data.branch)
+            && request.resource.data.keys().hasOnly(['branch', 'staff', 'status', 'createdAt'])
+            && request.resource.data.keys().hasAll(['branch', 'staff', 'status', 'createdAt'])
+            && request.resource.data.status == 'new'
+            && request.resource.data.createdAt == request.time
+            && request.resource.data.staff is map && request.resource.data.staff.size() <= 30
+            && request.resource.data.staff.nameRomaji is string && request.resource.data.staff.nameRomaji.size() <= 100
+            && request.resource.data.staff.family is list && request.resource.data.staff.family.size() <= 6;
+      allow read, update, delete: if isOwner();
+    }
     match /{document=**} { allow read, write: if false; }
   }
 }

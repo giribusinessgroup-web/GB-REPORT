@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "GB Report App - installable daily sales report (PWA + Firebase)",
   "scripts": {
-    "build": "esbuild src/backend.js --bundle --minify --format=iife --target=es2019 --outfile=www/backend.js"
+    "build": "esbuild src/backend.js --bundle --minify --format=iife --target=es2019 --outfile=www/backend.js && esbuild src/staff.js --bundle --minify --format=iife --target=es2019 --outfile=www/staff-backend.js"
   },
   "keywords": [],
   "author": "",

@@ -8,6 +8,12 @@ Daily sales report (営業日報) for Giri Business Group branches. Installs on 
 - Non AEON (Shin-Hassamu, DIYO Iwamizawa, SURYA): eat-in + takeout = total sales; delivery recorded only; register check A+E−C−D−F−G=B.
 - Business year runs 1 November to 31 October.
 
+## Staff shakai hoken form (`staff.html`)
+- Opened from the button next to "Order history" in DIYO Order Manager: https://giribusinessgroup-web.github.io/GB-REPORT/staff.html
+- The manager signs in once with the branch login; staff then fill in the form and send it. The store iPad cannot read any form back (see `staffforms` in `firestore.rules`).
+- The owner signs in on the same page to read the forms, add the company details, print and delete.
+- Do not collect My Number here.
+
 ## One-time setup (free: GitHub Pages + Firebase Spark, no card)
 
 ### Firebase
