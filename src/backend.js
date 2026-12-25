@@ -4,6 +4,7 @@ import { initializeApp, deleteApp } from "firebase/app";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, setPersistence, browserLocalPersistence } from "firebase/auth";
 import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, onSnapshot } from "firebase/firestore";
 import { firebaseConfig, LOGIN_DOMAIN } from "./firebase-config.js";
+import { listPrivate } from "./private-read.js";
 
 const configured = !!(firebaseConfig && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("REPLACE"));
 let app, auth, fs;
@@ -40,6 +41,11 @@ window.GB = {
   onAuth(cb) { if (!configured) { cb(null); return; } onAuthStateChanged(auth, u => cb(u ? { uid: u.uid, id: idOf(u.email) } : null)); },
   signIn: (id, pw) => signInWithEmailAndPassword(auth, emailFor(id), pw),
   signOut: () => signOut(auth),
+  // Owner-only data, read from the server into memory only. Firestore rules refuse everyone but the owner.
+  async readPrivate(name) {
+    if (!auth.currentUser) throw { code: "permission-denied" };
+    return listPrivate(`https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`, name, await auth.currentUser.getIdToken());
+  },
   // Owner creates a branch login on a second app instance, so the owner stays signed in.
   async createLogin(id, pw) {
     const tmp = initializeApp(firebaseConfig, "add-" + Date.now());

@@ -300,7 +300,7 @@ table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}ta
 .tk{display:grid;grid-template-columns:repeat(3,1fr);margin:0 16px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 0}.tk>div{padding:0 12px;min-width:0}.tk>div+div{border-left:1px solid var(--line)}.tk small{display:block;font-size:12px;color:var(--muted)}.tk b{display:block;font-size:20px;letter-spacing:-.4px;font-variant-numeric:tabular-nums;margin:3px 0 2px}.tk .gr{font-size:13px}
 .tc{margin:0 16px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.tc>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 16px 10px}.tc h3{margin:0;font-size:17px;font-weight:700;letter-spacing:-.2px}.tc>header span{font-size:13px;color:var(--muted);white-space:nowrap}
 .tr{border-top:1px solid var(--line)}.tr summary{display:flex;align-items:flex-start;gap:10px;padding:12px 14px 12px 16px;list-style:none;cursor:pointer}.tr summary::-webkit-details-marker{display:none}.tr summary>span{flex:1;min-width:0}.tr summary b{display:block;font-size:15px;line-height:1.35}.tr summary small{display:block;font-size:13.5px;line-height:1.4;color:var(--ink2);margin-top:2px}.tr em{font-style:normal;font-size:20px;line-height:1;color:var(--muted);transition:transform .2s}.tr[open] em{transform:rotate(90deg)}
-.lv{flex:none;width:62px;text-align:center;font-style:normal;font-size:12px;font-weight:700;border-radius:6px;padding:3px 0;background:var(--bad-soft);color:var(--bad)}.lv.a{background:var(--warn-soft);color:var(--warn)}.lv.g{background:var(--ok-soft);color:var(--ok)}
+.lv{flex:none;width:62px;text-align:center;font-style:normal;font-size:12px;font-weight:700;border-radius:6px;padding:3px 0;background:var(--bad-soft);color:var(--bad)}.lv.a{background:var(--warn-soft);color:var(--warn)}.lv.n{background:var(--fill);color:var(--ink2)}.lv.g{background:var(--ok-soft);color:var(--ok)}
 .tm{padding:0 16px 14px 88px;font-size:13.5px;line-height:1.5;color:var(--ink2)}.tm p{margin:0 0 6px}.tm strong{color:var(--ink)}
 .tmsg{margin-top:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .tv{margin:12px 16px 16px;padding:12px 14px;border-radius:10px;background:var(--warn-soft)}.tv.g{background:var(--ok-soft)}.tv.r{background:var(--bad-soft)}.tv b{display:block;font-size:15px;line-height:1.35}.tv p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink2)}
@@ -517,8 +517,8 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
 
   <!-- CUSTOMER TREND (owner only) -->
   <div class="view hidden" id="vTrend">
-    <div class="h1">Customer Trend</div><div class="sub">Owner only · made from the daily reports</div>
-    <div class="seg" id="trSeg"><button class="on" data-m="week">Weekly</button><button data-m="month">Monthly</button></div>
+    <div class="h1">Customer Trend</div><div class="sub">Owner only · daily reports and QR orders</div>
+    <div class="seg" id="trSeg"><button class="on" data-m="day">Daily</button><button data-m="week">Weekly</button><button data-m="month">Monthly</button></div>
     <div class="datebar"><label class="d"><svg class="ic" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><select id="trWho" aria-label="Branches"></select></label></div>
     <div class="tstep"><button id="trPrev" aria-label="Earlier">‹</button><div><b id="trLab"></b><small id="trCmp"></small></div><button id="trNext" aria-label="Later">›</button></div>
     <div id="trNav"><button class="on" data-v="ov">Overview</button><button data-v="br">Branches</button><button data-v="mn">Menu</button><button data-v="cp">Campaign</button></div>
@@ -759,7 +759,7 @@ async function login(id,pw){
   try{await GB.signIn(id,pw)}catch(e){const c=e&&e.code||"";throw new Error(/network/.test(c)?"No internet connection. Try again.":/too-many/.test(c)?"Too many tries. Wait a few minutes.":"Login ID or password is incorrect")}
   return true; // onAuth below opens the app
 }
-function logout(){tgtShown=false;const was=session;session=null;if(was&&window.GB&&GB.configured)GB.signOut().catch(()=>{});if(ownUnsub){ownUnsub();ownUnsub=null}OWN=null;ownState="idle";session=null;statDay=null;grp="T";grpB="";try{localStorage.removeItem(SKEY);sessionStorage.removeItem("gb_s")}catch{};$("lpw").value="";$("login").classList.remove("hidden");$("tabs").classList.add("hidden");$("appbar").classList.add("hidden");$("lpw").value=""}
+function logout(){trWipe();tgtShown=false;const was=session;session=null;if(was&&window.GB&&GB.configured)GB.signOut().catch(()=>{});if(ownUnsub){ownUnsub();ownUnsub=null}OWN=null;ownState="idle";session=null;statDay=null;grp="T";grpB="";try{localStorage.removeItem(SKEY);sessionStorage.removeItem("gb_s")}catch{};$("lpw").value="";$("login").classList.remove("hidden");$("tabs").classList.add("hidden");$("appbar").classList.add("hidden");$("lpw").value=""}
 $("lgo").onclick=async()=>{const b=$("lgo");$("lerr").textContent="";b.disabled=true;b.textContent="Signing in…";try{await login($("lid").value,$("lpw").value)}catch(e){$("lerr").textContent=e.message}finally{b.disabled=false;b.textContent="Sign in"}};
 $("lpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
 $("lshow").onclick=()=>{const p=$("lpw");p.type=p.type==="password"?"text":"password";$("lshow").textContent=p.type==="password"?"Show":"Hide"};
@@ -1209,26 +1209,34 @@ $("statBody").addEventListener("click",e=>{if(e.target.closest("#pdfBtn"))makeMo
 /* ================= Customer Trend (owner only, user 2026-12-26) =================
    Everything is worked out from the daily reports; nothing is typed in here and managers never see it.
    Growth compares only days that are reported in BOTH periods, so a missing report never looks like a fall. */
-let trMode="week",trOff=0,trWho="T",trCamp=null,trCharts=[],trView="ov";
+let trMode="day",trOff=0,trWho="T",trCamp=null,trCharts=[],trView="ov";
 // QR orders (user 2026-12-26: "Automatic every day"): the QR app writes one summary per branch and day to Firestore mqr/{branch}_{date}; only the owner login can read it.
 // Doc: {v:1,branch,date,visits,guests,adults?,kids?,short,items:[{n:name,g:group,q:quantity,y:yen}],setCurries?:[{n,q}] curries chosen inside sets,menu?:[{n,g}] everything on sale at the branch that day,updatedAt}. Groups: Curry, Set, Soup curry, Side, Drink, Naan upgrade, Other.
 let trQR=null;
-function trQRload(docs){const o={items:{},rows:[],visits:[],setc:[],menu:{}},nm=x=>String(x.n).replace(/ \(with meal\)$/,""),last={};for(const d of docs){const r=d.data();if(!r||!BRANCHES[r.branch]||!r.date||!Array.isArray(r.items))continue;if(r.sample)o.sample=true;
+/* QR data is read only while the owner is signed in, kept in memory only, and wiped at sign-out (user 2026-12-26: never visible to staff or managers) */
+let trQRat=0,trQRst="off";
+async function trQRget(){if(!isOwner()||!window.GB||!GB.readPrivate||Date.now()-trQRat<6e5)return;trQRat=Date.now();if(trQRst!=="on")trQRst="loading";
+  try{const d=await GB.readPrivate("mqr");if(!isOwner())return;trQRst="on";trQRload(d)}catch(e){if(!isOwner())return;trQRst=e&&e.code==="permission-denied"?"off":"err";trQRat=0;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}}
+function trWipe(){trQR=null;trQRat=0;trQRst="off";trMsg={};trCamp=null;trMode="day";trOff=0;trWho="T";trView="ov";trCharts.forEach(c=>c.destroy());trCharts=[];$("trBody").innerHTML="";$("trLab").textContent="";$("trCmp").textContent=""}
+const trNoQR=()=>trQRst==="loading"?"Loading QR orders…":trQRst==="err"?"QR orders could not be loaded. Open this tab again to retry.":trQRst==="on"?"No QR orders have arrived yet.":"The daily QR summary is not connected yet.";
+function trQRload(docs){const o={items:{},rows:[],visits:[],setc:[],menu:{}},nm=x=>String(x.n).replace(/ \(with meal\)$/,""),last={};for(const d of docs){const r=d;if(!r||!BRANCHES[r.branch]||!r.date||!Array.isArray(r.items))continue;if(r.sample)o.sample=true;
     o.visits.push([r.branch,r.date,num(r.visits),num(r.guests),num(r.kids)]);
     for(const x of r.setCurries||[])if(x&&x.n)o.setc.push([r.branch,r.date,nm(x),num(x.q)]);
     if(Array.isArray(r.menu)&&r.menu.length&&r.date>=(last[r.branch]||"")){last[r.branch]=r.date;o.menu[r.branch]=r.menu.filter(x=>x&&x.n).map(x=>[nm(x),String(x.g||"Other")])}
     for(const x of r.items)if(x&&x.n){const n=nm(x);o.items[n]={g:String(x.g||"Other")};o.rows.push([r.branch,r.date,n,num(x.q),num(x.y)])}}
   for(const b in o.menu)for(const [n,g] of o.menu[b])o.items[n]??={g};
-  trQR=o.visits.length?o:null;if(!$("vTrend").classList.contains("hidden"))renderTrend()}
+  trQR=o.visits.length?o:null;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}
 const tCard=(title,aside,body)=>`<section class="tc"><header><h3>${title}</h3>${aside?`<span>${aside}</span>`:""}</header>${body}</section>`;
 const trList=()=>GROUPS[trWho]?GROUPS[trWho].list:[trWho];
 const guOf=r=>num(r.form.f.guests),inOf=r=>r.totals.eatin+r.totals.takeout; // in-store sales: eat-in + takeout, no delivery
 const TRF={sales:r=>exS(r),lunch:r=>r.totals.lunch,dinner:r=>r.totals.dinner,eatin:r=>r.totals.eatin,takeout:r=>r.totals.takeout,del:r=>r.totals.delivery,disc:r=>r.totals.discount};
 function trSpan(from,to){const o=[];for(let x=from;x<=to;x=addDays(x,1))o.push(x);return o}
 // newest day that every shown branch has reported (today is usually half finished); if one branch is far behind, the newest day of any branch
-function trRef(D,L){const has=x=>L.filter(b=>D[b][x]).length,all=[...new Set(L.flatMap(b=>Object.keys(D[b])))].filter(x=>x<=bizDay()).sort(),last=all[all.length-1];if(!last)return null;
+function trRef(D,L){if(trMode==="day"){const y=addDays(bizDay(),-1),d=L.flatMap(b=>Object.keys(D[b])).concat(trQR?trQR.visits.filter(v=>L.includes(v[0])).map(v=>v[1]):[]).filter(x=>x<=y).sort();return d.pop()||null}
+  const has=x=>L.filter(b=>D[b][x]).length,all=[...new Set(L.flatMap(b=>Object.keys(D[b])))].filter(x=>x<=bizDay()).sort(),last=all[all.length-1];if(!last)return null;
   for(let x=last,i=0;i<4;i++,x=addDays(x,-1))if(has(x)===L.length)return x;return last===bizDay()&&all.length>1?all[all.length-2]:last}
 function trPeriod(ref,mode,off){
+  if(mode==="day"){const z=addDays(ref,-off);return{days:[z],prev:x=>addDays(x,-7)}}
   if(mode==="week"){const z=addDays(ref,-7*off),a=addDays(z,-6);return{days:trSpan(a,z),prev:x=>addDays(x,-7)}}
   const d=dObj(ref.slice(0,8)+"01");d.setMonth(d.getMonth()-off);const a=iso(d),z=off?monthEnd(a.slice(0,7)):ref;
   d.setMonth(d.getMonth()-1);const pm=iso(d).slice(0,7),pe=monthEnd(pm);return{days:trSpan(a,z),prev:x=>{const y=pm+x.slice(7);return y<=pe?y:null}}}
@@ -1246,10 +1254,10 @@ const grt=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(1)+"%";
 const spanLab=(a,z)=>a===z?fmtD(a):a.slice(0,7)===z.slice(0,7)?+a.slice(8)+"–"+fmtD(z):fmtD(a)+" – "+fmtD(z);
 const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length?(s.length%2?s[m]:(s[m-1]+s[m])/2):0};
 /* "Check first": fixed rules, worst first */
-function trChecks(D,L,days,prev){const out=[],end=days[days.length-1],wk=trMode==="week"?"the week before":"the month before";
+function trChecks(D,L,days,prev){const day=trMode==="day",out=[],end=days[days.length-1],wk=trMode==="week"?"the week before":"the month before";
   const C=L.map(b=>[b,trCalc(D,[b],days,prev)]);
   for(const [b,c] of C){const nm=esc(SHORT[b]),R=D[b],g=c.G;
-    if(g.sales!==null&&g.sales<=-1.5){const part=g.lunch<=g.dinner?"lunch":"dinner",Pn=part==="lunch"?"Lunch":"Dinner",pg=g[part],bad=g.sales<=-10||pg<=-10;
+    if(!day&&g.sales!==null&&g.sales<=-1.5){const part=g.lunch<=g.dinner?"lunch":"dinner",Pn=part==="lunch"?"Lunch":"Dinner",pg=g[part],bad=g.sales<=-10||pg<=-10;
       out.push([bad?0:1,g.sales,bad?"r":"a",`${nm}: sales down ${Math.abs(g.sales).toFixed(1)}%`,`${pg<0?`${Pn} ${grt(pg)} (${yen(c.P[part])} → ${yen(c.N[part])}).`:""}${g.guests!==null?` Customers ${grt(g.guests)}, spend per customer ${grt(g.spend)}.`:""}${g.del>5&&c.N.del>c.P.del?` Delivery grew ${grt(g.del)}, which hides part of the fall.`:""}`,
         part==="lunch"?"Visit at lunch, 11:30–13:30. Check speed, service and curry quality before adding a discount.":"Visit at dinner. Check speed, service and curry quality before adding a discount."])}
     // cash differences
@@ -1258,9 +1266,9 @@ function trChecks(D,L,days,prev){const out=[],end=days[days.length-1],wk=trMode=
   }
   // food cost, month to date, against all branches together
   const ms=trSpan(end.slice(0,8)+"01",end),fx=l=>l.reduce((o,b)=>{for(const x of ms){const r=D[b][x];if(r){o[0]+=r.totals.food+r.totals.foodBank;o[1]+=exS(r)}}return o},[0,0]);
-  if(ms.length>=10&&L.length>1){const [f,s]=fx(L),av=s?f/s*100:0;for(const b of L){const [bf,b2]=fx([b]),p=b2?bf/b2*100:0;if(av&&p>=av+4)out.push([1,av-p,"a",`${esc(SHORT[b])}: food cost is high, ${p.toFixed(1)}%`,`${spanLab(ms[0],end)}. ${GROUPS[trWho].list.length} branches together: ${av.toFixed(1)}%.`,"Check portion size, purchase prices, waste and stock sent to other branches."])}}
+  if(!day&&ms.length>=10&&L.length>1){const [f,s]=fx(L),av=s?f/s*100:0;for(const b of L){const [bf,b2]=fx([b]),p=b2?bf/b2*100:0;if(av&&p>=av+4)out.push([1,av-p,"a",`${esc(SHORT[b])}: food cost is high, ${p.toFixed(1)}%`,`${spanLab(ms[0],end)}. ${GROUPS[trWho].list.length} branches together: ${av.toFixed(1)}%.`,"Check portion size, purchase prices, waste and stock sent to other branches."])}}
   const up=C.filter(([,c])=>c.G.sales>=5).sort((x,y)=>(y[1].N.sales-y[1].P.sales)-(x[1].N.sales-x[1].P.sales))[0];
-  if(up){const c=up[1];out.push([2,0,"g",`${esc(SHORT[up[0]])}: ${L.length>1?"biggest gain":"growing"}, ${grt(c.G.sales)}`,`${yen(c.N.sales-c.P.sales)} more than ${wk}.${c.G.guests!==null?` Customers ${grt(c.G.guests)}, spend per customer ${grt(c.G.spend)}.`:""}`,L.length>1?"See what it is doing well and copy it to other branches.":""])}
+  if(up&&!day){const c=up[1];out.push([2,0,"g",`${esc(SHORT[up[0]])}: ${L.length>1?"biggest gain":"growing"}, ${grt(c.G.sales)}`,`${yen(c.N.sales-c.P.sales)} more than ${wk}.${c.G.guests!==null?` Customers ${grt(c.G.guests)}, spend per customer ${grt(c.G.spend)}.`:""}`,L.length>1?"See what it is doing well and copy it to other branches.":""])}
   return out.sort((a,b)=>a[0]-b[0]||a[1]-b[1])}
 /* "Manager entries to check" (user 2026-12-26): numbers that look guessed or copied, branch by branch, over the 4 weeks up to the shown day.
    Returns [strength 2|1, title, detail, Nepali line for the manager]. A flag is a reason to ask, not proof. */
@@ -1284,7 +1292,30 @@ function trEntryCard(D,L,end){trMsg={};const A=L.map(b=>[b,trEntry(D[b],end)]).s
       return trRow("en_"+b,f.some(q=>q[0]>1)?"r":"a",esc(SHORT[b]),f[0][1]+(f.length>1?` + ${f.length-1} more`:""),f.map(q=>`<p><strong>${q[1]}.</strong> ${q[2]}</p>`).join("")+`<button class="tmsg" data-trmsg="${b}">Copy message for the manager</button>`)}).join("")+
     (okL.length?`<div class="tnote ok">✓ Looks normal: ${okL.join(", ")}</div>`:"")+(few.length?`<div class="tnote">Fewer than 10 days to judge: ${few.join(", ")}</div>`:"")+`<div class="tnote">Last 4 weeks. These are signs, not proof. Ask the manager first.</div>`)}
 // one finding: level, title and short text always visible; tap for the numbers
-const trRow=(k,lv,t,sub,more)=>`<details class="tr" data-ex="tr_${k}"${EXOPEN.has("tr_"+k)?" open":""}><summary><i class="lv ${lv}">${{r:"High",a:"Medium",g:"Good"}[lv]}</i><span><b>${t}</b><small>${sub}</small></span><em>›</em></summary><div class="tm">${more}</div></details>`;
+const trRow=(k,lv,t,sub,more)=>`<details class="tr" data-ex="tr_${k}"${EXOPEN.has("tr_"+k)?" open":""}><summary><i class="lv ${lv}">${k.startsWith("dy_")?{r:"Low",a:"Watch",g:"Good",n:"Normal"}[lv]:{r:"High",a:"Medium",g:"Good"}[lv]}</i><span><b>${t}</b><small>${sub}</small></span><em>›</em></summary><div class="tm">${more}</div></details>`;
+/* ---- Daily page: yesterday in plain words, branch by branch (user 2026-12-26: "say me what happening by branch, every morning") ---- */
+// items ordered clearly more or less than usual: compared with the 14 QR days before, scaled to the number of guests that day
+function trMoves(L,z){if(!trQR)return null;const T={},up={},dn={};let any=false;
+  for(const b of L){const now=trQRsum([b],[z]),old=trQRsum([b],trSpan(addDays(z,-14),addDays(z,-1)));if(!now.V[b]||!old.V[b]||old.V[b].n<5||!old.guests)continue;any=true;
+    for(const i of new Set([...Object.keys(now.I),...Object.keys(old.I)])){const o=T[i]??=[0,0];o[0]+=(now.I[i]||{q:0}).q;o[1]+=(old.I[i]||{q:0}).q/old.guests*now.guests}}
+  if(!any)return null;const f=(k,t)=>Object.entries(T).filter(([,v])=>t(v)).sort((a,b)=>Math.abs(b[1][0]-b[1][1])-Math.abs(a[1][0]-a[1][1])).slice(0,k).map(([i,v])=>[i,v[0],v[1]]);
+  return{up:f(3,([q,e])=>q>=3&&q>=e*1.5&&q-e>=2),dn:f(3,([q,e])=>e>=3&&q<=e*.55&&e-q>=2)}}
+const trMv=l=>l.map(([i,q,e])=>`${esc(i)} ${q} (usual ${Math.round(e)})`).join(", ");
+function trDaily(D,L,z){const p=addDays(z,-7),wd=fmtD(z,{weekday:"long"}),rows=L.map(b=>{const c=trCalc(D,[b],[z],x=>addDays(x,-7)),r=D[b][z],g=c.G.sales,q=trQR?trQRsum([b],[z]):null,qv=q&&q.V[b],S=[],gu=r?guOf(r):0;
+      if(!r)return{b,w:-1e6,lv:"a",t:"No daily report",more:qv?`<p>QR: ${q.guests} guests, ${yen(q.yen/q.guests)} each.</p>`:"<p>The manager has not sent this day.</p>"};
+      const lv=g===null?"n":g<=-25?"r":g<=-10?"a":g>=5?"g":"n";
+      const pg=g===null||Math.abs(g)<10?null:[["Lunch","lunch"],["Dinner","dinner"]].sort((x,y)=>g<0?(c.N[x[1]]-c.P[x[1]])-(c.N[y[1]]-c.P[y[1]]):(c.N[y[1]]-c.P[y[1]])-(c.N[x[1]]-c.P[x[1]]))[0];
+      S.push(`<p><strong>Sales ${yen(c.A.sales)}</strong>${g===null?"":`, ${grt(g)} vs last ${wd}`}.${pg&&c.G[pg[1]]!==null?` ${pg[0]} changed most, ${grt(c.G[pg[1]])}.`:""}</p>`);
+      if(gu)S.push(`<p><strong>${gu} customers</strong>${c.G.guests===null?"":`, ${grt(c.G.guests)}`}. ${yen(c.spend)} each${c.G.spend===null?"":`, ${grt(c.G.spend)}`}.</p>`);
+      if(qv&&q.guests){const top=Object.entries(q.I).filter(([i])=>!["Naan upgrade","Other"].includes((trQR.items[i]||{}).g)).sort((x,y)=>y[1].q-x[1].q).slice(0,3),m=trMoves([b],z);
+        S.push(`<p><strong>QR top:</strong> ${top.map(([i,o])=>`${esc(i)} ${o.q}`).join(", ")}.</p>`);if(m&&m.up.length)S.push(`<p><strong style="color:var(--ok)">More than usual:</strong> ${trMv(m.up)}.</p>`);if(m&&m.dn.length)S.push(`<p><strong style="color:var(--bad)">Less than usual:</strong> ${trMv(m.dn)}.</p>`)}
+      return{b,w:g===null?0:g,lv,t:`${yen(c.A.sales)}${g===null?"":` · sales ${g>=0?"up":"down"} ${Math.abs(g).toFixed(0)}%`}${gu?` · ${gu} customers`:""}`,more:S.join("")}}).sort((x,y)=>x.w-y.w);
+  let h=tCard("What happened, by branch","weakest first",rows.map(r=>trRow("dy_"+r.b,r.lv,esc(SHORT[r.b]),r.t,r.more)).join("")+`<div class="tnote">Compared with last ${wd}, ${fmtD(p)}. Tap a branch to read more.</div>`);
+  const m=trMoves(L,z);
+  if(m){const li=(l,up)=>l.map(([i,q,e])=>`<div class="ti"><div><b>${esc(i)}</b><small>${q} sold · usual ${Math.round(e)}</small></div><span class="gr ${up?"up":"dn"}">${up?"▲ more":"▼ less"}</span></div>`).join("");
+    h+=tCard("What customers ordered differently","QR orders",li(m.up,1)+li(m.dn,0)+(m.up.length+m.dn.length?"":`<div class="tnote ok">✓ Orders were close to normal.</div>`)+`<div class="tnote">Usual = the 14 days before, for the same number of guests.${trQR.sample?" Made-up QR data.":""}</div>`)}
+  else h+=tCard("What customers ordered differently","QR orders",`<div class="tnote">${trQR&&trQRst==="on"?"Not enough QR days yet for this selection.":trNoQR()}</div>`);
+  return h}
 /* ---- Menu page: QR orders ---- */
 function trQRsum(L,days){const D=new Set(days),B=new Set(L),I={},V={};let guests=0,yenT=0;
   for(const [b,d,v,g] of trQR.visits)if(B.has(b)&&D.has(d)){const x=V[b]??={v:0,g:0,n:0,G:{}};x.v+=v;x.g+=g;x.n++;guests+=g}
@@ -1292,7 +1323,7 @@ function trQRsum(L,days){const D=new Set(days),B=new Set(L),I={},V={};let guests
   return{I,V,guests,yen:yenT}}
 const TRADD=[["Drink","Drinks","Ask \"Would you like a lassi?\" right after the curry is chosen."],["Side","Side dishes","Offer MOMO to share when two or more adults order."],["Naan upgrade","Naan upgrades","Show a cheese naan photo next to plain naan."]];
 function trMenu(L,days,prev,lab){
-  if(!trQR)return tCard("Menu","",`<div class="tnote">The daily QR summary is not connected yet.</div>`);
+  if(!trQR)return tCard("Menu","",`<div class="tnote">${trNoQR()}</div>`);
   const sold={};for(const [b,,i] of trQR.rows)if(!trQR.menu[b])(sold[i]??=new Set()).add(b);for(const b in trQR.menu)for(const [i] of trQR.menu[b])(sold[i]??=new Set()).add(b); // where each item is on sale: the branch's menu list, else what it has ever sold
   const LQ=L.filter(b=>trQR.visits.some(v=>v[0]===b)),none=L.filter(b=>!LQ.includes(b)).map(b=>SHORT[b]);
   if(!LQ.length)return tCard("Menu","",`<div class="tnote">No QR orders at ${none.map(esc).join(", ")}.</div>`);
@@ -1307,14 +1338,14 @@ function trMenu(L,days,prev,lab){
   const sp=N.yen/N.guests,spc=cmpB.length&&P.guests?(Nc.yen/Nc.guests)/(P.yen/P.guests)*100-100:null;
   h+=`<div class="tk"><div><small>QR orders</small><b>${yen(N.yen)}</b></div><div><small>QR guests</small><b>${N.guests.toLocaleString("en-US")}</b></div><div><small>Per guest</small><b>${yen(sp)}</b>${grw(spc)}</div></div>`;
   // ideas: what lifting the weak branches to the average would add in 30 days
-  const all=trQRsum(GROUPS.T.list,days),ids=[];
+  const dy=days.length===1,iw=dy?trSpan(addDays(days[0],-13),days[0]):days,all=trQRsum(GROUPS.T.list,iw),ids=[]; // one day is too little for this, so Daily uses the last 14 days
   for(const [g,l,how] of TRADD){let q=0,y=0,gs=0;for(const b in all.V){const x=all.V[b].G[g]||{q:0,y:0};q+=x.q;y+=x.y;gs+=all.V[b].g}if(!q)continue;const av=q/gs,pr=y/q;
     const low=LQ.filter(b=>all.V[b]).map(b=>{const v=all.V[b],rt=(v.G[g]||{q:0}).q/v.g;return{b,rt,add:Math.max(0,av-rt)*v.g/v.n*30*pr}}).filter(x=>x.rt<av*.9).sort((a,b)=>b.add-a.add);if(!low.length)continue;const w=low.reduce((a,b)=>b.rt<a.rt?b:a);
     ids.push([low.reduce((s,x)=>s+x.add,0),l,`${esc(SHORT[w.b])} sells ${(w.rt*100).toFixed(0)} per 100 guests. The average is ${(av*100).toFixed(0)}.`,how,low])}
   ids.sort((a,b)=>b[0]-a[0]);
-  h+=tCard("Ways to raise spend per person","30 days",ids.map(([v,l,t,how,low])=>`<div class="tid"><div><b>${l}</b><span>+${yen(Math.round(v/100)*100)}</span></div><p>${t}</p><p class="do">${how}</p>${low.length>1?`<small>${low.map(x=>`${esc(SHORT[x.b])} +${yen(Math.round(x.add/100)*100)}`).join(" · ")}</small>`:""}</div>`).join("")+(ids.length?`<div class="tnote">Extra sales, not profit, if the weak branches reach the average of all QR branches.</div>`:`<div class="tnote">✓ Drinks, side dishes and naan upgrades are all near or above the average.</div>`));
+  h+=tCard("Ways to raise spend per person",dy?"30 days · from last 14 days":"30 days",ids.map(([v,l,t,how,low])=>`<div class="tid"><div><b>${l}</b><span>+${yen(Math.round(v/100)*100)}</span></div><p>${t}</p><p class="do">${how}</p>${low.length>1?`<small>${low.map(x=>`${esc(SHORT[x.b])} +${yen(Math.round(x.add/100)*100)}`).join(" · ")}</small>`:""}</div>`).join("")+(ids.length?`<div class="tnote">Extra sales, not profit, if the weak branches reach the average of all QR branches.</div>`:`<div class="tnote">✓ Drinks, side dishes and naan upgrades are all near or above the average.</div>`));
   h+=tCard("Best sellers",lab,best.map((x,k)=>row(x,k)).join("")+(()=>{const f=best.filter(x=>x.c<=-10)[0];return f?`<div class="tnote"><b>${esc(f.i)}</b> is falling. Check its taste, portion and photo.</div>`:`<div class="tnote">Keep these at the top of the QR menu, with a good photo.</div>`})());
-  h+=tCard("Worst sellers",lab,worst.map((x,k)=>row(x,k,1)).join("")+`<div class="tnote">${(()=>{const u=worst.filter(x=>x.c>=15)[0];return u?`<b>${esc(u.i)}</b> is rising, so give it more time. For the others, try`:"Try"})()} a new photo and name for 2 weeks. If sales stay low, take the item off the menu.</div>`);
+  if(!dy)h+=tCard("Worst sellers",lab,worst.map((x,k)=>row(x,k,1)).join("")+`<div class="tnote">${(()=>{const u=worst.filter(x=>x.c>=15)[0];return u?`<b>${esc(u.i)}</b> is rising, so give it more time. For the others, try`:"Try"})()} a new photo and name for 2 weeks. If sales stay low, take the item off the menu.</div>`);
   {const D=new Set(days),B=new Set(LQ),C={};for(const [b,d,n,q] of trQR.setc)if(B.has(b)&&D.has(d))(C[n]??=[0,0])[1]+=q;
     if(Object.keys(C).length){for(const x of names)if(["Curry","Soup curry"].includes(trQR.items[x.i].g)&&x.q)(C[x.i]??=[0,0])[0]+=x.q;const T=Object.entries(C).sort((a,b)=>b[1][0]+b[1][1]-a[1][0]-a[1][1]).slice(0,7);
       h+=tCard("Most chosen curries","alone + inside sets",`<table class="t tt3"><thead><tr><th></th><th>Alone</th><th>In sets</th><th>Total</th></tr></thead><tbody>`+T.map(([n,[a,s]])=>`<tr><td>${esc(n)}</td><td>${a}</td><td>${s}</td><td><b>${a+s}</b></td></tr>`).join("")+`</tbody></table>`)}}
@@ -1337,14 +1368,14 @@ function trCampaign(D,end){
   if(df!==null)h+=line("Other branches, eat-in",grw(o.G.eatin),"Same days")+`<div class="tv ${df>=5?"g":df<=-5?"r":"a"}"><b>${df>=5?`Looks good: ${df.toFixed(1)} points better than the other branches`:df<=-5?`Weak: ${Math.abs(df).toFixed(1)} points worse than the other branches`:"No clear effect: about the same as the other branches"}</b><p>Eat-in sales changed by ${yen(m.N.eatin-m.P.eatin)}. Discounts changed by ${yen(m.N.disc-m.P.disc)}. Holidays and weather can also change the result.</p></div>`;
   return h}
 function trTable(rows,ph,nh){return `<table class="t tt3"><thead><tr><th></th><th>${ph}</th><th>${nh}</th><th></th></tr></thead><tbody>`+rows.map(([k,p,n,g,cnt])=>{const f=v=>cnt?Math.round(v).toLocaleString("en-US"):yen(v);return `<tr><td>${k}</td><td>${f(p)}</td><td><b>${f(n)}</b></td><td>${g===null?"":grw(g)}</td></tr>`}).join("")+`</tbody></table>`}
-function renderTrend(){
-  if(!isOwner())return;trCharts.forEach(c=>c.destroy());trCharts=[];
+function renderTrend(kept){
+  if(!isOwner()){trWipe();return}if(!kept)trQRget();const dy=trMode==="day";trCharts.forEach(c=>c.destroy());trCharts=[];
   $("trWho").innerHTML=`<option value="T">All 8 branches</option><option value="B">AEON/OBC</option><option value="A">Non AEON</option>`+GROUPS.T.list.map(b=>`<option value="${b}">${esc(BRANCHES[b].name)}</option>`).join("");$("trWho").value=trWho;
   document.querySelectorAll("#trSeg button").forEach(x=>x.classList.toggle("on",x.dataset.m===trMode));
-  const D=Object.fromEntries(GROUPS.T.list.map(b=>[b,reportsFor(b)])),L=trList(),ref=trRef(D,L),wk=trMode==="week";
+  const D=Object.fromEntries(GROUPS.T.list.map(b=>[b,reportsFor(b)])),L=trList(),ref=trRef(D,L),wk=trMode!=="month";
   if(!ref){$("trLab").textContent="No reports yet";$("trCmp").textContent="";$("trPrev").disabled=$("trNext").disabled=true;$("trBody").innerHTML=`<div class="live ${ownState==="off"?"off":"loading"}">${ownState==="off"?"Online reports unavailable.":ownState==="live"?"No reports from this selection yet.":"Loading reports…"}</div>`;return}
   const {days,prev}=trPeriod(ref,trMode,trOff),a=days[0],z=days[days.length-1],first=L.flatMap(b=>Object.keys(D[b])).sort()[0],c=trCalc(D,L,days,prev),pz=prev(z)||monthEnd(prev(a).slice(0,7)),pl=spanLab(prev(a),pz);
-  $("trLab").textContent=wk?spanLab(a,z):(trOff?fmtM(a.slice(0,7)):spanLab(a,z)+" "+z.slice(0,4));$("trCmp").textContent=c.okS?"compared with "+pl:"no earlier period to compare yet";
+  $("trLab").textContent=dy?fmtD(z,{weekday:"short",day:"numeric",month:"short"}):wk?spanLab(a,z):(trOff?fmtM(a.slice(0,7)):spanLab(a,z)+" "+z.slice(0,4));$("trCmp").textContent=c.okS?"compared with "+(dy?"last "+fmtD(prev(z),{weekday:"long"})+", ":"")+pl:"no earlier period to compare yet";
   $("trPrev").disabled=a<=first;$("trNext").disabled=trOff===0;
   document.querySelectorAll("#trNav button").forEach(x=>x.classList.toggle("on",x.dataset.v===trView));
   const exp=L.length*days.length,V=trView,kpi=(l,v,g)=>`<div><small>${l}</small><b>${v}</b>${g===null?"":grw(g)}</div>`;let h="",canH=false,H=[];
@@ -1352,8 +1383,8 @@ function renderTrend(){
   h+=`<div class="tk">${kpi("Customers",c.A.gn?c.A.guests.toLocaleString("en-US"):"—",c.G.guests)}${kpi("Per customer",c.spend?yen(c.spend):"—",c.G.spend)}${kpi("Exact sales",c.A.sales>=1e6?"¥"+(c.A.sales/1e6).toFixed(2)+"M":yen(c.A.sales),c.G.sales)}</div>`;
   const nt=[];if(c.A.n<exp)nt.push(`${exp-c.A.n} report${exp-c.A.n>1?"s are":" is"} missing in this period.`);if(c.A.gn<c.A.n)nt.push(`Customers are missing on ${c.A.n-c.A.gn} report${c.A.n-c.A.gn>1?"s":""}.`);if(c.okS&&!c.full)nt.push("Growth uses only days reported in both periods.");
   if(nt.length)h+=`<div class="demo">${nt.join(" ")}</div>`;
-  const ck=trChecks(D,L,days,prev);
-  h+=tCard("Check first",(n=>n?n+" to check":"")(ck.filter(x=>x[2]!=="g").length),ck.length?ck.map(([,,k,t,p,d],i)=>trRow("ck"+i+t,k,t,d||p,`<p>${p}</p>`)).join(""):`<div class="tnote ok">✓ Nothing unusual in this period.</div>`);
+  const ck=trChecks(D,L,days,prev);if(dy)h+=trDaily(D,L,z);
+  if(!dy||ck.length)h+=tCard("Check first",(n=>n?n+" to check":"")(ck.filter(x=>x[2]!=="g").length),ck.length?ck.map(([,,k,t,p,d],i)=>trRow("ck"+i+t,k,t,d||p,`<p>${p}</p>`)).join(""):`<div class="tnote ok">✓ Nothing unusual in this period.</div>`);
   }
   if(V==="br"){
   // branches, best growth first; tap for before / now
@@ -1367,13 +1398,13 @@ function renderTrend(){
   }
   if(V==="ov"){
   // history of the last 8 weeks / 12 months: averages per day, so a part month can be compared
-  for(let i=trOff+(wk?7:11);i>=trOff;i--){const p=trPeriod(ref,trMode,i),q=L.map(b=>trCalc(D,[b],p.days,()=>null).A),gn=q.reduce((s,x)=>s+x.gn,0);if(gn<L.length*p.days.length*.5||q.some(x=>!x.gn))continue;
+  for(let i=trOff+(dy?13:wk?7:11);i>=trOff;i--){const p=trPeriod(ref,trMode,i),q=L.map(b=>trCalc(D,[b],p.days,()=>null).A),gn=q.reduce((s,x)=>s+x.gn,0);if(gn<L.length*p.days.length*.5||q.some(x=>!x.gn))continue;
     H.push({l:wk?fmtD(p.days[p.days.length-1]):fmtD(p.days[0],{month:"short",year:"2-digit"}),g:q.reduce((s,x)=>s+x.guests/x.gn,0),s:q.reduce((s,x)=>s+x.inst,0)/q.reduce((s,x)=>s+x.guests,0)})}
   canH=H.length>1&&!!window.Chart;
-  h+=tCard(wk?"Last 8 weeks":"Last 12 months",wk?"by week ending":"",canH?`<div class="tcap">Customers a day</div><div class="chartbox" style="height:170px"><canvas id="trC1"></canvas></div><div class="tcap">Spend per customer</div><div class="chartbox" style="height:150px"><canvas id="trC2"></canvas></div>`:`<div class="tnote" style="border:none">The chart starts when two ${wk?"weeks":"months"} have customer numbers.</div>`);
+  h+=tCard(dy?"Last 14 days":wk?"Last 8 weeks":"Last 12 months",dy?"":wk?"by week ending":"",canH?`<div class="tcap">Customers a day</div><div class="chartbox" style="height:170px"><canvas id="trC1"></canvas></div><div class="tcap">Spend per customer</div><div class="chartbox" style="height:150px"><canvas id="trC2"></canvas></div>`:`<div class="tnote" style="border:none">The chart starts when two ${dy?"days":wk?"weeks":"months"} have customer numbers.</div>`);
   // weekday pattern
   const wdD=wk?trSpan(addDays(z,-27),z):days,W=[1,2,3,4,5,6,0].map(w=>{let t=0;for(const b of L){const v=wdD.filter(x=>dObj(x).getDay()===w&&D[b][x]&&guOf(D[b][x])>0).map(x=>guOf(D[b][x]));if(!v.length)return[w,0];t+=v.reduce((s,y)=>s+y,0)/v.length}return[w,t]});
-  if(W.every(x=>x[1])){const mx=Math.max(...W.map(x=>x[1])),mn=Math.min(...W.map(x=>x[1])),DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],q=W.find(x=>x[1]===mn)[0];
+  if(!dy&&W.every(x=>x[1])){const mx=Math.max(...W.map(x=>x[1])),mn=Math.min(...W.map(x=>x[1])),DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],q=W.find(x=>x[1]===mn)[0];
     h+=tCard("Customers by weekday",wk?"last 4 weeks":"average",`<div class="barlist" style="padding:6px 0">`+W.map(([w,v])=>`<div class="bl"><div class="top"><span style="color:var(--ink);font-size:14px;margin:0">${DN[w]}</span><b>${Math.round(v).toLocaleString("en-US")}</b></div><div class="track"><div style="width:${(v/mx*100).toFixed(1)}%;background:${v===mn?"#A8232A":"#C9C2B8"}"></div></div></div>`).join("")+`</div><div class="tnote">${DN[q]} is the quietest day: the best day to test a campaign.</div>`)}
   }
   if(V==="mn")h+=trMenu(L,days,prev,spanLab(a,z));
@@ -1528,7 +1559,7 @@ if($("resetDemo"))$("resetDemo").onclick=()=>{if(isOwner()){Object.keys(BRANCHES
 
 /* ================= navigation ================= */
 const TITLES={Today:"Daily report",History:"History",Stats:"Analytics",Reports:"Reports",Account:"Account"};
-function tab(name){
+function tab(name){if(name==="Trend"&&!isOwner())return;
   ["Today","History","Stats","Trend","Reports","Account"].forEach(n=>$("v"+n).classList.toggle("hidden",n!==name));
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   
@@ -1544,11 +1575,10 @@ async function ownerConnect(){await cdbReady;if(!isOwner())return;
   if(!cdb){ownState="off";liveNote();return}
   ownState="loading";liveNote();const tm=setTimeout(()=>{if(ownState==="loading"){ownState="slow";liveNote()}},10000);
   try{cdb.collection("mlogins").onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{const r=d.data();if(r&&BRANCHES[r.branch]&&r.date)(m[r.branch]??={})[r.date]=r.logins||[]});OWNLG=m;if(!$("vStats").classList.contains("hidden"))renderStats()},()=>{})}catch{}
-  try{cdb.collection("mqr").onSnapshot(sn=>trQRload(sn.docs),()=>{})}catch{}
   ownUnsub=cdb.collection("mreports").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const r=d.data();if(!r||!BRANCHES[r.branch]||!r.date||!r.form)return;(m[r.branch]??={})[r.date]=r});
       OWN=m;if(statAuto)statDay=null;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live";}liveNote();
       if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled],#repBody button[disabled]"))renderStats();
-      if(!$("vTrend").classList.contains("hidden"))renderTrend();
+      if(isOwner()&&!$("vTrend").classList.contains("hidden"))renderTrend();
       if(!$("vReports").classList.contains("hidden")&&!document.querySelector("#repBody button[disabled]"))renderReports();},
     e=>{clearTimeout(tm);ownState="off";liveNote()});
 }
