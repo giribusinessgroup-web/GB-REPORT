@@ -1222,8 +1222,10 @@ const trNoQR=()=>trQRst==="loading"?"Loading QR orders…":trQRst==="err"?"QR or
 function trQRload(docs){const o={items:{},rows:[],visits:[],setc:[],menu:{}},nm=x=>String(x.n).replace(/ \(with meal\)$/,""),last={};for(const d of docs){const r=d;if(!r||!BRANCHES[r.branch]||!r.date||!Array.isArray(r.items))continue;if(r.sample)o.sample=true;
     o.visits.push([r.branch,r.date,num(r.visits),num(r.guests),num(r.kids)]);
     for(const x of r.setCurries||[])if(x&&x.n)o.setc.push([r.branch,r.date,nm(x),num(x.q)]);
-    if(Array.isArray(r.menu)&&r.menu.length&&r.date>=(last[r.branch]||"")){last[r.branch]=r.date;o.menu[r.branch]=r.menu.filter(x=>x&&x.n).map(x=>[nm(x),String(x.g||"Other")])}
+    if(Array.isArray(r.menu)&&r.menu.length)(last[r.branch]??=[]).push([r.date,r.menu]);
     for(const x of r.items)if(x&&x.n){const n=nm(x);o.items[n]={g:String(x.g||"Other")};o.rows.push([r.branch,r.date,n,num(x.q),num(x.y)])}}
+  // on sale at a branch = its menus of the last 7 days it sent together (lunch dishes are missing from weekend menus)
+  for(const b in last){const m=new Map();last[b].sort((x,y)=>x[0]<y[0]?1:-1).slice(0,7).forEach(([,l])=>l.forEach(x=>{if(x&&x.n&&!m.has(nm(x)))m.set(nm(x),String(x.g||"Other"))}));o.menu[b]=[...m]}
   for(const b in o.menu)for(const [n,g] of o.menu[b])o.items[n]??={g};
   trQR=o.visits.length?o:null;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}
 const tCard=(title,aside,body)=>`<section class="tc"><header><h3>${title}</h3>${aside?`<span>${aside}</span>`:""}</header>${body}</section>`;
@@ -1324,7 +1326,7 @@ function trQRsum(L,days){const D=new Set(days),B=new Set(L),I={},V={};let guests
 const TRADD=[["Drink","Drinks","Ask \"Would you like a lassi?\" right after the curry is chosen."],["Side","Side dishes","Offer MOMO to share when two or more adults order."],["Naan upgrade","Naan upgrades","Show a cheese naan photo next to plain naan."]];
 function trMenu(L,days,prev,lab){
   if(!trQR)return tCard("Menu","",`<div class="tnote">${trNoQR()}</div>`);
-  const sold={};for(const [b,,i] of trQR.rows)if(!trQR.menu[b])(sold[i]??=new Set()).add(b);for(const b in trQR.menu)for(const [i] of trQR.menu[b])(sold[i]??=new Set()).add(b); // where each item is on sale: the branch's menu list, else what it has ever sold
+  const sold={};const inD=new Set(days);for(const [b,d,i] of trQR.rows)if(!trQR.menu[b]||inD.has(d))(sold[i]??=new Set()).add(b);for(const b in trQR.menu)for(const [i] of trQR.menu[b])(sold[i]??=new Set()).add(b); // where each item is on sale: the branch's menu list, else what it has ever sold
   const LQ=L.filter(b=>trQR.visits.some(v=>v[0]===b)),none=L.filter(b=>!LQ.includes(b)).map(b=>SHORT[b]);
   if(!LQ.length)return tCard("Menu","",`<div class="tnote">No QR orders at ${none.map(esc).join(", ")}.</div>`);
   const N=trQRsum(LQ,days),pd=days.map(prev).filter(Boolean),P0=trQRsum(LQ,pd),cmpB=LQ.filter(b=>N.V[b]&&P0.V[b]&&P0.V[b].n>=pd.length*.6&&N.V[b].n>=days.length*.6),Nc=trQRsum(cmpB,days),P=trQRsum(cmpB,pd);
@@ -1351,6 +1353,7 @@ function trMenu(L,days,prev,lab){
       h+=tCard("Most chosen curries","alone + inside sets",`<table class="t tt3"><thead><tr><th></th><th>Alone</th><th>In sets</th><th>Total</th></tr></thead><tbody>`+T.map(([n,[a,s]])=>`<tr><td>${esc(n)}</td><td>${a}</td><td>${s}</td><td><b>${a+s}</b></td></tr>`).join("")+`</tbody></table>`)}}
   if(LQ.length>1){const T=LQ.filter(b=>N.V[b]).map(b=>[b,...TRADD.map(([g])=>(N.V[b].G[g]||{q:0}).q/N.V[b].g*100)]);
     h+=tCard("Extras per 100 guests","by branch",`<table class="t tt3"><thead><tr><th></th><th>Drinks</th><th>Sides</th><th>Naan</th></tr></thead><tbody>`+T.map(r=>`<tr><td>${esc(SHORT[r[0]])}</td>`+[1,2,3].map(k=>{const c=T.map(x=>x[k]),hi=Math.max(...c),lo=Math.min(...c);return `<td><b class="${r[k]===hi?"hi":r[k]===lo?"lo":""}">${r[k].toFixed(0)}</b></td>`}).join("")+`</tr>`).join("")+`</tbody></table><div class="tnote">Green is the best branch, red is the lowest.</div>`)}
+  h+=`<p class="hint">QR guests are only the guests who ordered by QR, so the number is lower than the customers in the daily reports.</p>`;
   if(none.length)h+=`<p class="hint">No QR orders at ${none.map(esc).join(", ")}.</p>`;
   return h}
 function trCampaign(D,end){
