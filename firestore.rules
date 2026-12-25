@@ -10,18 +10,46 @@ service cloud.firestore {
     function isOwner() { return signedIn() && ours() && loginId() == 'owner'; }
     function isBranch(b) { return signedIn() && ours() && loginId() == b && b in ['otaru','teine','ishikari','kushiro','batachi','shinhassamu','iwamizawa','surya']; }
 
+    // A manager's report must have the shape the app sends. This keeps out hidden code, huge files, future dates
+    // and an old copy from another phone overwriting a newer correction.
+    function str(m, k, n) { return !(k in m) || (m[k] is string && m[k].size() <= n); }
+    function day(d) { return timestamp.date(int(d[0:4]), int(d[5:7]), int(d[8:10])); }
+    function goodForm(f) {
+      return f.f is map && f.f.size() <= 60 && f.cl is map && f.cl.size() <= 10 && f.del is map && f.del.size() <= 10
+        && f.food is list && f.food.size() <= 100 && f.other is list && f.other.size() <= 100
+        && str(f, 'diffReason', 2000) && str(f, 'startedAt', 40)
+        && (!('zno' in f.f) || (f.f.zno is string && f.f.zno.matches('^[^<>&"]{0,30}$')))
+        && (!('entryMin' in f) || f.entryMin is number)
+        && (!('cnt' in f) || f.cnt is map) && (!('zOnce' in f) || f.zOnce is map)
+        && (!('logins' in f) || (f.logins is list && f.logins.size() <= 500))
+        && (!('errLog' in f) || (f.errLog is list && f.errLog.size() <= 40));
+    }
+    function goodReport(r) {
+      return r.keys().hasOnly(['branch', 'date', 'form', 'totals', 'submittedAt', 'syncedAt', 'hist', 'demo', 'demoVer'])
+        && r.date is string && r.date.matches('^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+        && day(r.date) <= request.time + duration.value(1, 'd')
+        && r.submittedAt is string && r.submittedAt.matches('^[0-9TZ:.+-]{10,40}$')
+        && str(r, 'syncedAt', 40)
+        && r.totals is map && r.form is map && goodForm(r.form);
+    }
     match /mreports/{id} {
       allow read: if isOwner() || (resource != null && isBranch(resource.data.branch));
-      allow create, update: if isOwner()
+      allow create: if isOwner()
         || (isBranch(request.resource.data.branch)
             && id == request.resource.data.branch + '_' + request.resource.data.date
-            && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'));
+            && goodReport(request.resource.data));
+      allow update: if isOwner()
+        || (isBranch(request.resource.data.branch)
+            && id == request.resource.data.branch + '_' + request.resource.data.date
+            && goodReport(request.resource.data)
+            && (!('submittedAt' in resource.data) || request.resource.data.submittedAt >= resource.data.submittedAt));
       allow delete: if isOwner();
     }
     // sign-in log per branch per day (user, 2026-12-06): written on every manager sign-in, read by owner
     match /mlogins/{id} {
-      allow read: if isOwner() || resource == null || isBranch(resource.data.branch);
+      allow read: if isOwner() || (signedIn() && isBranch(id.split('_')[0]));
       allow create, update: if isBranch(request.resource.data.branch)
+            && request.resource.data.keys().hasOnly(['branch', 'date', 'logins'])
             && id == request.resource.data.branch + '_' + request.resource.data.date
             && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
             && request.resource.data.logins is list && request.resource.data.logins.size() <= 60;
@@ -41,6 +69,19 @@ service cloud.firestore {
             && request.resource.data.get('setCurries', []) is list && request.resource.data.get('setCurries', []).size() <= 300
             && request.resource.data.get('menu', []) is list && request.resource.data.get('menu', []).size() <= 300;
       allow delete: if isOwner();
+    }
+    // shakai hoken staff details (user, 2026-12-24): a store iPad can only send a new form.
+    // Only the owner can read, complete or delete one.
+    match /staffforms/{id} {
+      allow create: if isBranch(request.resource.data.branch)
+            && request.resource.data.keys().hasOnly(['branch', 'staff', 'status', 'createdAt'])
+            && request.resource.data.keys().hasAll(['branch', 'staff', 'status', 'createdAt'])
+            && request.resource.data.status == 'new'
+            && request.resource.data.createdAt == request.time
+            && request.resource.data.staff is map && request.resource.data.staff.size() <= 30
+            && request.resource.data.staff.nameRomaji is string && request.resource.data.staff.nameRomaji.size() <= 100
+            && request.resource.data.staff.family is list && request.resource.data.staff.family.size() <= 6;
+      allow read, update, delete: if isOwner();
     }
     match /{document=**} { allow read, write: if false; }
   }

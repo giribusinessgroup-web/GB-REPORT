@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-W1kxfHKEg7Qa2dAPYV7Sou/OBKvlAsgUx4hGWxiLe60=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="vendor/chart.umd.js"></script>
 <style>
 :root{
   --bg:#F5F3F0; --card:#FFFFFF; --ink:#16130F; --ink2:#55504A; --muted:#8E877F; --line:#EBE6E0; --fill:#F7F5F2;
@@ -591,7 +592,14 @@ const yen=n=>(n<0?"−¥":"¥")+Math.abs(Math.round(n||0)).toLocaleString("en-US
 const yenK=n=>{const a=Math.abs(n);return (n<0?"−":"")+"¥"+(a>=1e6?(a/1e6).toFixed(a>=1e7?1:2)+"M":a>=1e4?Math.round(a/1e3)+"k":Math.round(a).toLocaleString("en-US"))};
 const num=v=>{const n=parseFloat(String(v??"").replace(/[^\d.\-]/g,""));return isNaN(n)?0:n};
 const fmt=v=>{if(v===undefined||v===null||v==="")return "";const n=num(v);return n?n.toLocaleString("en-US"):String(v)};
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Online reports are checked before use: a damaged or tampered one must never break the page or put code into it.
+const isObj=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+const isDay=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(new Date(d+"T12:00"));
+const objs=o=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>isObj(v)));
+function safeRep(r){if(!isObj(r)||!Object.hasOwn(BRANCHES,r.branch)||!isDay(r.date)||!isObj(r.form))return null;const F=r.form,rows=a=>(Array.isArray(a)?a:[]).filter(isObj),form={...F,f:isObj(F.f)?F.f:{},cl:objs(F.cl),del:objs(F.del),food:rows(F.food),other:rows(F.other)};
+  if(F.entryMin!==undefined)form.entryMin=num(F.entryMin);if(F.logins!==undefined)form.logins=(Array.isArray(F.logins)?F.logins:[]).filter(x=>typeof x==="string");if(!isObj(F.cnt))delete form.cnt;if(!isObj(F.zOnce))delete form.zOnce;
+  return {...r,form}}
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const bizDay=()=>{const d=new Date();if(d.getHours()<5)d.setDate(d.getDate()-1);return iso(d)};
 const addDays=(ds,n)=>{const d=new Date(ds+"T12:00");d.setDate(d.getDate()+n);return iso(d)};
@@ -1152,7 +1160,7 @@ function renderStats(){
   const cp=rs.reduce((s,r)=>s+num(r.form.f.coupon),0);
   h+=sec("#7A4BC2","#F3EEFB","Discounts","",line("¥500 coupon cards",yen(cp*500),cp.toLocaleString("en-US")+" cards × ¥500")+line("% discount",yen(S("discount")-cp*500))+sumRow("Total discounts",yen(S("discount"))));
   {const it=rs.reduce((s,r)=>s+num(r.form.f.items),0),gu=rs.reduce((s,r)=>s+num(r.form.f.guests),0),zs=rs.filter(r=>!blank(r.form.f.zno)).sort((a,b)=>a.date<b.date?-1:1),one=new Set(rs.map(r=>r.branch)).size===1;
-   const zv=!zs.length?"—":zs.length===1?String(zs[0].form.f.zno):one?`${zs[0].form.f.zno} – ${zs[zs.length-1].form.f.zno}`:"";
+   const zv=!zs.length?"—":zs.length===1?esc(zs[0].form.f.zno):one?`${esc(zs[0].form.f.zno)} – ${esc(zs[zs.length-1].form.f.zno)}`:"";
    h+=sec("#8A5A2B","#F6EEE6","Receipt details","From Z receipt",(zv?line(zs.length>1?"Z numbers":"Z number",zv):"")+rs.filter(r=>r.form.zOnce).map(r=>line(`Z jump accepted once<small>${esc(BRANCHES[r.branch].name)} · ${fmtD(r.date,{day:"numeric",month:"short"})}</small>`,`${esc(r.form.zOnce.pz)} → ${esc(r.form.zOnce.z)}`)).join("")+line("Total items sold",it.toLocaleString("en-US")+" items")+line("Total customers",gu.toLocaleString("en-US")+" guests")+line("Average per item",it?yen(sales/it):"—")+line("Average per customer",gu?yen(sales/gu):"—")+(rs.length===1?line("REJI cash counted by",rs[0].form.cnt?`<b style="color:#1E7B46">${rs[0].form.cnt.by?esc(rs[0].form.cnt.by):"Counted ✓ · agreed to pay any shortage"}</b>`:`<b style="color:#B42318">Not recorded</b>`,rs[0].form.cnt?"Owner only · "+new Date(rs[0].form.cnt.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"Owner only"):""));}
   // 7 Summary
   h+=sec("#1E7B46","#E8F4EC","Summary","",line("Lunch + dinner",yen(S("lunch")+S("dinner")),"",false)+line(depB.length?"Eat-in + takeout + delivery":"Eat-in + takeout",yen(S("eatin")+S("takeout")+delInS))+line(showDelIn?"Cash + cashless + delivery":"Cash + cashless",yen(paidTot),mixed?"Delivery: AEON/OBC only":"")+
@@ -1458,8 +1466,8 @@ let lastStat=null;
 const monthOnly=()=>range==="month"||range==="prev"||(range==="custom"&&(mFrom||"")===(mTo||"")&&!!mFrom);
 function loadJs(src){return new Promise((ok,ng)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ng;document.head.appendChild(s)})}
 async function pdfLibs(){
-  if(!window.jspdf)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js").catch(()=>{});
-  const D=window.jspdf&&window.jspdf.jsPDF;if(D&&!D.API.autoTable)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js").catch(()=>{});
+  if(!window.jspdf)await loadJs("vendor/jspdf.umd.min.js").catch(()=>{});
+  const D=window.jspdf&&window.jspdf.jsPDF;if(D&&!D.API.autoTable)await loadJs("vendor/jspdf.plugin.autotable.min.js").catch(()=>{});
   return D;
 }
 function logoData(){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);ok(c.toDataURL("image/png"))}catch{ok(null)}};im.onerror=()=>ok(null);im.src="logo.png"})}
@@ -1547,10 +1555,10 @@ function pdfSheet(blob,file,fname,pages){
 /* ================= Account ================= */
 function renderLogins(){
   $("loginAdmin").classList.toggle("hidden",!isOwner());if(!isOwner())return;
-  $("loginRows").innerHTML=Object.keys(BRANCHES).map(b=>`<div class="row" data-lg="${b}" style="flex-wrap:wrap;gap:6px"><span class="k" style="flex:1 1 100%">${BRANCHES[b].name}<small>Login ID: ${b}</small></span><label class="in" style="flex:1"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="New password (6+ characters)" data-lgpw></label><button class="btn" style="width:auto;padding:9px 14px;font-size:14px;border-radius:10px" data-lgbtn>Create</button><small class="lgmsg" style="flex:1 1 100%;color:var(--muted)"></small></div>`).join("");
+  $("loginRows").innerHTML=Object.keys(BRANCHES).map(b=>`<div class="row" data-lg="${b}" style="flex-wrap:wrap;gap:6px"><span class="k" style="flex:1 1 100%">${BRANCHES[b].name}<small>Login ID: ${b}</small></span><label class="in" style="flex:1"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="New password (10+ characters)" data-lgpw></label><button class="btn" style="width:auto;padding:9px 14px;font-size:14px;border-radius:10px" data-lgbtn>Create</button><small class="lgmsg" style="flex:1 1 100%;color:var(--muted)"></small></div>`).join("");
 }
 $("loginRows")&&$("loginRows").addEventListener("click",async e=>{const btn=e.target.closest("[data-lgbtn]");if(!btn)return;const row=btn.closest("[data-lg]"),b=row.dataset.lg,pw=row.querySelector("[data-lgpw]").value.trim(),msg=row.querySelector(".lgmsg");
-  if(pw.length<6){msg.textContent="Use at least 6 characters.";msg.style.color="var(--bad)";return}
+  if(pw.length<10){msg.textContent="Use at least 10 characters, letters and numbers.";msg.style.color="var(--bad)";return}
   btn.disabled=true;msg.textContent="Creating…";msg.style.color="var(--muted)";
   try{await GB.createLogin(b,pw);msg.textContent="Created ✓ Give the manager: ID "+b+" and this password.";msg.style.color="var(--ok)"}
   catch(err){const c=err&&err.code||"";msg.textContent=/already-in-use/.test(c)?"This login already exists. To change its password, delete it in Firebase (Authentication → Users) and create it again here.":/admin-restricted|operation-not-allowed/.test(c)?"Creating logins is switched off in Firebase (Authentication → Settings → User actions).":"Could not create: "+(err.message||c);msg.style.color="var(--bad)"}
@@ -1577,8 +1585,8 @@ let OWNLG={};
 async function ownerConnect(){await cdbReady;if(!isOwner())return;
   if(!cdb){ownState="off";liveNote();return}
   ownState="loading";liveNote();const tm=setTimeout(()=>{if(ownState==="loading"){ownState="slow";liveNote()}},10000);
-  try{cdb.collection("mlogins").onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{const r=d.data();if(r&&BRANCHES[r.branch]&&r.date)(m[r.branch]??={})[r.date]=r.logins||[]});OWNLG=m;if(!$("vStats").classList.contains("hidden"))renderStats()},()=>{})}catch{}
-  ownUnsub=cdb.collection("mreports").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const r=d.data();if(!r||!BRANCHES[r.branch]||!r.date||!r.form)return;(m[r.branch]??={})[r.date]=r});
+  try{cdb.collection("mlogins").onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{const r=d.data();if(isObj(r)&&Object.hasOwn(BRANCHES,r.branch)&&isDay(r.date))(m[r.branch]??={})[r.date]=Array.isArray(r.logins)?r.logins:[]});OWNLG=m;if(!$("vStats").classList.contains("hidden"))renderStats()},()=>{})}catch{}
+  ownUnsub=cdb.collection("mreports").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const r=safeRep(d.data());if(r)(m[r.branch]??={})[r.date]=r});
       OWN=m;if(statAuto)statDay=null;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live";}liveNote();
       if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled],#repBody button[disabled]"))renderStats();
       if(isOwner()&&!$("vTrend").classList.contains("hidden"))renderTrend();
@@ -1590,7 +1598,7 @@ function liveNote(){const n=OWN?Object.values(OWN).reduce((s,o)=>s+Object.keys(o
 /* managers: bring this branch's online reports to this device (another phone, or after clearing) */
 async function cloudPull(){await cdbReady;if(!cdb||!session||isOwner())return;const b=session.branch;
   try{const snap=await cdb.collection("mreports").where("branch","==",b).get();const a=load(b);let n=0;
-    snap.docs.forEach(d=>{const r=d.data();if(!r||!r.date)return;const l=a[r.date];if(!l||(r.submittedAt||"")>(l.submittedAt||"")){a[r.date]={...r,syncedAt:r.submittedAt};n++}});
+    snap.docs.forEach(d=>{const r=safeRep(d.data());if(!r||r.branch!==b)return;const l=a[r.date];if(!l||(r.submittedAt||"")>(l.submittedAt||"")){a[r.date]={...r,syncedAt:r.submittedAt};n++}});
     if(n){save(b,a);if(!$("vToday").classList.contains("hidden")&&cur&&!cur.dirty)openDate(cur.date);if(!$("vHistory").classList.contains("hidden"))renderHistory()}}catch{}}
 async function cloudSyncAll(){await cdbReady;if(!cdb||!session||isOwner())return;const all=reports();let n=0;
   for(const r of Object.values(all)){if(r.demo)continue;if(r.syncedAt===r.submittedAt)continue;if(await cloudPut(r)){r.syncedAt=r.submittedAt;n++}}
