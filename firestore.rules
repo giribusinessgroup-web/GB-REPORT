@@ -32,12 +32,14 @@ service cloud.firestore {
     match /mqr/{id} {
       allow read: if isOwner();
       allow create, update: if signedIn() && ours() && loginId() == 'qrfeed'
-            && request.resource.data.keys().hasOnly(['v','branch','date','visits','guests','short','items','updatedAt'])
+            && request.resource.data.keys().hasOnly(['v','branch','date','visits','guests','adults','kids','short','items','setCurries','menu','updatedAt'])
             && request.resource.data.branch in ['otaru','teine','ishikari','kushiro','batachi','shinhassamu','iwamizawa','surya']
             && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
             && id == request.resource.data.branch + '_' + request.resource.data.date
             && request.resource.data.visits is int && request.resource.data.guests is int
-            && request.resource.data.items is list && request.resource.data.items.size() <= 300;
+            && request.resource.data.items is list && request.resource.data.items.size() <= 300
+            && request.resource.data.get('setCurries', []) is list && request.resource.data.get('setCurries', []).size() <= 300
+            && request.resource.data.get('menu', []) is list && request.resource.data.get('menu', []).size() <= 300;
       allow delete: if isOwner();
     }
     match /{document=**} { allow read, write: if false; }

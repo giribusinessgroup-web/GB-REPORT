@@ -1211,10 +1211,14 @@ $("statBody").addEventListener("click",e=>{if(e.target.closest("#pdfBtn"))makeMo
    Growth compares only days that are reported in BOTH periods, so a missing report never looks like a fall. */
 let trMode="week",trOff=0,trWho="T",trCamp=null,trCharts=[],trView="ov";
 // QR orders (user 2026-12-26: "Automatic every day"): the QR app writes one summary per branch and day to Firestore mqr/{branch}_{date}; only the owner login can read it.
-// Doc: {v:1,branch,date,visits,guests,short,items:[{n:name,g:group,q:quantity,y:yen}],updatedAt}. Groups: Curry, Set, Soup curry, Side, Drink, Naan upgrade, Other.
+// Doc: {v:1,branch,date,visits,guests,adults?,kids?,short,items:[{n:name,g:group,q:quantity,y:yen}],setCurries?:[{n,q}] curries chosen inside sets,menu?:[{n,g}] everything on sale at the branch that day,updatedAt}. Groups: Curry, Set, Soup curry, Side, Drink, Naan upgrade, Other.
 let trQR=null;
-function trQRload(docs){const o={items:{},rows:[],visits:[]};for(const d of docs){const r=d.data();if(!r||!BRANCHES[r.branch]||!r.date||!Array.isArray(r.items))continue;if(r.sample)o.sample=true;
-    o.visits.push([r.branch,r.date,num(r.visits),num(r.guests)]);for(const x of r.items)if(x&&x.n){const n=String(x.n);o.items[n]={g:String(x.g||"Other")};o.rows.push([r.branch,r.date,n,num(x.q),num(x.y)])}}
+function trQRload(docs){const o={items:{},rows:[],visits:[],setc:[],menu:{}},nm=x=>String(x.n).replace(/ \(with meal\)$/,""),last={};for(const d of docs){const r=d.data();if(!r||!BRANCHES[r.branch]||!r.date||!Array.isArray(r.items))continue;if(r.sample)o.sample=true;
+    o.visits.push([r.branch,r.date,num(r.visits),num(r.guests),num(r.kids)]);
+    for(const x of r.setCurries||[])if(x&&x.n)o.setc.push([r.branch,r.date,nm(x),num(x.q)]);
+    if(Array.isArray(r.menu)&&r.menu.length&&r.date>=(last[r.branch]||"")){last[r.branch]=r.date;o.menu[r.branch]=r.menu.filter(x=>x&&x.n).map(x=>[nm(x),String(x.g||"Other")])}
+    for(const x of r.items)if(x&&x.n){const n=nm(x);o.items[n]={g:String(x.g||"Other")};o.rows.push([r.branch,r.date,n,num(x.q),num(x.y)])}}
+  for(const b in o.menu)for(const [n,g] of o.menu[b])o.items[n]??={g};
   trQR=o.visits.length?o:null;if(!$("vTrend").classList.contains("hidden"))renderTrend()}
 const tCard=(title,aside,body)=>`<section class="tc"><header><h3>${title}</h3>${aside?`<span>${aside}</span>`:""}</header>${body}</section>`;
 const trList=()=>GROUPS[trWho]?GROUPS[trWho].list:[trWho];
@@ -1289,14 +1293,14 @@ function trQRsum(L,days){const D=new Set(days),B=new Set(L),I={},V={};let guests
 const TRADD=[["Drink","Drinks","Ask \"Would you like a lassi?\" right after the curry is chosen."],["Side","Side dishes","Offer MOMO to share when two or more adults order."],["Naan upgrade","Naan upgrades","Show a cheese naan photo next to plain naan."]];
 function trMenu(L,days,prev,lab){
   if(!trQR)return tCard("Menu","",`<div class="tnote">The daily QR summary is not connected yet.</div>`);
-  const sold={};for(const [b,,i] of trQR.rows)(sold[i]??=new Set()).add(b); // a branch that never sold an item is taken as not offering it
+  const sold={};for(const [b,,i] of trQR.rows)if(!trQR.menu[b])(sold[i]??=new Set()).add(b);for(const b in trQR.menu)for(const [i] of trQR.menu[b])(sold[i]??=new Set()).add(b); // where each item is on sale: the branch's menu list, else what it has ever sold
   const LQ=L.filter(b=>trQR.visits.some(v=>v[0]===b)),none=L.filter(b=>!LQ.includes(b)).map(b=>SHORT[b]);
   if(!LQ.length)return tCard("Menu","",`<div class="tnote">No QR orders at ${none.map(esc).join(", ")}.</div>`);
   const N=trQRsum(LQ,days),pd=days.map(prev).filter(Boolean),P0=trQRsum(LQ,pd),cmpB=LQ.filter(b=>N.V[b]&&P0.V[b]&&P0.V[b].n>=pd.length*.6&&N.V[b].n>=days.length*.6),Nc=trQRsum(cmpB,days),P=trQRsum(cmpB,pd);
   if(!N.guests)return tCard("Menu","",`<div class="tnote">No QR orders in this period.</div>`);
   // rate per 100 guests at the branches that offer the item, so a branch without soup curry does not pull it down
   const rate=(S,i)=>{const g=[...(sold[i]||[])].reduce((s,b)=>s+(S.V[b]?S.V[b].g:0),0);return g?((S.I[i]||{q:0}).q)/g*100:null},ch=i=>{const a=rate(Nc,i),b=rate(P,i);return b&&(P.I[i]||{q:0}).q>=5?(a/b-1)*100:null};
-  const names=Object.keys(trQR.items).filter(i=>trQR.items[i].g!=="Naan upgrade"&&LQ.some(b=>sold[i]&&sold[i].has(b))).map(i=>({i,q:(N.I[i]||{q:0}).q,y:(N.I[i]||{y:0}).y,r:rate(N,i)||0,c:ch(i)}));
+  const names=Object.keys(trQR.items).filter(i=>!["Naan upgrade","Other"].includes(trQR.items[i].g)&&LQ.some(b=>sold[i]&&sold[i].has(b))).map(i=>({i,q:(N.I[i]||{q:0}).q,y:(N.I[i]||{y:0}).y,r:(rate(N,i)||0)+(N.guests?trQR.setc.reduce((s,[b,d,n,q])=>s+(n===i&&LQ.includes(b)&&days.includes(d)?q:0),0)/N.guests*100:0),c:ch(i)})); // r counts set picks too, so a curry loved in sets is not called a worst seller
   const best=[...names].sort((a,b)=>b.q-a.q).slice(0,5),worst=names.filter(x=>!best.includes(x)).sort((a,b)=>a.r-b.r).slice(0,5),mx=best[0]?best[0].q:1;
   const row=(x,k,w)=>`<div class="ti"><i>${k+1}</i><div><b>${esc(x.i)}</b><small>${x.q.toLocaleString("en-US")} sold · ${yen(x.y)}</small>${w?"":`<u><s style="width:${(x.q/mx*100).toFixed(0)}%"></s></u>`}</div>${grw(x.c)}</div>`;
   let h=trQR.sample?`<div class="demo">Made-up menu data, to show how this page will look. Real figures start when the daily QR summary is connected.</div>`:"";
@@ -1310,7 +1314,10 @@ function trMenu(L,days,prev,lab){
   ids.sort((a,b)=>b[0]-a[0]);
   h+=tCard("Ways to raise spend per person","30 days",ids.map(([v,l,t,how,low])=>`<div class="tid"><div><b>${l}</b><span>+${yen(Math.round(v/100)*100)}</span></div><p>${t}</p><p class="do">${how}</p>${low.length>1?`<small>${low.map(x=>`${esc(SHORT[x.b])} +${yen(Math.round(x.add/100)*100)}`).join(" · ")}</small>`:""}</div>`).join("")+(ids.length?`<div class="tnote">Extra sales, not profit, if the weak branches reach the average of all QR branches.</div>`:`<div class="tnote">✓ Drinks, side dishes and naan upgrades are all near or above the average.</div>`));
   h+=tCard("Best sellers",lab,best.map((x,k)=>row(x,k)).join("")+(()=>{const f=best.filter(x=>x.c<=-10)[0];return f?`<div class="tnote"><b>${esc(f.i)}</b> is falling. Check its taste, portion and photo.</div>`:`<div class="tnote">Keep these at the top of the QR menu, with a good photo.</div>`})());
-  h+=tCard("Worst sellers",lab,worst.map((x,k)=>row(x,k,1)).join("")+`<div class="tnote">${(()=>{const u=worst.filter(x=>x.c>=15)[0];return u?`<b>${esc(u.i)}</b> is rising, so give it more time. For the others, `:""})()}try a new photo and name for 2 weeks. If sales stay low, take the item off the menu.</div>`);
+  h+=tCard("Worst sellers",lab,worst.map((x,k)=>row(x,k,1)).join("")+`<div class="tnote">${(()=>{const u=worst.filter(x=>x.c>=15)[0];return u?`<b>${esc(u.i)}</b> is rising, so give it more time. For the others, try`:"Try"})()} a new photo and name for 2 weeks. If sales stay low, take the item off the menu.</div>`);
+  {const D=new Set(days),B=new Set(LQ),C={};for(const [b,d,n,q] of trQR.setc)if(B.has(b)&&D.has(d))(C[n]??=[0,0])[1]+=q;
+    if(Object.keys(C).length){for(const x of names)if(["Curry","Soup curry"].includes(trQR.items[x.i].g)&&x.q)(C[x.i]??=[0,0])[0]+=x.q;const T=Object.entries(C).sort((a,b)=>b[1][0]+b[1][1]-a[1][0]-a[1][1]).slice(0,7);
+      h+=tCard("Most chosen curries","alone + inside sets",`<table class="t tt3"><thead><tr><th></th><th>Alone</th><th>In sets</th><th>Total</th></tr></thead><tbody>`+T.map(([n,[a,s]])=>`<tr><td>${esc(n)}</td><td>${a}</td><td>${s}</td><td><b>${a+s}</b></td></tr>`).join("")+`</tbody></table>`)}}
   if(LQ.length>1){const T=LQ.filter(b=>N.V[b]).map(b=>[b,...TRADD.map(([g])=>(N.V[b].G[g]||{q:0}).q/N.V[b].g*100)]);
     h+=tCard("Extras per 100 guests","by branch",`<table class="t tt3"><thead><tr><th></th><th>Drinks</th><th>Sides</th><th>Naan</th></tr></thead><tbody>`+T.map(r=>`<tr><td>${esc(SHORT[r[0]])}</td>`+[1,2,3].map(k=>{const c=T.map(x=>x[k]),hi=Math.max(...c),lo=Math.min(...c);return `<td><b class="${r[k]===hi?"hi":r[k]===lo?"lo":""}">${r[k].toFixed(0)}</b></td>`}).join("")+`</tr>`).join("")+`</tbody></table><div class="tnote">Green is the best branch, red is the lowest.</div>`)}
   if(none.length)h+=`<p class="hint">No QR orders at ${none.map(esc).join(", ")}.</p>`;
