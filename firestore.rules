@@ -70,6 +70,19 @@ service cloud.firestore {
             && request.resource.data.get('menu', []) is list && request.resource.data.get('menu', []).size() <= 300;
       allow delete: if isOwner();
     }
+    // owner pages from the QR app (user, 2026-12-26): advice, events and reviews in one document, guest habits and speed in the other.
+    // Written by the QR app's own login, read by owner only. The content travels as one JSON text.
+    match /mowner/{id} {
+      allow read: if isOwner();
+      allow create, update: if signedIn() && ours() && loginId() == 'qrfeed'
+            && id in ['advice', 'stats']
+            && request.resource.data.keys().hasOnly(['v', 'at', 'json'])
+            && request.resource.data.keys().hasAll(['v', 'at', 'json'])
+            && request.resource.data.v is int
+            && request.resource.data.at is string && request.resource.data.at.size() <= 40
+            && request.resource.data.json is string && request.resource.data.json.size() <= 200000;
+      allow delete: if isOwner();
+    }
     // shakai hoken staff details (user, 2026-12-24): a store iPad can only send a new form.
     // Only the owner can read, complete or delete one.
     match /staffforms/{id} {

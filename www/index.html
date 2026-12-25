@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-W1kxfHKEg7Qa2dAPYV7Sou/OBKvlAsgUx4hGWxiLe60=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HW7KUW0vk7V3IMAMz3H8eZlBgCg/87gUbLWYM7rPh/I=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -297,7 +297,10 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .gr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.gr.up{color:var(--ok)}.gr.dn{color:var(--bad)}.gr.na{color:var(--muted);font-weight:500}
 details.exb>summary.tsum{display:grid;grid-template-columns:1fr auto auto;column-gap:10px}.tsum>b small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}.tsum .gr{font-size:15px}
 table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}table.t.tt3 .hi{color:var(--ok)}table.t.tt3 .lo{color:var(--bad)}
-#trNav{display:flex;gap:4px;margin:0 16px 14px;border-bottom:1px solid var(--line)}#trNav button{flex:1;min-height:44px;border:none;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}#trNav button.on{color:var(--ink);border-bottom-color:var(--brand)}
+#trNav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 16px 14px}#trNav button{min-height:44px;padding:0 2px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}#trNav button.on{background:var(--brand);border-color:var(--brand);color:#fff}@media(min-width:760px){#trNav{grid-template-columns:repeat(8,1fr)}}
+.tlead{margin:0;padding:0 16px 14px;font-size:15px;line-height:1.5;color:var(--ink)}.tdo{display:flex;align-items:flex-start;gap:10px;padding:11px 16px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}.tdo span{flex:1;min-width:0}
+.tev{padding:13px 16px;border-top:1px solid var(--line)}.tev small{display:block;font-size:13px;color:var(--muted)}.tev small b{color:var(--brand)}.tev h4{margin:3px 0 4px;font-size:15.5px;line-height:1.35}.tev p{margin:0 0 4px;font-size:14px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}.tev p.do{color:var(--ink);font-weight:600}.tev a,.tlk{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--brand)}
+.thr{display:flex;align-items:flex-end;gap:5px;height:150px;padding:4px 16px 12px}.thr div{flex:1;min-width:0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}.thr i{display:block;border-radius:4px 4px 0 0;background:#C9C2B8}.thr i.x{background:var(--brand)}
 .tk{display:grid;grid-template-columns:repeat(3,1fr);margin:0 16px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 0}.tk>div{padding:0 12px;min-width:0}.tk>div+div{border-left:1px solid var(--line)}.tk small{display:block;font-size:12px;color:var(--muted)}.tk b{display:block;font-size:20px;letter-spacing:-.4px;font-variant-numeric:tabular-nums;margin:3px 0 2px}.tk .gr{font-size:13px}
 .tc{margin:0 16px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.tc>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 16px 10px}.tc h3{margin:0;font-size:17px;font-weight:700;letter-spacing:-.2px}.tc>header span{font-size:13px;color:var(--muted);white-space:nowrap}
 .tr{border-top:1px solid var(--line)}.tr summary{display:flex;align-items:flex-start;gap:10px;padding:12px 14px 12px 16px;list-style:none;cursor:pointer}.tr summary::-webkit-details-marker{display:none}.tr summary>span{flex:1;min-width:0}.tr summary b{display:block;font-size:15px;line-height:1.35}.tr summary small{display:block;font-size:13.5px;line-height:1.4;color:var(--ink2);margin-top:2px}.tr em{font-style:normal;font-size:20px;line-height:1;color:var(--muted);transition:transform .2s}.tr[open] em{transform:rotate(90deg)}
@@ -519,10 +522,10 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
   <!-- CUSTOMER TREND (owner only) -->
   <div class="view hidden" id="vTrend">
     <div class="h1">Customer Trend</div><div class="sub">Owner only · daily reports and QR orders</div>
+    <div id="trNav"><button class="on" data-v="ov">Overview</button><button data-v="br">Branches</button><button data-v="mn">Menu</button><button data-v="cp">Campaign</button><button data-v="gu">Guests</button><button data-v="sp">Speed</button><button data-v="ev">Events</button><button data-v="rv">Reviews</button></div>
     <div class="seg" id="trSeg"><button class="on" data-m="day">Daily</button><button data-m="week">Weekly</button><button data-m="month">Monthly</button></div>
     <div class="datebar"><label class="d"><svg class="ic" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><select id="trWho" aria-label="Branches"></select></label></div>
-    <div class="tstep"><button id="trPrev" aria-label="Earlier">‹</button><div><b id="trLab"></b><small id="trCmp"></small></div><button id="trNext" aria-label="Later">›</button></div>
-    <div id="trNav"><button class="on" data-v="ov">Overview</button><button data-v="br">Branches</button><button data-v="mn">Menu</button><button data-v="cp">Campaign</button></div>
+    <div class="tstep" id="trStep"><button id="trPrev" aria-label="Earlier">‹</button><div><b id="trLab"></b><small id="trCmp"></small></div><button id="trNext" aria-label="Later">›</button></div>
     <div id="trBody"></div>
   </div>
 
@@ -1223,9 +1226,14 @@ let trMode="day",trOff=0,trWho="T",trCamp=null,trCharts=[],trView="ov";
 let trQR=null;
 /* QR data is read only while the owner is signed in, kept in memory only, and wiped at sign-out (user 2026-12-26: never visible to staff or managers) */
 let trQRat=0,trQRst="off";
-async function trQRget(){if(!isOwner()||!window.GB||!GB.readPrivate||Date.now()-trQRat<6e5)return;trQRat=Date.now();if(trQRst!=="on")trQRst="loading";
+/* The owner's advice, events, reviews and guest habits (user 2026-12-26: "ADD THIS OWNER PART IN GB REPORT OWNERS SECTION"). The QR app's server writes mowner/advice and mowner/stats each morning as {v:1,at,json}; same privacy as the QR orders: memory only, owner only, wiped at sign-out. */
+let trOwn={},trOwnSt="off";
+async function trOwnGet(){trOwnSt=trOwnSt==="on"?"on":"loading";let st="on";
+  try{const o={};for(const d of await GB.readPrivate("mowner")){let j;try{j=JSON.parse(d.json)}catch{continue}if(isObj(j))o[isObj(j.br)?"stats":"advice"]=j}if(!isOwner())return;trOwn=o}catch(e){if(!isOwner())return;st=e&&e.code==="permission-denied"?"off":"err";trQRat=0}
+  trOwnSt=st;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}
+async function trQRget(){if(!isOwner()||!window.GB||!GB.readPrivate||Date.now()-trQRat<6e5)return;trQRat=Date.now();trOwnGet();if(trQRst!=="on")trQRst="loading";
   try{const d=await GB.readPrivate("mqr");if(!isOwner())return;trQRst="on";trQRload(d)}catch(e){if(!isOwner())return;trQRst=e&&e.code==="permission-denied"?"off":"err";trQRat=0;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}}
-function trWipe(){trQR=null;trQRat=0;trQRst="off";trMsg={};trCamp=null;trMode="day";trOff=0;trWho="T";trView="ov";trCharts.forEach(c=>c.destroy());trCharts=[];$("trBody").innerHTML="";$("trLab").textContent="";$("trCmp").textContent=""}
+function trWipe(){trQR=null;trOwn={};trOwnSt="off";trQRat=0;trQRst="off";trMsg={};trCamp=null;trMode="day";trOff=0;trWho="T";trView="ov";trCharts.forEach(c=>c.destroy());trCharts=[];$("trBody").innerHTML="";$("trLab").textContent="";$("trCmp").textContent=""}
 const trNoQR=()=>trQRst==="loading"?"Loading QR orders…":trQRst==="err"?"QR orders could not be loaded. Open this tab again to retry.":trQRst==="on"?"No QR orders have arrived yet.":"The daily QR summary is not connected yet.";
 function trQRload(docs){const o={items:{},rows:[],visits:[],setc:[],menu:{}},nm=x=>String(x.n).replace(/ \(with meal\)$/,""),last={};for(const d of docs){const r=d;if(!r||!BRANCHES[r.branch]||!r.date||!Array.isArray(r.items))continue;if(r.sample)o.sample=true;
     o.visits.push([r.branch,r.date,num(r.visits),num(r.guests),num(r.kids)]);
@@ -1332,7 +1340,53 @@ function trQRsum(L,days){const D=new Set(days),B=new Set(L),I={},V={};let guests
   for(const [b,d,i,q,y] of trQR.rows)if(B.has(b)&&D.has(d)&&V[b]){const o=I[i]??={q:0,y:0,b:{}};o.q+=q;o.y+=y;o.b[b]=(o.b[b]||0)+q;yenT+=y;const g=(trQR.items[i]||{}).g,G=V[b].G[g]??={q:0,y:0};G.q+=q;G.y+=y}
   return{I,V,guests,yen:yenT}}
 const TRADD=[["Drink","Drinks","Ask \"Would you like a lassi?\" right after the curry is chosen."],["Side","Side dishes","Offer MOMO to share when two or more adults order."],["Naan upgrade","Naan upgrades","Show a cheese naan photo next to plain naan."]];
-function trMenu(L,days,prev,lab){
+/* ---- advice, events, reviews, guests, speed: text written outside this app, so every value is checked and escaped ---- */
+const oS=x=>typeof x==="string"||typeof x==="number"?String(x).slice(0,1500):"",oT=x=>esc(oS(x)),oN=x=>typeof x==="number"&&isFinite(x)?x:null,oA=x=>Array.isArray(x)?x:[],oO=x=>isObj(x)?x:{},oL=x=>oA(x).filter(isObj);
+const oSpan=o=>isDay(o.from)&&isDay(o.to)&&o.from<=o.to?spanLab(o.from,o.to):"",pc0=v=>oN(v)===null?"–":Math.round(v)+"%";
+const oLink=x=>/^https:\/\/[^\s"'<>]+$/.test(oS(x.url))?`<a href="${esc(oS(x.url))}" target="_blank" rel="noopener noreferrer">${oT(x.src)||"Open the page"} ›</a>`:"";
+// "Otaru, in the mall" → is it for the chosen branches? Text that names no branch is for everybody.
+const OBR={otaru:/otaru/i,teine:/teine/i,ishikari:/ishikari/i,kushiro:/kushiro/i,batachi:/batachi|iwamizawa, in the city/i,shinhassamu:/hassamu/i,iwamizawa:/^(?!.*batachi).*iwamizawa/i,surya:/surya|zenibako/i};
+function oHit(t){if(trWho==="T")return true;const f=Object.keys(OBR).filter(b=>OBR[b].test(t));return !f.length||f.some(b=>trList().includes(b))}
+const oLv=l=>/^urgent/i.test(l)?["r","Urgent"]:/^good/i.test(l)?["g","Good"]:["a","High"],oRank=x=>({r:0,a:1,g:2})[oLv(oS(x.level))[0]];
+function oAt(){const a=new Date(oS(oO(trOwn.advice).at));return isNaN(a)?null:a}
+const oWhen=a=>a.toLocaleString("en-GB",{timeZone:"Asia/Tokyo",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+// The morning update arrives by 10:45 Japan time, so today's is only late after that
+const oDay=t=>new Date(+t+324e5).toISOString().slice(0,10),oOld=()=>{const a=oAt();return a&&oDay(a)<oDay(Date.now()-387e5)?`<div class="demo">New advice has not arrived. This is from ${oWhen(a)}.</div>`:""};
+const oNone=t=>tCard(t,"",`<div class="tnote">${trOwnSt==="loading"?"Loading…":trOwnSt==="err"?"This could not be loaded. Open this tab again to retry.":trOwnSt==="on"?"Nothing has arrived yet.":"The daily update is not connected yet."}</div>`);
+function oBars(R,f,mark){const v=R.map(r=>oN(r[1])??0),mx=Math.max(...v,.01),hit=mark==="lo"?Math.min(...v):mark==="hi"?mx:NaN;
+  return `<div class="barlist" style="padding:6px 0">`+R.map((r,i)=>`<div class="bl"><div class="top"><span style="color:var(--ink);font-size:14px;margin:0">${r[0]}</span><b>${f(r[1])}</b></div><div class="track"><div style="width:${(Math.max(0,v[i])/mx*100).toFixed(1)}%;background:${v[i]===hit?"#A8232A":"#C9C2B8"}"></div></div></div>`).join("")+`</div>`}
+// Overview: what to do today. The reasons are on Branches, so nothing is written twice.
+function oToday(){const A=trOwn.advice;if(!isObj(A))return "";const T=oL(A.actions).filter(x=>oT(x.do)&&oHit(oS(x.do))).sort((x,y)=>oRank(x)-oRank(y)),a=oAt(),ld=trWho==="T"?oT(A.lead):"";if(!T.length&&!ld)return "";
+  return oOld()+tCard("What to do today",a?oWhen(a):"",(ld?`<p class="tlead">${ld}</p>`:"")+T.map(x=>{const [c,l]=oLv(oS(x.level));return `<div class="tdo"><i class="lv ${c}">${l}</i><span>${oT(x.do)}</span></div>`}).join("")+(oL(A.items).length?`<div class="tnote">The reasons are on the Branches page.</div>`:""))}
+function oItems(){const I=oL(oO(trOwn.advice).items).filter(x=>oT(x.title)&&oHit(oS(x.br))).sort((x,y)=>oRank(x)-oRank(y));if(!I.length)return "";
+  return oOld()+tCard("Advice by branch",I.length+" today",I.map(x=>{const [c,l]=oLv(oS(x.level)),k="ow_"+oS(x.br)+oS(x.title);return `<details class="tr" data-ex="${esc("tr_"+k)}"${EXOPEN.has("tr_"+k)?" open":""}><summary><i class="lv ${c}">${l}</i><span><b>${oT(x.title)}</b><small>${oT(x.br)}</small></span><em>›</em></summary><div class="tm">${oT(x.why)?`<p>${oT(x.why)}</p>`:""}${oT(x.do)?`<p><strong>${oT(x.do)}</strong></p>`:""}${oT(x.gain)?`<p>${oT(x.gain)}</p>`:""}</div></details>`}).join(""))}
+function oEvents(){const A=trOwn.advice;if(!isObj(A))return oNone("Events near your branches");const td=iso(new Date()),E=oL(A.events).filter(x=>isDay(x.from)&&isDay(x.to)&&x.to>=td&&oHit(oS(x.br))).sort((x,y)=>x.from<y.from?-1:1);
+  return oOld()+tCard("Events near your branches",E.length?E.length+" coming":"",E.map(x=>`<div class="tev"><small><b>${x.from<=td&&!x.label?"Now · ":""}${oT(x.label)||spanLab(x.from,x.to)}</b> · ${oT(x.br)}</small><h4>${oT(x.title)}</h4><p>${oT(x.info)}</p>${oT(x.do)?`<p class="do">${oT(x.do)}</p>`:""}${oLink(x)}</div>`).join("")||`<div class="tnote">No event found for this selection.</div>`)+(oT(A.eventsNote)?`<p class="hint">${oT(A.eventsNote)}</p>`:"")}
+function oReviews(){const A=trOwn.advice;if(!isObj(A))return oNone("Reviews");const S=oL(A.scores).filter(x=>oHit(oS(x.br))),R=oL(A.reviews).filter(x=>oHit(oS(x.br)));
+  return oOld()+tCard("Tabelog scores","out of 5",S.map(x=>`<div class="ti"><div><b>${oT(x.br)}</b><small>${oN(x.n)===null?"":oN(x.n).toLocaleString("en-US")+" reviews"}</small></div><b style="font-size:18px">${oT(x.score)}</b>${oLink({url:x.url,src:"Read"})?oLink({url:x.url,src:"Read"}).replace("<a ",'<a class="tlk" '):""}</div>`).join("")||`<div class="tnote">No score for this selection.</div>`)
+    +tCard("Reviews to act on",R.length?String(R.length):"",R.map(x=>`<div class="tev"><small><b>${oT(x.br)}</b> · ${oT(x.when)}</small><h4>${oT(x.title)}</h4><p>${oT(x.text)}</p>${oT(x.do)?`<p class="do">${oT(x.do)}</p>`:""}${oLink(x)}</div>`).join("")||`<div class="tnote">No new review for this selection.</div>`)+(oT(A.reviewsNote)?`<p class="hint">${oT(A.reviewsNote)}</p>`:"")}
+const oKeys=()=>{const B=oO(oO(trOwn.stats).br);return trList().filter(b=>Object.hasOwn(B,b)&&isObj(B[b]))};
+const oTab=(H,R,f)=>{const best=(k,g)=>{const c=R.map(r=>oN(r[k])).filter(x=>x!==null);return c.length>1?g(...c):NaN};return `<table class="t tt3"><thead><tr>${H.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${R.map(r=>`<tr><td>${esc(SHORT[r[0]])}</td>${r.slice(1).map((v,i)=>`<td><b class="${f.lo&&v===best(i+1,Math.min)?"lo":f.lo&&v===best(i+1,Math.max)?"hi":""}">${f.p(v)}</b></td>`).join("")}</tr>`).join("")}</tbody></table>`};
+const oNoB=(K,S)=>{const n=trList().filter(b=>!K.includes(b)).map(b=>SHORT[b]);return `<p class="hint">Trends from QR orders, ${oSpan(S)}. They cover only guests who order by QR.${n.length?` No QR orders at ${n.map(esc).join(", ")}.`:""}</p>`};
+function oGuests(){const S=trOwn.stats;if(!isObj(S))return oNone("How guests eat");const K=oKeys(),B=S.br;if(!K.length)return oNoB(K,S);
+  const mix=(f,w)=>{const o=[];let t=0;for(const b of K){const n=oN(B[b][w])||0,a=oA(B[b][f]);if(!a.length)continue;t+=n;a.slice(0,12).forEach((v,i)=>o[i]=(o[i]||0)+(oN(v)||0)*n)}return t?o.map(v=>v/t):[]},HR={};
+  for(const b of K)for(const r of oA(B[b].hours))if(Array.isArray(r)&&oN(r[0])!==null&&oN(r[1])!==null)HR[r[0]]=(HR[r[0]]||0)+r[1];
+  const H=Object.entries(HR).map(([a,n])=>[+a,n]).sort((x,y)=>x[0]-y[0]).filter(x=>x[1]),tot=H.reduce((s,x)=>s+x[1],0),mx=Math.max(...H.map(x=>x[1]),0),P=mix("party","visits"),SP=mix("spice","guests"),pk=H.filter(x=>x[1]===mx)[0];
+  let h=tCard("Spend per QR guest","",oTab(["","Lunch","Dinner"],K.map(b=>[b,oN(B[b].lunch),oN(B[b].dinner)]),{lo:1,p:v=>v===null?"–":yen(v)})+(K.length>1?`<div class="tnote">Green is the best branch, red is the lowest.</div>`:""));
+  if(tot)h+=tCard("Busy hours","share of orders",`<div class="thr">${H.map(([a,n])=>`<div>${Math.round(n/tot*100)}%<i class="${n===mx?"x":""}" style="height:${(n/mx*96).toFixed(0)}px"></i>${a}</div>`).join("")}</div><div class="tnote">Busiest from ${pk[0]}:00 to ${pk[0]+1}:00.</div>`);
+  if(P.length)h+=tCard("Guests at one table","share of tables",oBars(P.map((v,i)=>[i?i>3?"5 or more":i+1+" guests":"1 guest",v]),pc0,"hi"));
+  h+=tCard("Table habits","share of tables",oTab(["","One guest","Children","Order again"],K.map(b=>[b,oN(oA(B[b].party)[0]),oN(B[b].kids),oN(B[b].second)]),{p:pc0})+`<div class="tnote">Order again: tables that send a second paid order.</div>`);
+  if(SP.length)h+=tCard("Spice level","share of choices",oBars(SP.map((v,i)=>["Level "+i,v]),pc0,"hi"));
+  h+=tCard("Free refills","per 100 guests",oBars(K.map(b=>[esc(SHORT[b]),oN(B[b].refill)===null?null:B[b].refill*100]),v=>v===null?"–":String(Math.round(v)),""));
+  return h+oNoB(K,S)}
+function oSpeed(){const S=trOwn.stats;if(!isObj(S))return oNone("Speed");const K=oKeys(),B=S.br,P=oO(S.print);if(!K.length)return oNoB(K,S);const mn=v=>oN(v)===null?"–":v.toFixed(1)+" min",by=f=>K.map(b=>[esc(SHORT[b]),oN(B[b][f])]).sort((x,y)=>(y[1]??-1)-(x[1]??-1)),
+    L=oA(P.slow).filter(x=>Array.isArray(x)&&trList().includes(x[1])&&/^\d\d-\d\d \d\d:\d\d$/.test(oS(x[0]))&&oN(x[3])!==null);
+  return tCard("From order to all served","middle time",oBars(by("wait"),mn,K.length>1?"hi":"")+`<div class="tnote">The time comes from the button staff press. A late press looks like slow food.</div>`)
+    +tCard("Can you trust the time?","",oTab(["","Button used","Pressed together","Over 20 min"],K.map(b=>[b,oN(B[b].btn),oN(B[b].together),oN(B[b].over20)]),{p:pc0})+`<div class="tnote">Pressed together: within 15 seconds of another order. A high number means staff press later, all at once.</div>`)
+    +tCard("From scan to first order","",oBars(by("toOrder"),mn,K.length>1?"hi":""))
+    +tCard("Orders late to the kitchen",L.length?String(L.length):"",L.map(x=>`<div class="ti"><div><b>${esc(SHORT[x[1]])}, table ${oT(x[2])}</b><small>${fmtD("2024-"+x[0].slice(0,5))}, ${x[0].slice(6)}</small></div><b style="color:var(--bad)">${x[3]>90?Math.round(x[3]/60)+" min":Math.round(x[3])+" sec"}</b></div>`).join("")+`<div class="tnote">${L.length?"These took over 30 seconds to print.":"✓ Every order printed within 30 seconds."}${oN(P.med)===null?"":` The usual time is ${P.med} seconds.`}</div>`)+oNoB(K,S)}
+const TROWN={gu:oGuests,sp:oSpeed,ev:oEvents,rv:oReviews};
+function trMenu(D,L,days,prev,lab){
   if(!trQR)return tCard("Menu","",`<div class="tnote">${trNoQR()}</div>`);
   const sold={};const inD=new Set(days);for(const [b,d,i] of trQR.rows)if(!trQR.menu[b]||inD.has(d))(sold[i]??=new Set()).add(b);for(const b in trQR.menu)for(const [i] of trQR.menu[b])(sold[i]??=new Set()).add(b); // where each item is on sale: the branch's menu list, else what it has ever sold
   const LQ=L.filter(b=>trQR.visits.some(v=>v[0]===b)),none=L.filter(b=>!LQ.includes(b)).map(b=>SHORT[b]);
@@ -1343,25 +1397,30 @@ function trMenu(L,days,prev,lab){
   const rate=(S,i)=>{const g=[...(sold[i]||[])].reduce((s,b)=>s+(S.V[b]?S.V[b].g:0),0);return g?((S.I[i]||{q:0}).q)/g*100:null},ch=i=>{const a=rate(Nc,i),b=rate(P,i);return b&&(P.I[i]||{q:0}).q>=5?(a/b-1)*100:null};
   const names=Object.keys(trQR.items).filter(i=>!["Naan upgrade","Other"].includes(trQR.items[i].g)&&LQ.some(b=>sold[i]&&sold[i].has(b))).map(i=>({i,q:(N.I[i]||{q:0}).q,y:(N.I[i]||{y:0}).y,r:(rate(N,i)||0)+(N.guests?trQR.setc.reduce((s,[b,d,n,q])=>s+(n===i&&LQ.includes(b)&&days.includes(d)?q:0),0)/N.guests*100:0),c:ch(i)})); // r counts set picks too, so a curry loved in sets is not called a worst seller
   const best=[...names].sort((a,b)=>b.q-a.q).slice(0,5),worst=names.filter(x=>!best.includes(x)).sort((a,b)=>a.r-b.r).slice(0,5),mx=best[0]?best[0].q:1;
-  const row=(x,k,w)=>`<div class="ti"><i>${k+1}</i><div><b>${esc(x.i)}</b><small>${x.q.toLocaleString("en-US")} sold · ${yen(x.y)}</small>${w?"":`<u><s style="width:${(x.q/mx*100).toFixed(0)}%"></s></u>`}</div>${grw(x.c)}</div>`;
+  const row=(x,k,w)=>`<div class="ti"><i>${k+1}</i><div><b>${esc(x.i)}</b><small>${(w?rate(N,x.i)||0:x.q/N.guests*100).toFixed(1)} per 100 QR guests</small>${w?"":`<u><s style="width:${(x.q/mx*100).toFixed(0)}%"></s></u>`}</div>${grw(x.c)}</div>`;
   let h=trQR.sample?`<div class="demo">Made-up menu data, to show how this page will look. Real figures start when the daily QR summary is connected.</div>`:"";
   const sp=N.yen/N.guests,spc=cmpB.length&&P.guests?(Nc.yen/Nc.guests)/(P.yen/P.guests)*100-100:null;
-  h+=`<div class="tk"><div><small>QR orders</small><b>${yen(N.yen)}</b></div><div><small>QR guests</small><b>${N.guests.toLocaleString("en-US")}</b></div><div><small>Per guest</small><b>${yen(sp)}</b>${grw(spc)}</div></div>`;
+  // QR orders are only part of the sales (user 2026-12-26): show them as a trend, never as a sales total
+  let qg=0,rg=0;for(const [b,d,,g] of trQR.visits)if(LQ.includes(b)&&inD.has(d)&&D[b][d]&&guOf(D[b][d])>0){qg+=g;rg+=guOf(D[b][d])}
+  h+=`<div class="demo">Trends only. QR orders are a part of your sales. Real sales are on Overview and Branches.</div><div class="tk"><div><small>Guests using QR</small><b>${rg&&qg<=rg?Math.round(qg/rg*100)+"%":"—"}</b></div><div><small>QR guests</small><b>${N.guests.toLocaleString("en-US")}</b></div><div><small>Per QR guest</small><b>${yen(sp)}</b>${grw(spc)}</div></div>`;
   // ideas: what lifting the weak branches to the average would add in 30 days
   const dy=days.length===1,iw=dy?trSpan(addDays(days[0],-13),days[0]):days,all=trQRsum(GROUPS.T.list,iw),ids=[]; // one day is too little for this, so Daily uses the last 14 days
   for(const [g,l,how] of TRADD){let q=0,y=0,gs=0;for(const b in all.V){const x=all.V[b].G[g]||{q:0,y:0};q+=x.q;y+=x.y;gs+=all.V[b].g}if(!q)continue;const av=q/gs,pr=y/q;
     const low=LQ.filter(b=>all.V[b]).map(b=>{const v=all.V[b],rt=(v.G[g]||{q:0}).q/v.g;return{b,rt,add:Math.max(0,av-rt)*v.g/v.n*30*pr}}).filter(x=>x.rt<av*.9).sort((a,b)=>b.add-a.add);if(!low.length)continue;const w=low.reduce((a,b)=>b.rt<a.rt?b:a);
-    ids.push([low.reduce((s,x)=>s+x.add,0),l,`${esc(SHORT[w.b])} sells ${(w.rt*100).toFixed(0)} per 100 guests. The average is ${(av*100).toFixed(0)}.`,how,low])}
+    ids.push([low.reduce((s,x)=>s+x.add,0),l,`${esc(SHORT[w.b])} sells ${(w.rt*100).toFixed(0)} per 100 guests. The average is ${(av*100).toFixed(0)}.`,how,low,g])}
+  const OA=trOff?{}:oO(trOwn.advice),AD={Drink:oO(OA.drinks),Side:oO(OA.sides),"Naan upgrade":oO(OA.naan)};
+  for(const [g,l] of TRADD)if(oT(AD[g].do)&&!ids.some(x=>x[5]===g))ids.push([0,l,"","",[],g]);
   ids.sort((a,b)=>b[0]-a[0]);
-  h+=tCard("Ways to raise spend per person",dy?"30 days · from last 14 days":"30 days",ids.map(([v,l,t,how,low])=>`<div class="tid"><div><b>${l}</b><span>+${yen(Math.round(v/100)*100)}</span></div><p>${t}</p><p class="do">${how}</p>${low.length>1?`<small>${low.map(x=>`${esc(SHORT[x.b])} +${yen(Math.round(x.add/100)*100)}`).join(" · ")}</small>`:""}</div>`).join("")+(ids.length?`<div class="tnote">Extra sales, not profit, if the weak branches reach the average of all QR branches.</div>`:`<div class="tnote">✓ Drinks, side dishes and naan upgrades are all near or above the average.</div>`));
+  h+=tCard("Ways to raise spend per person",dy?"30 days · from last 14 days":"30 days",ids.map(([v,l,t,how,low,g])=>`<div class="tid"><div><b>${l}</b>${v?`<span>+${yen(Math.round(v/100)*100)}</span>`:""}</div>${t?`<p>${t}</p>`:""}${oT(AD[g].why)?`<p>${oT(AD[g].why)}</p>`:""}<p class="do">${oT(AD[g].do)||how}</p>${oT(AD[g].gain)?`<p>${oT(AD[g].gain)}</p>`:""}${low.length>1?`<small>${low.map(x=>`${esc(SHORT[x.b])} +${yen(Math.round(x.add/100)*100)}`).join(" · ")}</small>`:""}</div>`).join("")+(ids.length?`<div class="tnote">An estimate from QR guests only: extra sales, not profit, if the weak branches reach the average of all QR branches.</div>`:`<div class="tnote">✓ Drinks, side dishes and naan upgrades are all near or above the average.</div>`));
   h+=tCard("Best sellers",lab,best.map((x,k)=>row(x,k)).join("")+(()=>{const f=best.filter(x=>x.c<=-10)[0];return f?`<div class="tnote"><b>${esc(f.i)}</b> is falling. Check its taste, portion and photo.</div>`:`<div class="tnote">Keep these at the top of the QR menu, with a good photo.</div>`})());
   if(!dy)h+=tCard("Worst sellers",lab,worst.map((x,k)=>row(x,k,1)).join("")+`<div class="tnote">${(()=>{const u=worst.filter(x=>x.c>=15)[0];return u?`<b>${esc(u.i)}</b> is rising, so give it more time. For the others, try`:"Try"})()} a new photo and name for 2 weeks. If sales stay low, take the item off the menu.</div>`);
-  {const D=new Set(days),B=new Set(LQ),C={};for(const [b,d,n,q] of trQR.setc)if(B.has(b)&&D.has(d))(C[n]??=[0,0])[1]+=q;
+  {const DS=new Set(days),B=new Set(LQ),C={};for(const [b,d,n,q] of trQR.setc)if(B.has(b)&&DS.has(d))(C[n]??=[0,0])[1]+=q;
     if(Object.keys(C).length){for(const x of names)if(["Curry","Soup curry"].includes(trQR.items[x.i].g)&&x.q)(C[x.i]??=[0,0])[0]+=x.q;const T=Object.entries(C).sort((a,b)=>b[1][0]+b[1][1]-a[1][0]-a[1][1]).slice(0,7);
-      h+=tCard("Most chosen curries","alone + inside sets",`<table class="t tt3"><thead><tr><th></th><th>Alone</th><th>In sets</th><th>Total</th></tr></thead><tbody>`+T.map(([n,[a,s]])=>`<tr><td>${esc(n)}</td><td>${a}</td><td>${s}</td><td><b>${a+s}</b></td></tr>`).join("")+`</tbody></table>`)}}
+      h+=tCard("Most chosen curries","per 100 QR guests",`<table class="t tt3"><thead><tr><th></th><th>Alone</th><th>In sets</th><th>Total</th></tr></thead><tbody>`+T.map(([n,[a,s]])=>`<tr><td>${esc(n)}</td>${[a,s,a+s].map((v,k)=>`<td>${k>1?"<b>":""}${(v/N.guests*100).toFixed(1)}${k>1?"</b>":""}</td>`).join("")}</tr>`).join("")+`</tbody></table>`)}}
+  if(!trOff){const M=oO(oO(trOwn.stats).m),R=oA(M.curryDrink).filter(r=>Array.isArray(r)&&oHit(oS(r[0]))&&oN(r[3])!==null).sort((x,y)=>y[3]-x[3]);
+    if(R.length)h+=tCard("Single curries with a drink",oSpan(M),oBars(R.map(r=>[oT(r[0]),r[3]]),pc0,R.length>1?"lo":""))}
   if(LQ.length>1){const T=LQ.filter(b=>N.V[b]).map(b=>[b,...TRADD.map(([g])=>(N.V[b].G[g]||{q:0}).q/N.V[b].g*100)]);
     h+=tCard("Extras per 100 guests","by branch",`<table class="t tt3"><thead><tr><th></th><th>Drinks</th><th>Sides</th><th>Naan</th></tr></thead><tbody>`+T.map(r=>`<tr><td>${esc(SHORT[r[0]])}</td>`+[1,2,3].map(k=>{const c=T.map(x=>x[k]),hi=Math.max(...c),lo=Math.min(...c);return `<td><b class="${r[k]===hi?"hi":r[k]===lo?"lo":""}">${r[k].toFixed(0)}</b></td>`}).join("")+`</tr>`).join("")+`</tbody></table><div class="tnote">Green is the best branch, red is the lowest.</div>`)}
-  h+=`<p class="hint">QR guests are only the guests who ordered by QR, so the number is lower than the customers in the daily reports.</p>`;
   if(none.length)h+=`<p class="hint">No QR orders at ${none.map(esc).join(", ")}.</p>`;
   return h}
 function trCampaign(D,end){
@@ -1382,18 +1441,19 @@ function trTable(rows,ph,nh){return `<table class="t tt3"><thead><tr><th></th><t
 function renderTrend(kept){
   if(!isOwner()){trWipe();return}if(!kept)trQRget();const dy=trMode==="day";trCharts.forEach(c=>c.destroy());trCharts=[];
   $("trWho").innerHTML=`<option value="T">All 8 branches</option><option value="B">AEON/OBC</option><option value="A">Non AEON</option>`+GROUPS.T.list.map(b=>`<option value="${b}">${esc(BRANCHES[b].name)}</option>`).join("");$("trWho").value=trWho;
-  document.querySelectorAll("#trSeg button").forEach(x=>x.classList.toggle("on",x.dataset.m===trMode));
+  document.querySelectorAll("#trSeg button").forEach(x=>x.classList.toggle("on",x.dataset.m===trMode));document.querySelectorAll("#trNav button").forEach(x=>x.classList.toggle("on",x.dataset.v===trView));
+  const own=TROWN[trView];$("trSeg").classList.toggle("hidden",!!own);$("trStep").classList.toggle("hidden",!!own);if(own){$("trBody").innerHTML=own();return} // these pages have their own dates
   const D=Object.fromEntries(GROUPS.T.list.map(b=>[b,reportsFor(b)])),L=trList(),ref=trRef(D,L),wk=trMode!=="month";
   if(!ref){$("trLab").textContent="No reports yet";$("trCmp").textContent="";$("trPrev").disabled=$("trNext").disabled=true;$("trBody").innerHTML=`<div class="live ${ownState==="off"?"off":"loading"}">${ownState==="off"?"Online reports unavailable.":ownState==="live"?"No reports from this selection yet.":"Loading reports…"}</div>`;return}
   const {days,prev}=trPeriod(ref,trMode,trOff),a=days[0],z=days[days.length-1],first=L.flatMap(b=>Object.keys(D[b])).sort()[0],c=trCalc(D,L,days,prev),pz=prev(z)||monthEnd(prev(a).slice(0,7)),pl=spanLab(prev(a),pz);
   $("trLab").textContent=dy?fmtD(z,{weekday:"short",day:"numeric",month:"short"}):wk?spanLab(a,z):(trOff?fmtM(a.slice(0,7)):spanLab(a,z)+" "+z.slice(0,4));$("trCmp").textContent=c.okS?"compared with "+(dy?"last "+fmtD(prev(z),{weekday:"long"})+", ":"")+pl:"no earlier period to compare yet";
   $("trPrev").disabled=a<=first;$("trNext").disabled=trOff===0;
-  document.querySelectorAll("#trNav button").forEach(x=>x.classList.toggle("on",x.dataset.v===trView));
   const exp=L.length*days.length,V=trView,kpi=(l,v,g)=>`<div><small>${l}</small><b>${v}</b>${g===null?"":grw(g)}</div>`;let h="",canH=false,H=[];
   if(V==="ov"){
   h+=`<div class="tk">${kpi("Customers",c.A.gn?c.A.guests.toLocaleString("en-US"):"—",c.G.guests)}${kpi("Per customer",c.spend?yen(c.spend):"—",c.G.spend)}${kpi("Exact sales",c.A.sales>=1e6?"¥"+(c.A.sales/1e6).toFixed(2)+"M":yen(c.A.sales),c.G.sales)}</div>`;
   const nt=[];if(c.A.n<exp)nt.push(`${exp-c.A.n} report${exp-c.A.n>1?"s are":" is"} missing in this period.`);if(c.A.gn<c.A.n)nt.push(`Customers are missing on ${c.A.n-c.A.gn} report${c.A.n-c.A.gn>1?"s":""}.`);if(c.okS&&!c.full)nt.push("Growth uses only days reported in both periods.");
   if(nt.length)h+=`<div class="demo">${nt.join(" ")}</div>`;
+  if(dy&&!trOff)h+=oToday();
   const ck=trChecks(D,L,days,prev);if(dy)h+=trDaily(D,L,z);
   if(!dy||ck.length)h+=tCard("Check first",(n=>n?n+" to check":"")(ck.filter(x=>x[2]!=="g").length),ck.length?ck.map(([,,k,t,p,d],i)=>trRow("ck"+i+t,k,t,d||p,`<p>${p}</p>`)).join(""):`<div class="tnote ok">✓ Nothing unusual in this period.</div>`);
   }
@@ -1405,6 +1465,7 @@ function renderTrend(kept){
     const body=k.okS?trTable(cu.concat(rows),pl,spanLab(a,z)):rows.map(r=>line(r[0],yen(r[2]))).join("");
     if(L.length===1)return body;
     return `<details class="exb" data-ex="tr_${b}"${EXOPEN.has("tr_"+b)?" open":""}><summary class="exh tsum"><b>${esc(SHORT[b])}<small>${yen(k.A.sales)}${k.A.gn?`<br>${k.A.guests.toLocaleString("en-US")} customers · ${yen(k.spend)} each`:""}</small></b>${grw(k.G.sales)}<i class="chev">›</i></summary>${body}</details>`}).join("")+(L.length>1?`<div class="tnote">Tap a branch to see lunch, dinner, eat-in, takeout and delivery.</div>`:""));
+  if(!trOff)h+=oItems();
   h+=trEntryCard(D,L,z);
   }
   if(V==="ov"){
@@ -1418,7 +1479,7 @@ function renderTrend(kept){
   if(!dy&&W.every(x=>x[1])){const mx=Math.max(...W.map(x=>x[1])),mn=Math.min(...W.map(x=>x[1])),DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],q=W.find(x=>x[1]===mn)[0];
     h+=tCard("Customers by weekday",wk?"last 4 weeks":"average",`<div class="barlist" style="padding:6px 0">`+W.map(([w,v])=>`<div class="bl"><div class="top"><span style="color:var(--ink);font-size:14px;margin:0">${DN[w]}</span><b>${Math.round(v).toLocaleString("en-US")}</b></div><div class="track"><div style="width:${(v/mx*100).toFixed(1)}%;background:${v===mn?"#A8232A":"#C9C2B8"}"></div></div></div>`).join("")+`</div><div class="tnote">${DN[q]} is the quietest day: the best day to test a campaign.</div>`)}
   }
-  if(V==="mn")h+=trMenu(L,days,prev,spanLab(a,z));
+  if(V==="mn")h+=trMenu(D,L,days,prev,spanLab(a,z));
   if(V==="cp"){
   h+=tCard("Did the campaign work?","",trCampaign(D,z));
   if(c.A.gn){const pd=L.reduce((s,b)=>{const k=trCalc(D,[b],days,()=>null).A;return s+(k.gn?k.guests/k.gn:0)},0);
