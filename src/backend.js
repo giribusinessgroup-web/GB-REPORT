@@ -2,8 +2,9 @@
 // Login IDs (otaru, teine, ..., owner) become emails at LOGIN_DOMAIN, so nobody needs a real email address.
 import { initializeApp, deleteApp } from "firebase/app";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, setPersistence, browserLocalPersistence } from "firebase/auth";
-import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, onSnapshot } from "firebase/firestore";
+import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, onSnapshot, terminate, clearIndexedDbPersistence } from "firebase/firestore";
 import { firebaseConfig, LOGIN_DOMAIN } from "./firebase-config.js";
+import { listPrivate } from "./private-read.js";
 
 const configured = !!(firebaseConfig && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("REPLACE"));
 let app, auth, fs;
@@ -39,7 +40,21 @@ window.GB = {
   configured, db, LOGIN_DOMAIN,
   onAuth(cb) { if (!configured) { cb(null); return; } onAuthStateChanged(auth, u => cb(u ? { uid: u.uid, id: idOf(u.email) } : null)); },
   signIn: (id, pw) => signInWithEmailAndPassword(auth, emailFor(id), pw),
-  signOut: () => signOut(auth),
+  // The owner's session keeps a copy of ALL branches' reports in this browser. Sign-out deletes it, so the next person on a
+  // shared iPad cannot find it, then reloads the page (Firestore cannot be used again after terminate).
+  // Managers lose nothing: their unsent reports are kept in localStorage and sent again.
+  async signOut() {
+    const own = auth.currentUser && idOf(auth.currentUser.email) === "owner";
+    await signOut(auth);
+    if (!own) return;
+    try { await terminate(fs); await clearIndexedDbPersistence(fs); } catch (e) { console.warn("cache not cleared", e && e.code); }
+    location.reload();
+  },
+  // Owner-only data, read from the server into memory only. Firestore rules refuse everyone but the owner.
+  async readPrivate(name) {
+    if (!auth.currentUser) throw { code: "permission-denied" };
+    return listPrivate(`https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`, name, await auth.currentUser.getIdToken());
+  },
   // Owner creates a branch login on a second app instance, so the owner stays signed in.
   async createLogin(id, pw) {
     const tmp = initializeApp(firebaseConfig, "add-" + Date.now());

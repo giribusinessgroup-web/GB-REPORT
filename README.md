@@ -9,9 +9,9 @@ Daily sales report (営業日報) for Giri Business Group branches. Installs on 
 - Business year runs 1 November to 31 October.
 
 ## Staff shakai hoken form (`staff.html`)
-- Opened from the "Manager notices" bar in DIYO Order Manager: https://giribusinessgroup-web.github.io/GB-REPORT/staff.html
-- The manager signs in once with the branch login; staff then fill in the form and send it. The store iPad cannot read any form back (see `staffforms` in `firestore.rules`).
-- The owner signs in on the same page to read the forms, add the company details, print and delete.
+- The owner signs in at https://giribusinessgroup-web.github.io/GB-REPORT/staff.html (also linked in Account), makes a staff link and sends it to staff. Each person fills in only their own details on their phone, with no login. "Stop link" closes it.
+- A store iPad can use the same page after signing in once with the branch login.
+- Only the owner can read, complete, print or delete a form (see `staffforms` and `staffinvites` in `firestore.rules`).
 - Do not collect My Number here.
 
 ## One-time setup (free: GitHub Pages + Firebase Spark, no card)
