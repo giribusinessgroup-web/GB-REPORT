@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ES/W4NySRMHriAgc5jvNEk4TiDa9GAw/ZuuwE8dtZTs=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pN0fOOYJZNWv9aVEo5QDwyYDznHm94dIs7/lk4kfweo=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -297,7 +297,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .gr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.gr.up{color:var(--ok)}.gr.dn{color:var(--bad)}.gr.na{color:var(--muted);font-weight:500}
 details.exb>summary.tsum{display:grid;grid-template-columns:1fr auto auto;column-gap:10px}.tsum>b small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}.tsum .gr{font-size:15px}
 table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}table.t.tt3 .hi{color:var(--ok)}table.t.tt3 .lo{color:var(--bad)}
-#trNav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 16px 14px}#trNav button{min-height:44px;padding:0 2px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}#trNav button.on{background:var(--brand);border-color:var(--brand);color:#fff}@media(min-width:760px){#trNav{grid-template-columns:repeat(8,1fr)}}
+#trNav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 16px 14px}#trNav button{min-height:44px;padding:0 2px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}#trNav button.on{background:var(--brand);border-color:var(--brand);color:#fff}#trNav [data-v=no]{grid-column:span 2}@media(min-width:760px){#trNav{grid-template-columns:repeat(10,1fr)}}
 .tlead{margin:0;padding:0 16px 14px;font-size:15px;line-height:1.5;color:var(--ink)}.tdo{display:flex;align-items:flex-start;gap:10px;padding:11px 16px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}.tdo span{flex:1;min-width:0}
 .tev{padding:13px 16px;border-top:1px solid var(--line)}.tev small{display:block;font-size:13px;color:var(--muted)}.tev small b{color:var(--brand)}.tev h4{margin:3px 0 4px;font-size:15.5px;line-height:1.35}.tev p{margin:0 0 4px;font-size:14px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}.tev p.do{color:var(--ink);font-weight:600}.tev a,.tlk{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--brand)}
 .thr{display:flex;align-items:flex-end;gap:5px;height:150px;padding:4px 16px 12px}.thr div{flex:1;min-width:0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}.thr i{display:block;border-radius:4px 4px 0 0;background:#C9C2B8}.thr i.x{background:var(--brand)}
@@ -334,7 +334,9 @@ table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}ta
 .wbig{display:flex;align-items:center;gap:14px;padding:14px 16px}.wbig>b{font-size:34px;color:var(--brand)}.wbig span{font-size:15px;line-height:1.35}.wbig small{display:block;color:var(--muted);font-size:13px}.wtr,.wev{display:flex;gap:12px;padding:14px 16px}.wtr .wph{width:64px;height:64px}
 .wday{flex:none;align-self:flex-start;width:56px;border:1px solid var(--line);border-radius:9px;overflow:hidden;text-align:center;font-size:13px;font-weight:700}.wday span{display:block;background:var(--brand);color:#fff}.wday b{display:block;font-size:23px;line-height:1.4}
 .wst2{color:#A86F08;font-size:17px;font-weight:700}.wst2 i{font-style:normal;color:#DDD5CB}.wsc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 16px 14px}.wsc>*{display:block;min-width:0;overflow-wrap:anywhere;padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center;font-size:13.5px;color:var(--ink);text-decoration:none}.wsc b{display:block;font-size:23px;color:var(--brand)}.wsc small{color:var(--muted)}
-@media(max-width:374px){.wv{grid-template-columns:92px minmax(0,1fr) auto}}
+/* Notice Response: branch | notice | status */
+.wnr{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;gap:10px;align-items:start;padding:12px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.wnr.hd{border-top:0;padding-bottom:8px;font-size:12.5px;font-weight:600;color:var(--muted)}.wnr>b{overflow-wrap:anywhere}.wnr p{margin:0;overflow-wrap:anywhere;white-space:pre-line}.wnr small{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}.wnr .rp{margin-top:7px;padding:7px 10px;border-radius:8px;background:var(--fill);color:var(--ink2);font-size:14px}.wnr .st{text-align:center}.wnr .st i{display:block;padding:4px 2px;border-radius:6px;font-style:normal;font-size:13px;font-weight:700}.wnr h4{margin:0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.wnr p.sg,.wnr p.ms{margin-top:6px;font-size:13.5px;color:var(--ok)}.wnr p.ms{color:var(--bad)}.wnr .owd p{margin:0 0 8px;color:var(--ink2)}.wnr .n i{background:var(--fill);color:var(--ink2)}.wnr .r i{background:var(--bad-soft);color:var(--bad)}.wnr .a i{background:var(--warn-soft);color:var(--warn)}.wnr .g i{background:var(--ok-soft);color:var(--ok)}
+@media(max-width:374px){.wnr{grid-template-columns:84px minmax(0,1fr) 84px;gap:8px}.wnr>b{font-size:13.5px}.wv{grid-template-columns:92px minmax(0,1fr) auto}}
 #vTrend .tk{grid-template-columns:1.35fr 1fr 1fr}@media(max-width:400px){#vTrend .tk b{font-size:18px}}.wa h4:first-letter{text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* compact popups so they fit small screens */
@@ -546,7 +548,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
   <!-- CUSTOMER TREND (owner only) -->
   <div class="view hidden" id="vTrend">
     <div class="h1">Owner View</div><div class="sub" id="trUpd">Only you can see this</div>
-    <div id="trNav"><button class="on" data-v="ad">Advice</button><button data-v="gu">Guests</button><button data-v="se">Sellers</button><button data-v="ea">Eating</button><button data-v="sp">Speed</button><button data-v="ev">Events</button><button data-v="rv">Reviews</button><button data-v="mo">More</button></div>
+    <div id="trNav"><button class="on" data-v="ad">Advice</button><button data-v="no">Notice Response</button><button data-v="gu">Guests</button><button data-v="se">Sellers</button><button data-v="ea">Eating</button><button data-v="sp">Speed</button><button data-v="ev">Events</button><button data-v="rv">Reviews</button><button data-v="mo">More</button></div>
     <div class="wch" id="trSub"></div>
     <div class="seg" id="trSeg"><button class="on" data-m="day">Daily</button><button data-m="week">Weekly</button><button data-m="month">Monthly</button></div>
     <div class="datebar" id="trWhoBox"><label class="d"><svg class="ic" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><select id="trWho" aria-label="Branches"></select></label></div>
@@ -1261,12 +1263,13 @@ let trQR=null;
 let trQRat=0,trQRst="off";
 /* The owner's advice, events, reviews and guest habits (user 2026-12-26: "ADD THIS OWNER PART IN GB REPORT OWNERS SECTION"). The QR app's server writes mowner/advice and mowner/stats each morning as {v:1,at,json}; same privacy as the QR orders: memory only, owner only, wiped at sign-out. */
 let trOwn={},trOwnSt="off";
-async function trOwnGet(){trOwnSt=trOwnSt==="on"?"on":"loading";let st="on";
-  try{const o={};for(const d of await GB.readPrivate("mowner")){let j;try{j=JSON.parse(d.json)}catch{continue}if(isObj(j))o[isObj(j.br)?"stats":"advice"]=j}if(!isOwner())return;trOwn=o}catch(e){if(!isOwner())return;st=e&&e.code==="permission-denied"?"off":"err";trQRat=0}
+let trOwnAt=0;
+async function trOwnGet(){trOwnAt=Date.now();trOwnSt=trOwnSt==="on"?"on":"loading";let st="on";
+  try{const o={};for(const d of await GB.readPrivate("mowner")){let j;try{j=JSON.parse(d.json)}catch{continue}if(isObj(j)){if(Array.isArray(j.list))o.notices={list:j.list,at:d.at};else o[isObj(j.br)?"stats":"advice"]=j}}if(!isOwner())return;trOwn=o}catch(e){if(!isOwner())return;st=e&&e.code==="permission-denied"?"off":"err";trQRat=0}
   trOwnSt=st;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}
 async function trQRget(){if(!isOwner()||!window.GB||!GB.readPrivate||Date.now()-trQRat<6e5)return;trQRat=Date.now();trOwnGet();owPhGet();if(trQRst!=="on")trQRst="loading";
   try{const d=await GB.readPrivate("mqr");if(!isOwner())return;trQRst="on";trQRload(d)}catch(e){if(!isOwner())return;trQRst=e&&e.code==="permission-denied"?"off":"err";trQRat=0;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}}
-function trWipe(){trQR=null;trOwn={};trOwnSt="off";trQRat=0;trQRst="off";trMsg={};trCamp=null;trMode="day";trOff=0;trWho="T";trView="ad";trSub="ov";owPer="week";owTyp="family";owCat=owSel=owEat="all";$("trUpd").textContent="Only you can see this";trCharts.forEach(c=>c.destroy());trCharts=[];$("trBody").innerHTML="";$("trLab").textContent="";$("trCmp").textContent=""}
+function trWipe(){trQR=null;trOwn={};trOwnSt="off";trQRat=0;trQRst="off";trMsg={};trCamp=null;trMode="day";trOff=0;trWho="T";trView="ad";trSub="ov";owPer="week";owTyp="family";owCat=owSel=owEat=owNo="all";owNoN=40;$("trUpd").textContent="Only you can see this";trCharts.forEach(c=>c.destroy());trCharts=[];$("trBody").innerHTML="";$("trLab").textContent="";$("trCmp").textContent=""}
 const trNoQR=()=>trQRst==="loading"?"Loading QR orders…":trQRst==="err"?"QR orders could not be loaded. Open this tab again to retry.":trQRst==="on"?"No QR orders have arrived yet.":"The daily QR summary is not connected yet.";
 function trQRload(docs){const o={items:{},rows:[],visits:[],setc:[],menu:{}},nm=x=>String(x.n).replace(/ \(with meal\)$/,""),last={};for(const d of docs){const r=d;if(!r||!BRANCHES[r.branch]||!r.date||!Array.isArray(r.items))continue;if(r.sample)o.sample=true;
     o.visits.push([r.branch,r.date,num(r.visits),num(r.guests),num(r.kids)]);
@@ -1488,7 +1491,22 @@ function owEvents(){const A=trOwn.advice;if(!isObj(A))return oOld()+oNone("Event
 function owReviews(){const A=trOwn.advice;if(!isObj(A))return oOld()+oNone("Reviews");const S=oL(A.scores),R=oL(A.reviews),st=t=>{const n=parseFloat(oS(t));return n>0&&n<=5?`<div class="wst2">${"★".repeat(Math.floor(n))}<i>${"★".repeat(5-Math.floor(n))}</i> ${n.toFixed(1)}</div>`:""},ti=t=>oT(oS(t).replace(/^[\d.]+ out of 5: /,""));
   return oOld()+oH("Needs your attention")+(R.map(x=>`<section class="tc wa"><div><small><b>${oT(x.br)}</b> · ${oT(x.when)}</small>${st(x.title)}<h4>${ti(x.title)}</h4>${oT(x.do)?`<p class="wdo">${oT(x.do)}</p>`:""}${oMore("r"+oS(x.title),"What the guest wrote",`<p>${oT(x.text)}</p>${oLink(x)}`)}</div></section>`).join("")||`<section class="tc"><div class="tnote ok" style="border:0">✓ No review needs you now.</div></section>`)
     +(S.length?oH("Tabelog score")+`<div class="wsc">${S.map(x=>{const u=/^https:\/\/[^\s"'<>]+$/.test(oS(x.url)),t=u?"a":"div";return `<${t}${u?` href="${esc(oS(x.url))}" target="_blank" rel="noopener noreferrer"`:""}>${oT(x.br)}<b>${oT(x.score)}</b><small>${oN(x.n)===null?"":nf(x.n)+" reviews"}</small></${t}>`}).join("")}</div>`:"")+(oT(A.reviewsNote)?`<p class="hint">${oT(A.reviewsNote)}</p>`:"")}
-const TROWN={ad:owAdvice,gu:owGuests,se:owSellers,ea:owEating,sp:owSpeed,ev:owEvents,rv:owReviews};
+/* Notice Response (user 2026-12-26): notices sent to the branch iPads and what each branch answered. The QR app's server writes mowner/notices = {v:1,at,json}, json={list:[one entry per branch and notice]}.
+   It holds staff names, so owner only and memory only like the rest. A notice that was looked at but not answered can't be told apart from an iPad that is off, so nothing here says "seen". */
+let owNo="all",owNoN=40;const noTime=x=>{const t=new Date(oS(x)||NaN);return isNaN(t)?null:t};
+function noRows(){const now=Date.now(),B=GROUPS.T.list,o=[];for(const x of oL(oO(trOwn.notices).list)){const b=oS(x.br);if(!B.includes(b)||x.replacedBy||x.status==="replaced"||!(oS(x.title)||oS(x.titleNe)||oS(x.text)))continue;
+    const end=noTime(x.to),A=oL(x.answers),S=oL(x.signed),M=oA(x.missing).map(oS).filter(Boolean),T=[x.closedAt,...A.map(y=>y.at),...S.map(y=>y.at)].map(noTime).filter(Boolean).sort((p,q)=>q-p)[0]||null;
+    const ST={noreply:["r",end&&end<now?"Ended, no reply":"No reply",0],signing:["a","Not all signed",1],done:["g","Done",2],waiting:["n","Not started",3],hold:["n","Stopped",4]},st=Object.hasOwn(ST,oS(x.status))?ST[oS(x.status)]:null;if(!st)continue;
+    o.push({x,b,A,S,M,T,k:oS(x.status),st,at:noTime(x.from)})}
+  const late=r=>r.k==="waiting"?1:0;return o.sort((p,q)=>late(p)-late(q)||(q.at||0)-(p.at||0)||p.st[2]-q.st[2]||B.indexOf(p.b)-B.indexOf(q.b))}
+function noRow(r){const x=r.x,ti=oT(x.title)||oT(x.titleNe),full=[oS(x.title)&&oT(x.titleNe),oT(x.text)].filter(Boolean),ans=r.A.map(y=>[oA(y.a).map(oT).filter(Boolean).join(", "),oT(y.more)].filter(Boolean).join(". ")||"OK");
+  return `<div class="wnr"><b>${esc(SHORT[r.b])}</b><div>${ti?`<h4>${ti}</h4>`:""}${r.at?`<small>${r.k==="waiting"?"Starts":"Sent"} ${oWhen(r.at)}</small>`:""}${ans.map(a=>`<p class="rp">Reply: ${a}</p>`).join("")}${r.S.length?`<p class="sg">✓ Signed: ${r.S.map(y=>oT(y.n)).filter(Boolean).join(", ")}</p>`:""}${r.M.length&&r.k!=="done"?`<p class="ms">Not signed: ${r.M.map(esc).join(", ")}</p>`:""}${full.length?oMore("no"+oS(x.id)+r.b,"Read notice",full.map(t=>`<p>${t}</p>`).join("")):""}</div><div class="st ${r.st[0]}"><i>${r.st[1]}</i>${r.T?`<small>${oWhen(r.T)}</small>`:""}</div></div>`}
+function owNotices(){if(!isObj(trOwn.notices))return oNone("Notice Response");const R=noRows(),n=k=>R.filter(r=>r.k===k).length,V=R.filter(r=>owNo==="all"||r.k===owNo),up=noTime(trOwn.notices.at);
+  if(!R.length)return tCard("Notice Response","",`<div class="tnote">No notices in the last 30 days.</div>`);
+  return oKpi([["No reply",n("noreply")],["Not all signed",n("signing")],["Done",n("done")]])+oChips("no",[["all","All"],["noreply","No reply"],["signing","Not all signed"],["done","Done"]],owNo)
+    +(V.length?`<section class="tc"><div class="wnr hd"><span>Branch</span><span>Notice</span><span style="text-align:center">Status</span></div>${V.slice(0,owNoN).map(noRow).join("")}</section>`:`<section class="tc"><div class="tnote" style="border:0">No notices with this status.</div></section>`)
+    +(V.length>owNoN?oChips("noN",[["more",`Show older (${V.length-owNoN})`]],""):"")+`<p class="hint">Last 30 days.${up?` Updated ${oWhen(up)}.`:""}</p>`}
+const TROWN={ad:owAdvice,no:owNotices,gu:owGuests,se:owSellers,ea:owEating,sp:owSpeed,ev:owEvents,rv:owReviews};
 function trCampaign(D,end){
   if(!trCamp||!D[trCamp.b]){let best=[trList()[0],end,-1]; // start on the 5 days with the biggest rise in discounts in the last 4 weeks: most likely a real campaign
     for(const k of trList())for(let i=0;i<=23;i++){const t=addDays(end,-i),w=trSpan(addDays(t,-4),t);if(!w.every(x=>D[k][x]&&D[k][addDays(x,-7)]))continue;const v=w.reduce((s,x)=>s+D[k][x].totals.discount-D[k][addDays(x,-7)].totals.discount,0);if(v>best[2])best=[k,t,v]}
@@ -1505,7 +1523,7 @@ function trCampaign(D,end){
   return h}
 function trTable(rows,ph,nh){return `<table class="t tt3"><thead><tr><th></th><th>${ph}</th><th>${nh}</th><th></th></tr></thead><tbody>`+rows.map(([k,p,n,g,cnt])=>{const f=v=>cnt?Math.round(v).toLocaleString("en-US"):yen(v);return `<tr><td>${k}</td><td>${f(p)}</td><td><b>${f(n)}</b></td><td>${g===null?"":grw(g)}</td></tr>`}).join("")+`</tbody></table>`}
 function renderTrend(kept){
-  if(!isOwner()){trWipe();return}if(!kept)trQRget();const dy=trMode==="day";trCharts.forEach(c=>c.destroy());trCharts=[];
+  if(!isOwner()){trWipe();return}if(!kept){trQRget();if(trView==="no"&&trOwnSt!=="loading"&&Date.now()-trOwnAt>6e4)trOwnGet()}const dy=trMode==="day";trCharts.forEach(c=>c.destroy());trCharts=[];
   $("trWho").innerHTML=`<option value="T">All 8 branches</option><option value="B">AEON/OBC</option><option value="A">Non AEON</option>`+GROUPS.T.list.map(b=>`<option value="${b}">${esc(BRANCHES[b].name)}</option>`).join("");$("trWho").value=trWho;
   document.querySelectorAll("#trSeg button").forEach(x=>x.classList.toggle("on",x.dataset.m===trMode));document.querySelectorAll("#trNav button").forEach(x=>x.classList.toggle("on",x.dataset.v===trView));
   const own=TROWN[trView],up=oAt(),sd=oO(trOwn.stats).to;$("trUpd").textContent=up?`Advice ${oWhen(up)}${isDay(sd)?" · QR orders to "+fmtD(sd):""}`:"Only you can see this";
@@ -1559,7 +1577,7 @@ function renderTrend(kept){
 $("trSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){trMode=b.dataset.m;trOff=0;renderTrend()}});
 $("trNav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){trView=b.dataset.v;renderTrend();$("vTrend").scrollTop=0}});
 $("trSub").addEventListener("click",e=>{const b=e.target.closest("button");if(b){trSub=b.dataset.v;renderTrend()}});
-const OWSET={per:v=>owPer=v,typ:v=>owTyp=v,cat:v=>owCat=v,sel:v=>owSel=v,eat:v=>owEat=v};
+const OWSET={no:v=>{owNo=v;owNoN=40},noN:()=>owNoN+=40,per:v=>owPer=v,typ:v=>owTyp=v,cat:v=>owCat=v,sel:v=>owSel=v,eat:v=>owEat=v};
 $("trBody").addEventListener("click",e=>{const b=e.target.closest("[data-ow]");if(!b||!OWSET[b.dataset.ow])return;OWSET[b.dataset.ow](b.dataset.v);const y=$("vTrend").scrollTop;renderTrend(1);$("vTrend").scrollTop=y});
 $("trWho").addEventListener("change",e=>{trWho=e.target.value;trOff=0;trCamp=null;renderTrend()});
 $("trBody").addEventListener("click",e=>{const b=e.target.closest("[data-trmsg]");if(b&&trMsg[b.dataset.trmsg])shareText(trMsg[b.dataset.trmsg])});

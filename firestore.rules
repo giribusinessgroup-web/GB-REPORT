@@ -81,6 +81,14 @@ service cloud.firestore {
             && request.resource.data.v is int
             && request.resource.data.at is string && request.resource.data.at.size() <= 40
             && request.resource.data.json is string && request.resource.data.json.size() <= 200000;
+      // notices sent to the branch iPads and their replies (user, 2026-12-26); has staff names, so owner only like the rest
+      allow create, update: if signedIn() && ours() && loginId() == 'qrfeed'
+            && id == 'notices'
+            && request.resource.data.keys().hasOnly(['v', 'at', 'json'])
+            && request.resource.data.keys().hasAll(['v', 'at', 'json'])
+            && request.resource.data.v is int
+            && request.resource.data.at is string && request.resource.data.at.size() <= 40
+            && request.resource.data.json is string && request.resource.data.json.size() <= 300000;
       allow delete: if isOwner();
     }
     // shakai hoken staff details (user, 2026-12-24): a store iPad can only send a new form.
