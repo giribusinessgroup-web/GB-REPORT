@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3N505bVlq8OrWpuMdPgoqVtJO3axmi5+hK69EAiWOdQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-LUGsSB2nPfAuiA7MimfawJalTn9mOHT+KTk5OrrdB44='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>社会保険 加入情報フォーム</title>
@@ -66,7 +66,7 @@ const LANGS=["ja","en","ne"],IDLE=5*60*1000;
 const W={ // ja, en, ne
 title:["社会保険 加入情報フォーム","Shakai hoken details form","सामाजिक बिमा (शाकाई होकेन) विवरण फारम"],
 use:["入力した情報は、社会保険の手続きだけに使います。会社の代表者だけが見ることができます。","Your details are used only for your shakai hoken procedures. Only the company owner can see them.","तपाईंको विवरण शाकाई होकेनको प्रक्रियाको लागि मात्र प्रयोग हुन्छ। कम्पनीको मालिकले मात्र हेर्न सक्नुहुन्छ।"],
-s1:["本人の情報","Your details","तपाईंको विवरण"],s2:["住所と年金","Address and pension","ठेगाना र पेन्सन"],s3:["4つの質問","Four questions","चारवटा प्रश्न"],s4:["扶養に入れる家族","Family members to add","बिमामा थप्ने परिवार"],s5:["内容の確認","Check your answers","विवरण जाँच्नुहोस्"],
+s1:["本人の情報","Your details","तपाईंको विवरण"],s2:["住所と年金","Address and pension","ठेगाना र पेन्सन"],s3:["3つの質問","Three questions","तीनवटा प्रश्न"],full:["正社員用","For full-time staff only","पूर्णकालीन कर्मचारीका लागि मात्र"],s4:["扶養に入れる家族","Family members to add","बिमामा थप्ने परिवार"],s5:["内容の確認","Check your answers","विवरण जाँच्नुहोस्"],
 req:["必須","Required","अनिवार्य"],
 nameRomaji:["氏名（ローマ字）","Full name in English letters","पूरा नाम (अंग्रेजी अक्षरमा)"],
 sur:["氏（名字）ローマ字","Family name in English letters","थर (अंग्रेजी अक्षरमा)"],given:["名（名前）ローマ字","Given name in English letters","नाम (अंग्रेजी अक्षरमा)"],nameRomajiH:["在留カードと同じように書いてください","Exactly as on the residence card","रेसिडेन्स कार्डमा भएजस्तै लेख्नुहोस्"],givenH:["名字だけの方は「-」と書いてください","If there is only one name, enter - here","एउटा मात्र नाम भए यहाँ - लेख्नुहोस्"],
@@ -80,9 +80,8 @@ pension:["基礎年金番号（10けた）","Basic pension number (10 digits)","
 mynum:["マイナンバーはここに入力しません。カードまたは通知を事務所に見せてください。","Do not enter your My Number here. Show your card or notice to the office.","माइ नम्बर यहाँ नलेख्नुहोस्। कार्ड वा सूचनापत्र अफिसमा देखाउनुहोस्।"],
 qPension:["以前、日本の年金に加入したことがありますか","Have you ever joined a pension in Japan?","के तपाईं पहिले जापानको पेन्सनमा सहभागी हुनुभएको छ?"],
 qOther:["現在、ほかの会社でも社会保険に加入していますか","Are you also enrolled in shakai hoken at another company now?","के अहिले अर्को कम्पनीबाट पनि तपाईंको शाकाई होकेन छ?"],
-qStudent:["現在、学生ですか","Are you a student now?","के तपाईं अहिले विद्यार्थी हुनुहुन्छ?"],
 qHoken:["マイナンバーカードを健康保険証として登録していますか","Is your My Number Card registered as your health insurance card?","के तपाईंको माइ नम्बर कार्ड स्वास्थ्य बिमा कार्डको रूपमा दर्ता छ?"],
-yes:["はい","Yes","छ"],no:["いいえ","No","छैन"],yesS:["はい","Yes","हो"],noS:["いいえ","No","होइन"],
+yes:["はい","Yes","छ"],no:["いいえ","No","छैन"],
 famNote:["原則、日本に住んでいる家族が対象です。","Family members must normally live in Japan.","परिवार सामान्यतया जापानमा बसेको हुनुपर्छ।"],
 hasFam:["扶養に入れたい家族がいますか","Do you want to add family members?","के तपाईं परिवारलाई बिमामा थप्न चाहनुहुन्छ?"],yesF:["はい","Yes","चाहन्छु"],noF:["いいえ","No","चाहन्न"],
 member:["家族","Family member","परिवारको सदस्य"],addFam:["家族を追加","Add another person","अर्को व्यक्ति थप्नुहोस्"],del:["削除","Remove","हटाउनुहोस्"],
@@ -110,7 +109,7 @@ const t=k=>W[k][LANGS.indexOf(lang)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const half=s=>String(s??"").replace(/[０-９Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[०-९]/g,c=>c.charCodeAt(0)-0x966);
 const digits=s=>half(s).replace(/\D/g,"");
-const blank=()=>({sur:"",given:"",kanaSur:"",kanaGiven:"",nameKanji:"",store:"",spouseIncome:"",dob:["","",""],sex:"",phone:"",zip:"",address:"",pension:"",qPension:"",qOther:"",qStudent:"",qHoken:"",hasFamily:"",family:[]});
+const blank=()=>({sur:"",given:"",kanaSur:"",kanaGiven:"",nameKanji:"",store:"",spouseIncome:"",dob:["","",""],sex:"",phone:"",zip:"",address:"",pension:"",qPension:"",qOther:"",qHoken:"",hasFamily:"",family:[]});
 const blankFam=()=>({sur:"",given:"",kanaSur:"",kanaGiven:"",nation:"",alias:"",phone:"",grade:"",jobText:"",why:"",rel:"",dob:["","",""],sex:"",live:"",address:"",job:"",income:"",card:""});
 const iso=a=>{const[y,m,d]=a.map(x=>+digits(x)),z=new Date(Date.UTC(y,m-1,d));return y>1900&&z.getUTCFullYear()===y&&z.getUTCMonth()===m-1&&z.getUTCDate()===d?z.toISOString().slice(0,10):""};
 const todayJ=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -136,7 +135,7 @@ const askSpouse=()=>A.hasFamily==="yes"&&A.family.some(f=>f.rel)&&!A.family.some
 const STEPS=[
 ()=>Names("")+F("nameKanji","nameKanji",{h:"ifany"})+Dt("dob","dob")+O("sex","sex",[["M","M"],["F","F"]])+F("phone","phone",{req:1,type:"tel",max:20})+(inv&&ours()?Sel("store","store",[...Object.values(BRANCHES).map(b=>[b,b]),["other",t("otherR")]]):""),
 ()=>F("zip","zip",{req:1,attr:'inputmode="numeric" placeholder="0470000"',max:8})+F("address","address",{req:1,h:"addressH",max:200})+F("pension","pension",{h:"pensionH",attr:'inputmode="numeric"',max:11})+`<p class="note">${esc(t("mynum"))}</p>`,
-()=>O("qPension","qPension",YN)+O("qOther","qOther",YN)+O("qStudent","qStudent",[["yes","yesS"],["no","noS"]])+O("qHoken","qHoken",YN),
+()=>O("qPension","qPension",YN)+O("qOther","qOther",YN)+O("qHoken","qHoken",YN),
 ()=>`<p class="note">${esc(t("famNote"))}</p>`+O("hasFamily","hasFam",[["yes","yesF"],["no","noF"]])+(A.hasFamily==="yes"?A.family.map((_,i)=>famHTML(i)).join("")+(A.family.length<6?`<button type="button" class="btn sec" data-a="addfam">${esc(t("addFam"))}</button>`:"")+(askSpouse()?`<div style="height:22px"></div>`+F("spouseIncome","spouseIncome",{h:"spouseIncomeH",attr:'inputmode="numeric"',max:12}):""):""),
 ()=>`${errs.send?`<p class="er" role="alert" style="margin-bottom:16px">${esc(t(errs.send))}</p>`:""}${review(clean(),t)}`];
 
@@ -144,26 +143,26 @@ function check(){const e={},need=p=>{if(!String(get(p)).trim())e[p]="eReq"},sel=
 const names=q=>{["sur","given"].forEach(k=>{need(q+k);if(!e[q+k]&&!/^[A-Za-z .,'\-]+$/.test(half(get(q+k))))e[q+k]="eRomaji"});kana(q+"kanaSur");kana(q+"kanaGiven")},tel=p=>{const n=digits(get(p)).length;if(n<10||n>13)e[p]="ePhone"};
 if(step===0){names("");dt("dob");sel("sex");tel("phone");if(inv&&ours())sel("store")}
 if(step===1){if(digits(A.zip).length!==7)e.zip="eZip";need("address");const n=half(A.pension).trim();if(n&&digits(n).length!==10)e.pension="ePen"}
-if(step===2)["qPension","qOther","qStudent","qHoken"].forEach(sel);
+if(step===2)["qPension","qOther","qHoken"].forEach(sel);
 if(step===3){sel("hasFamily");if(A.hasFamily==="yes")A.family.forEach((f,i)=>{const p=`family.${i}.`;sel(p+"rel");names(p);dt(p+"dob");if(SPOUSE(f.rel)){need(p+"nation");tel(p+"phone")}else sel(p+"sex");sel(p+"live");if(f.live&&f.live!=="together")need(p+"address");if(f.live==="abroad")sel(p+"why");sel(p+"job");if(f.job==="jStudent"&&!/^[1-6]$/.test(digits(f.grade)))e[p+"grade"]="eNum";if(f.job==="jOther")need(p+"jobText");if(!digits(f.income))e[p+"income"]="eNum";sel(p+"card")})}
 return e}
 function clean(){const s=v=>String(v).trim(),up=v=>half(s(v)).toUpperCase(),N=o=>({sur:up(o.sur),given:up(o.given),nameRomaji:[up(o.sur),up(o.given)].filter(x=>x&&x!=="-").join(" "),kanaSur:s(o.kanaSur),kanaGiven:s(o.kanaGiven),nameKana:[s(o.kanaSur),s(o.kanaGiven)].filter(Boolean).join(" ")});
-return{...N(A),nameKanji:s(A.nameKanji),dob:iso(A.dob),sex:A.sex,phone:s(half(A.phone)),store:A.store,zip:digits(A.zip),address:s(A.address),pension:digits(A.pension),qPension:A.qPension,qOther:A.qOther,qStudent:A.qStudent,qHoken:A.qHoken,lang,spouseIncome:askSpouse()&&digits(A.spouseIncome)?+digits(A.spouseIncome):"",
+return{...N(A),nameKanji:s(A.nameKanji),dob:iso(A.dob),sex:A.sex,phone:s(half(A.phone)),store:A.store,zip:digits(A.zip),address:s(A.address),pension:digits(A.pension),qPension:A.qPension,qOther:A.qOther,qHoken:A.qHoken,lang,spouseIncome:askSpouse()&&digits(A.spouseIncome)?+digits(A.spouseIncome):"",
 family:A.hasFamily==="yes"?A.family.map(f=>{const sp=SPOUSE(f.rel);return{...N(f),rel:f.rel,dob:iso(f.dob),sex:f.rel==="wife"?"F":f.rel==="husband"?"M":f.sex,nation:sp?s(f.nation):"",alias:sp?s(f.alias):"",phone:sp?s(half(f.phone)):"",live:f.live,address:f.live==="together"?"":s(f.address),why:f.live==="abroad"?f.why:"",job:f.job,grade:f.job==="jStudent"?digits(f.grade):"",jobText:f.job==="jOther"?s(f.jobText):"",income:+digits(f.income),card:f.card}}):[]}}
 const yen=n=>"¥"+Number(n).toLocaleString("en-US");
 const T3=(rows)=>`<dl>${rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b===""||b==null?"—":b)}</dd>`).join("")}</dl>`;
 function review(s,t){const yn=v=>v==="yes"?t("yes"):t("no"),z=s.zip?`〒${s.zip.slice(0,3)}-${s.zip.slice(3)}`:"";
 return `<h2>${esc(t("s1"))}</h2>`+T3([[t("sur"),s.sur],[t("given"),s.given],[t("nameKana"),s.nameKana],[t("nameKanji"),s.nameKanji],[t("dob"),s.dob],[t("sex"),t(s.sex)],[t("phone"),s.phone],...(s.store?[[t("store"),s.store==="other"?t("otherR"):s.store]]:[])])
 +`<h2>${esc(t("s2"))}</h2>`+T3([[t("address"),`${z} ${s.address}`],[t("pension"),s.pension?s.pension.slice(0,4)+"-"+s.pension.slice(4):""]])
-+`<h2>${esc(t("s3"))}</h2>`+T3([[t("qPension"),yn(s.qPension)],[t("qOther"),yn(s.qOther)],[t("qStudent"),s.qStudent==="yes"?t("yesS"):t("noS")],[t("qHoken"),yn(s.qHoken)]])
++`<h2>${esc(t("s3"))}</h2>`+T3([[t("qPension"),yn(s.qPension)],[t("qOther"),yn(s.qOther)],[t("qHoken"),yn(s.qHoken)]])
 +`<h2>${esc(t("s4"))}</h2>`+(s.family.length?s.family.map((f,i)=>`<h3 style="margin:14px 0 6px">${esc(t("member"))} ${i+1}</h3>`+T3([[t("rel"),t(f.rel)],[t("sur"),f.sur],[t("given"),f.given],[t("nameKana"),f.nameKana],[t("dob"),f.dob],[t("sex"),t(f.sex)],...(SPOUSE(f.rel)?[[t("nation"),f.nation],[t("alias"),f.alias],[t("fphone"),f.phone]]:[]),[t("live"),t(f.live)],...(f.address?[[t("famAddr"),f.address]]:[]),...(f.why?[[t("why"),t(f.why)]]:[]),[t("job"),t(f.job)+(f.grade?` (${f.grade})`:"")+(f.jobText?`: ${f.jobText}`:"")],[t("income"),yen(f.income)],[t("card"),yn(f.card)]])).join(""):`<p>${esc(t("hasFam"))}: ${esc(t("noF"))}</p>`)+(s.spouseIncome!==""&&s.spouseIncome!=null?T3([[t("spouseIncome"),yen(s.spouseIncome)]]):"")}
 
 /* ---- staff screens ---- */
 const langBar=()=>`<div class="langs np">${[["ja","日本語"],["en","English"],["ne","नेपाली"]].map(([k,l])=>`<button data-a="lang" data-l="${k}" aria-pressed="${lang===k}">${l}</button>`).join("")}</div>`;
 function start(){if(inv)drop();A=null;errs={};step=0;sending=false;clearTimeout(timer);app.className="wrap";document.documentElement.lang="ja";
-app.innerHTML=`<div class="bar"><div><b>社会保険 加入情報フォーム</b><small>${esc(place())}</small></div>${inv?"":`<button class="btn sec sm" data-a="out">Sign out</button>`}</div><div class="pick"><h1 style="text-align:center">言語 / Language / भाषा</h1><button data-a="begin" data-l="ne">नेपाली</button><button data-a="begin" data-l="en">English</button><button data-a="begin" data-l="ja">日本語</button></div>`;scrollTo(0,0)}
+app.innerHTML=`<div class="bar"><div><b>社会保険 加入情報フォーム</b><small>${esc(place())}</small></div>${inv?"":`<button class="btn sec sm" data-a="out">Sign out</button>`}</div><div class="pick"><p class="note" style="margin:0;text-align:center">${W.full.map(esc).join("<br>")}</p><h1 style="text-align:center">言語 / Language / भाषा</h1><button data-a="begin" data-l="ne">नेपाली</button><button data-a="begin" data-l="en">English</button><button data-a="begin" data-l="ja">日本語</button></div>`;scrollTo(0,0)}
 function draw(top){document.documentElement.lang=lang;app.className="wrap";
-app.innerHTML=`<div class="bar"><div><b>${esc(t("title"))}</b><small>${esc(place())}</small></div>${langBar()}</div><ol class="steps" aria-label="${step+1} / 5">${STEPS.map((_,i)=>`<li class="${i<=step?"on":""}"></li>`).join("")}</ol>
+app.innerHTML=`<div class="bar"><div><b>${esc(t("title"))}</b><small>${esc(place())}, ${esc(t("full"))}</small></div>${langBar()}</div><ol class="steps" aria-label="${step+1} / 5">${STEPS.map((_,i)=>`<li class="${i<=step?"on":""}"></li>`).join("")}</ol>
 <h1>${step+1}. ${esc(t("s"+(step+1)))}</h1>${step===0?`<p class="lead">${esc(t("use"))}</p>`:`<div style="height:14px"></div>`}<form id="fm" novalidate>${STEPS[step]()}<div class="nav"><button type="button" class="btn sec" data-a="${step?"back":"cancel"}">${esc(t(step?"back":"cancel"))}</button><button class="btn" id="go" ${sending?"disabled":""}>${esc(t(step<4?"next":sending?"sending":"send"))}</button></div></form>`;if(top)scrollTo(0,0)}
 function done(){A=null;if(inv)drop();app.innerHTML=`<div class="done" role="status"><div class="tick"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div><h1>${esc(t("okT"))}</h1><p class="lead" style="max-width:30em">${esc(t(inv?"okL":"okP"))}</p>${inv?"":`<button class="btn" data-a="home">${esc(t("finish"))}</button>`}</div>`;clearTimeout(timer);if(!inv)timer=setTimeout(start,20000);scrollTo(0,0)}
 async function send(){if(sending)return;sending=true;errs={};draw();const mine=A;
@@ -187,7 +186,6 @@ if(s.qPension==="no"||!s.pension)L.push((s.pension?"Says this is their first pen
 if(!s.nameKana)L.push("Furigana is blank. Fill it in before filing.");
 if(s.qOther==="yes")L.push("Also enrolled at another company: mark 二以上事業所勤務者 and file the 二以上事業所勤務届.");
 if(s.qHoken==="no")L.push("No My Number health insurance card: request a 資格確認書 (発行が必要).");
-if(s.qStudent==="yes")L.push("Student: the 20-hour short-time worker rule does not apply. The 3/4 rule still does.");
 if(s.family.length)L.push("Has family to add: 被扶養者（異動）届 is also needed.");
 if(s.family.some(f=>f.live==="abroad"))L.push("A family member lives outside Japan. They normally cannot be a dependent, apart from exceptions such as study abroad.");
 s.family.forEach(f=>{const a=(Date.now()-new Date(f.dob))/31557600000,m=a>=60?1800000:a>=19&&a<23&&!SPOUSE(f.rel)?1500000:1300000;if(f.live!=="abroad"&&f.income>=m)L.push(`${f.nameRomaji} expects ${yen(f.income)} a year. The usual limit for their age is under ${yen(m)}.`)});
@@ -197,7 +195,7 @@ function detail(x){const s=x.staff,c=x.office||{},v=k=>esc(c[k]??""),I=(k,l,a=""
 app.innerHTML=`<div class="bar"><button class="btn sec sm np" data-a="list">Back to list</button><div style="flex:1"><b>${esc(s.nameRomaji)}</b><small>${esc(from(x))}, sent ${when(x.createdAt)}</small></div><button class="btn sec sm np" data-a="print">Print A4</button></div>
 ${flags(s,c).length?`<ul class="flags">${flags(s,c).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}${review(s,tE)}
 <h2>会社側の情報 Company details</h2><form id="co"><div class="two"><div class="f"><label for="c-join">入社日 Joining date</label><input type="date" id="c-join" data-c="join" value="${v("join")}" style="width:100%;min-height:54px;padding:10px 14px;border:1.5px solid #cdbdae;border-radius:10px;background:#fff"></div>
-<div class="f"><label for="c-type">雇用区分 Employment type</label><select id="c-type" data-c="type">${[["",""],["full","正社員 Full-time"],["part","パート Part-time"]].map(([a,b])=>`<option value="${a}" ${c.type===a?"selected":""}>${b}</option>`).join("")}</select></div>
+<div class="f"><label for="c-type">雇用区分 Employment type</label><select id="c-type" data-c="type">${[["",""],["full","正社員 Full-time"],["part","パート Part-time"]].map(([a,b])=>`<option value="${a}" ${(c.type??"full")===a?"selected":""}>${b}</option>`).join("")}</select></div>
 ${I("hours","週の所定労働時間 Hours per week",'inputmode="decimal"')}${I("days","月の所定労働日数 Days per month",'inputmode="decimal"')}${PAY.map(([k,l])=>I(k,l+" ¥",'inputmode="numeric"')).join("")}
 <div class="f"><label for="c-status">Status</label><select id="c-status" data-c="status">${Object.entries(ST).map(([a,b])=>`<option value="${a}" ${x.status===a?"selected":""}>${b}</option>`).join("")}</select></div></div>
 <p class="sum" id="tot"></p>${I("memo","Memo (do not write My Number)")}
