@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ptsi9DnpG7SYrSvGn7XKmzPoLZAZlO4LX/2/Rhqc930=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-P9C/jzKLAyWtJuPvvBOoyxIPW9ssg8CCRcIGqgQjLM0=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1378,14 +1378,22 @@ function oReviews(){const A=trOwn.advice;if(!isObj(A))return oNone("Reviews");co
 const oKeys=()=>{const B=oO(oO(trOwn.stats).br);return trList().filter(b=>Object.hasOwn(B,b)&&isObj(B[b]))};
 const oTab=(H,R,f)=>{const best=(k,g)=>{const c=R.map(r=>oN(r[k])).filter(x=>x!==null);return c.length>1?g(...c):NaN};return `<table class="t tt3"><thead><tr>${H.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${R.map(r=>`<tr><td>${esc(SHORT[r[0]])}</td>${r.slice(1).map((v,i)=>`<td><b class="${f.lo&&v===best(i+1,Math.min)?"lo":f.lo&&v===best(i+1,Math.max)?"hi":""}">${f.p(v)}</b></td>`).join("")}</tr>`).join("")}</tbody></table>`};
 const oNoB=(K,S)=>{const n=trList().filter(b=>!K.includes(b)).map(b=>SHORT[b]);return `<p class="hint">Trends from QR orders, ${oSpan(S)}. They cover only guests who order by QR.${n.length?` No QR orders at ${n.map(esc).join(", ")}.`:""}</p>`};
+// Families with children (stats.family = {day,week,month}: {from,to,all:[families,tables,children],br:[[branch,name,families,tables,children]]}). QR tables only: the daily reports do not record children.
+const FAM=[["day","Day"],["week","Week"],["month","Month"]];
+function oFamily(){const F=oO(oO(trOwn.stats).family),L=trList(),P=FAM.map(([k,l])=>{const p=oO(F[k]),R=oA(p.br).filter(r=>Array.isArray(r)&&L.includes(r[0])&&r[3]>0&&[r[2],r[3],r[4]].every(x=>oN(x)!==null&&x>=0)&&r[2]<=r[3]);
+    return {l,sp:oSpan(p),R,s:[2,3,4].map(i=>R.reduce((t,r)=>t+r[i],0))}});if(!P.some(p=>p.s[1]))return "";
+  const pct=(a,b)=>b?Math.round(a/b*100)+"%":"–",K=L.filter(b=>P.some(p=>p.R.some(r=>r[0]===b)));
+  return tCard("Families with children","share of QR tables",`<div class="tk" style="margin:0;border:0;border-top:1px solid var(--line);border-radius:0">${P.map(p=>`<div><small>${p.l}${p.sp?" · "+p.sp:""}</small><b>${pct(p.s[0],p.s[1])}</b><small>${p.s[0].toLocaleString("en-US")} of ${p.s[1].toLocaleString("en-US")} tables</small><small>${p.s[2].toLocaleString("en-US")} children</small></div>`).join("")}</div>`
+    +(K.length>1?`<table class="t tt3"><thead><tr><th></th>${P.map(p=>`<th>${p.l}</th>`).join("")}</tr></thead><tbody>${K.map(b=>`<tr><td>${esc(SHORT[b])}</td>${P.map(p=>{const r=p.R.find(x=>x[0]===b);return `<td><b>${r?pct(r[2],r[3]):"–"}</b></td>`}).join("")}</tr>`).join("")}</tbody></table>`:"")
+    +`<div class="tnote">QR orders only. The daily reports do not record children.</div>`)}
 function oGuests(){const S=trOwn.stats;if(!isObj(S))return oNone("How guests eat");const K=oKeys(),B=S.br;if(!K.length)return oNoB(K,S);
   const mix=(f,w)=>{const o=[];let t=0;for(const b of K){const n=oN(B[b][w])||0,a=oA(B[b][f]);if(!a.length)continue;t+=n;a.slice(0,12).forEach((v,i)=>o[i]=(o[i]||0)+(oN(v)||0)*n)}return t?o.map(v=>v/t):[]},HR={};
   for(const b of K)for(const r of oA(B[b].hours))if(Array.isArray(r)&&oN(r[0])!==null&&oN(r[1])!==null)HR[r[0]]=(HR[r[0]]||0)+r[1];
   const H=Object.entries(HR).map(([a,n])=>[+a,n]).sort((x,y)=>x[0]-y[0]).filter(x=>x[1]),tot=H.reduce((s,x)=>s+x[1],0),mx=Math.max(...H.map(x=>x[1]),0),P=mix("party","visits"),SP=mix("spice","guests"),pk=H.filter(x=>x[1]===mx)[0];
-  let h=tCard("Spend per QR guest","",oTab(["","Lunch","Dinner"],K.map(b=>[b,oN(B[b].lunch),oN(B[b].dinner)]),{lo:1,p:v=>v===null?"–":yen(v)})+(K.length>1?`<div class="tnote">Green is the best branch, red is the lowest.</div>`:""));
+  const fam=oFamily();let h=fam+tCard("Spend per QR guest","",oTab(["","Lunch","Dinner"],K.map(b=>[b,oN(B[b].lunch),oN(B[b].dinner)]),{lo:1,p:v=>v===null?"–":yen(v)})+(K.length>1?`<div class="tnote">Green is the best branch, red is the lowest.</div>`:""));
   if(tot)h+=tCard("Busy hours","share of orders",`<div class="thr">${H.map(([a,n])=>`<div>${Math.round(n/tot*100)}%<i class="${n===mx?"x":""}" style="height:${(n/mx*96).toFixed(0)}px"></i>${a}</div>`).join("")}</div><div class="tnote">Busiest from ${pk[0]}:00 to ${pk[0]+1}:00.</div>`);
   if(P.length)h+=tCard("Guests at one table","share of tables",oBars(P.map((v,i)=>[i?i>3?"5 or more":i+1+" guests":"1 guest",v]),pc0,"hi"));
-  h+=tCard("Table habits","share of tables",oTab(["","One guest","Children","Order again"],K.map(b=>[b,oN(oA(B[b].party)[0]),oN(B[b].kids),oN(B[b].second)]),{p:pc0})+`<div class="tnote">Order again: tables that send a second paid order.</div>`);
+  h+=tCard("Table habits","share of tables",oTab(["","One guest",...(fam?[]:["Children"]),"Order again"],K.map(b=>[b,oN(oA(B[b].party)[0]),...(fam?[]:[oN(B[b].kids)]),oN(B[b].second)]),{p:pc0})+`<div class="tnote">Order again: tables that send a second paid order.</div>`);
   if(SP.length)h+=tCard("Spice level","share of choices",oBars(SP.map((v,i)=>["Level "+i,v]),pc0,"hi"));
   h+=tCard("Free refills","per 100 guests",oBars(K.map(b=>[esc(SHORT[b]),oN(B[b].refill)===null?null:B[b].refill*100]),v=>v===null?"–":String(Math.round(v)),""));
   return h+oNoB(K,S)}
