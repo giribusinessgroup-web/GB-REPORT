@@ -609,7 +609,13 @@ const BRANCHES={
 // Preview accounts. In the installed app the owner issues and resets these.
 const ACCOUNTS=Object.fromEntries(Object.keys(BRANCHES).map(id=>[id,{branch:id}]));ACCOUNTS.owner={owner:true}; // passwords live in Firebase sign-in, never in this page
 const DEMO=false; // live: no generated test data
+// Closed for a while (user, 2026-12-27): hidden from the owner's lists until "to", then back automatically. Reports sent before closing stay in the totals of their own dates.
+const CLOSED={surya:{from:"2026-12-26",to:"2027-02-28"}};
+const shut=(b,d)=>{const c=Object.hasOwn(CLOSED,b)&&CLOSED[b];return !!c&&d>=c.from&&d<=c.to},shutNow=b=>shut(b,bizDay()),openDays=(b,days)=>days.filter(d=>!shut(b,d)).length;
+const shutTxt=b=>"Closed until "+dObj(CLOSED[b].to).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 const GROUPS={T:{name:"Total · whole company",list:["otaru","teine","ishikari","kushiro","batachi","shinhassamu","iwamizawa","surya"]},B:{name:"AEON/OBC · daily AEON deposit",list:["otaru","teine","ishikari","kushiro","batachi"]},A:{name:"Non AEON · register cash",list:["shinhassamu","iwamizawa","surya"]}};
+for(const g of Object.values(GROUPS)){g.full=g.list;Object.defineProperty(g,"list",{get(){return this.full.filter(b=>!shutNow(b))}})}
+const brOpen=x=>{const t=String(x&&x.br||"").trim().toLowerCase();return !Object.keys(CLOSED).some(b=>shutNow(b)&&[b,SHORT[b],BRANCHES[b].name].some(n=>n.toLowerCase()===t))}; // false for advice about a closed branch
 const CHIP={surya:"ZENIBAKO",teine:"TEINE",ishikari:"ISHIKARI",kushiro:"KUSHIRO",batachi:"BATACHI",iwamizawa:"IWAMI",otaru:"OTARU",shinhassamu:"HASSAMU"};
 const SHORT={otaru:"Otaru",teine:"Teine",ishikari:"Ishikari",kushiro:"Kushiro",batachi:"BATACHI",shinhassamu:"Shin-Hassamu",iwamizawa:"DIYO Iwamizawa",surya:"SURYA"};
 const isOwner=()=>!!(session&&session.role==="owner");
@@ -1063,15 +1069,17 @@ function autoFit(){document.querySelectorAll("#statBody .hero .big,#statBody .wd
 addEventListener("resize",()=>autoFit());
 const EXOPEN=new Set();document.addEventListener("toggle",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.ex;if(k){e.target.open?EXOPEN.add(k):EXOPEN.delete(k)}},true);
 function renderStats(){
-  const BL=statBranches(),AB=Object.fromEntries(BL.map(b=>[b,reportsFor(b)])),grpMode=BL.length>1,NB=BL.length;
+  const BL=statBranches(),AB=Object.fromEntries(BL.map(b=>[b,reportsFor(b)]));
   $("grpBar").classList.toggle("hidden",!isOwner());if(isOwner())fillGrpBranch();
   if(!statDay){const ks=BL.flatMap(b=>Object.keys(AB[b])).filter(x=>x<=bizDay()).sort();statDay=ks.pop()||bizDay()}
-  const days=rangeDays(),today=bizDay(),rs=BL.flatMap(b=>days.map(d=>AB[b][d]).filter(Boolean));
+  const days=rangeDays(),today=bizDay();
+  if(isOwner()&&!grpB)for(const b of GROUPS[grp].full)if(!BL.includes(b)){const a=reportsFor(b);if(days.some(d=>a[d])){BL.push(b);AB[b]=a}} // closed now, but it has sales in this period
+  const NB=BL.length,grpMode=NB>1,nExp=b=>days.filter(d=>AB[b][d]||!shut(b,d)).length,rs=BL.flatMap(b=>days.map(d=>AB[b][d]).filter(Boolean));
   // food & non-food cost is judged on MONTH data (user, 2026-12-06): a range inside one month widens to 1st → last selected day
   const dLast=days[days.length-1],oneMon=days[0].slice(0,7)===dLast.slice(0,7),mdays=oneMon?Array.from({length:+dLast.slice(8,10)},(_,i)=>dLast.slice(0,8)+String(i+1).padStart(2,"0")):days,
     mLab=oneMon?(+dLast.slice(8,10)===1?fmtD(dLast):"1–"+fmtD(dLast)):"",mrs=BL.flatMap(b=>mdays.map(d=>AB[b][d]).filter(Boolean)),MS=k=>mrs.reduce((s,r)=>s+(r.totals[k]||0),0);
   const depB=BL.filter(b=>BRANCHES[b].dep),regB=BL.filter(b=>!BRANCHES[b].dep),mixed=depB.length&&regB.length,d=!!depB.length&&!regB.length;
-  const NDAYS=days.length*NB,longR=days.length>62;
+  const NDAYS=BL.reduce((s,b)=>s+nExp(b),0),longR=days.length>62;
   $("dayPick").classList.toggle("hidden",range!=="day");$("monthPick").classList.toggle("hidden",range!=="custom");$("statDate").value=days[0];$("statDate").max=today;
   $("mFrom").value=days[0].slice(0,7);$("mTo").value=days[days.length-1].slice(0,7);$("mFrom").min=$("mTo").min=HIST_START.slice(0,7);$("mFrom").max=$("mTo").max=today.slice(0,7);
   $("demoNote").classList.toggle("hidden",!rs.some(r=>r.demo));
@@ -1083,7 +1091,7 @@ function renderStats(){
   const P=v=>sales?` <span style="color:var(--muted);font-weight:500;font-size:12px">${(v/sales*100).toFixed(1)}%</span>`:"";
   const clCnt=k=>rs.reduce((s,r)=>s+num(((r.form.cl||{})[k]||{}).c),0);
   let h="";
-  if(isOwner()&&OWN){const sd=days[days.length-1],SL=Object.keys(BRANCHES),sub=SL.filter(b=>OWN[b]&&OWN[b][sd]).length,fd=fmtD(sd,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  if(isOwner()&&OWN){const sd=days[days.length-1],SL=Object.keys(BRANCHES).filter(b=>!(shut(b,sd)||shutNow(b))||(OWN[b]&&OWN[b][sd])),sub=SL.filter(b=>OWN[b]&&OWN[b][sd]).length,fd=fmtD(sd,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
     h+=sec(sub===SL.length?"#1E8E4E":"#B42318",sub===SL.length?"#E8F4EC":"#FBEDED","Submission status",`${sub} of ${SL.length} · ${fmtD(sd,{day:"numeric",month:"short"})}`,SL.map(b=>{const r=OWN[b]&&OWN[b][sd],at=r&&r.submittedAt?new Date(r.submittedAt):null;
       return `<div class="hrow sst ${r?"ok":"no"}" data-fix="${sd}" data-fb="${b}"><div class="mid"><b>${esc(BRANCHES[b].name)}</b><span>${r?(at?"Sent "+at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Submitted"):"No report yet"}${(()=>{const em=r&&r.form&&r.form.entryMin,lg=new Set([...((r&&r.form&&r.form.logins)||[]),...((OWNLG[b]||{})[sd]||[])]).size;return (em||lg)?`<br>${em?`<em class="etm">⏱ entry ${em} min</em>`:""}${lg?`${em?" · ":""}<em class="etm${r?"":" no"}">🔑 ${lg} login${lg>1?"s":""}</em>`:""}`:""})()}</span></div><span class="spill ${r?"ok":"no"}">${r?"✓ "+fd:"✕ Not submitted"}</span></div>`}).join(""));}
   const multi=days.length>1;
@@ -1105,24 +1113,24 @@ function renderStats(){
   const typeOk=S("eatin")+S("takeout")+S("delInAmt")===sales;
   // groups (Total only)
   if(isOwner()&&OWN){const late=tgDay()>=TGT_FROM;let body="",T={mtd:0,tg:0,fc:0};
-    for(const b of BL){const p=tgPace(ownerFor(b),b);if(!TARGETS[b])continue;
+    for(const b of BL){const p=tgPace(ownerFor(b),b);if(!TARGETS[b]||shutNow(b))continue;
       if(!p){body+=`<div class="otg"><div class="otg-a"><b>${esc(SHORT[b])}</b><span style="color:var(--muted)">No reports yet</span></div><div class="otg-m">Target ${yen(TARGETS[b])}</div></div>`;T.tg+=TARGETS[b];continue}
       T.mtd+=p.mtd;T.tg+=p.tg;T.fc+=p.fc;T.sb=(T.sb||0)+Math.round(p.tg/p.dim*p.el);const cl=!late?"neu":p.pct<80?"bad":p.pct<100?"mid":"good";
       body+=`<div class="otg ${cl}"><div class="otg-a"><b>${esc(SHORT[b])}</b><span>${late?`Forecast ${p.pct}%`:`${Math.round(p.mtd/p.tg*100)}% done`}</span></div><span class="tb"><i style="width:${Math.min(100,p.mtd/p.tg*100).toFixed(1)}%"></i><u style="left:${(p.el/p.dim*100).toFixed(1)}%"></u></span><div class="otg-m otg-mb"><span>Sales ${yen(p.mtd)} · target ${yen(p.tg)}</span>${(()=>{const sb=Math.round(p.tg/p.dim*p.el),g=p.mtd-sb;return g<0?`<b class="miss">Behind by ${yen(-g)}</b>`:`<b class="over">Ahead by ${yen(g)}</b>`})()}</div></div>`}
     if(body){const mo=dObj(bizDay()).toLocaleDateString("en-GB",{month:"long"});if(BL.length>1&&T.tg)body+=line("All shown branches",yen(T.mtd),`Target ${yen(T.tg)} · ${Math.round(T.mtd/T.tg*100)}% done${T.sb?` · <b style="color:${T.mtd<T.sb?"#B42318":"#1E7B3A"}">${T.mtd<T.sb?"Behind by "+yen(T.sb-T.mtd):"Ahead by "+yen(T.mtd-T.sb)}</b>`:""}`,true);
       h+=sec("#2a6fc7","#EEF4FF",`${mo} sales target`,late?"Forecast":"Status",`<div class="otgw">${body}</div>`+`<div class="otg-n">Behind / ahead = sales so far vs where they should be today (target ÷ days in month × days passed)</div>`);}}
-  if(isOwner()&&grp==="T"&&!grpB){const gs=["B","A"].map(g=>[g,rs.filter(r=>GROUPS[g].list.includes(r.branch)).reduce((s,r)=>s+r.totals.sales,0)]);
-    h+=sec("#A8232A","#FBEDED","Groups","",gs.map(([g,v])=>`<div class="row" style="cursor:pointer" data-grp="${g}"><span class="k">${GROUPS[g].name}<small>${GROUPS[g].list.map(b=>SHORT[b]).join(" · ")}</small></span><span class="v">${yen(v)}${P(v)}</span></div>`).join("")+sumRow("= Total sales",yen(gs[0][1]+gs[1][1]),gs[0][1]+gs[1][1]===sales));}
+  if(isOwner()&&grp==="T"&&!grpB){const gs=["B","A"].map(g=>[g,rs.filter(r=>GROUPS[g].full.includes(r.branch)).reduce((s,r)=>s+r.totals.sales,0)]);
+    h+=sec("#A8232A","#FBEDED","Groups","",gs.map(([g,v])=>`<div class="row" style="cursor:pointer" data-grp="${g}"><span class="k">${GROUPS[g].name}<small>${GROUPS[g].full.filter(b=>BL.includes(b)).map(b=>SHORT[b]).join(" · ")}</small></span><span class="v">${yen(v)}${P(v)}</span></div>`).join("")+sumRow("= Total sales",yen(gs[0][1]+gs[1][1]),gs[0][1]+gs[1][1]===sales));}
   // branches
   if(grpMode){const bs=BL.map(b=>{const r=days.map(x=>AB[b][x]).filter(Boolean),sl=r.reduce((s,x)=>s+x.totals.sales,0),dp=BRANCHES[b].dep;
       const diff=dp?r.reduce((s,x)=>s+(x.hist?0:x.totals.gap),0):r.reduce((s,x)=>{if(x.hist)return s;const g=regInfo(AB[b],x.date,x.totals).gap;return s+(g||0)},0);const fu=r.reduce((s,x)=>s+x.totals.sales+(x.totals.delivery||0)-(x.totals.delInAmt||0),0),cu=r.reduce((s,x)=>s+x.totals.sales-(x.totals.delInAmt||0)+(x.totals.delivery||0)*0.65,0);return [b,r.length,sl,diff,dp,fu,cu]});
-    const one=days.length===1,brow=([b,n,sl,df,dp,fu,cu])=>{const st=!n?`<span class="pill no">${one?"Not submitted":"No reports"}</span>`:df?`<span class="pill bad">${dp?"AEON deposit":"Register"} ${df>0?"over":"short"} ${yen(Math.abs(df))}</span>`:`<span class="pill ok">✓ ${one?"Submitted":n+"/"+days.length+" days"}</span>`;
+    const one=days.length===1,brow=([b,n,sl,df,dp,fu,cu])=>{const st=!n?`<span class="pill no">${one?"Not submitted":"No reports"}</span>`:df?`<span class="pill bad">${dp?"AEON deposit":"Register"} ${df>0?"over":"short"} ${yen(Math.abs(df))}</span>`:`<span class="pill ok">✓ ${one?"Submitted":n+"/"+nExp(b)+" days"}</span>`;
       const dash='<span style="color:var(--muted);font-weight:500">—</span>';
-      return `<div class="row brow b2" style="cursor:pointer" data-br="${b}"><span class="k">${BRANCHES[b].name.replace(/^DIYO /,"")}<small>${st}</small></span><span class="v c1">${n?yen(fu):dash}</span><span class="v c2">${n?yen(Math.round(cu)):dash}</span></div>`};
+      return `<div class="row brow b2" style="cursor:pointer" data-br="${b}"><span class="k">${BRANCHES[b].name.replace(/^DIYO /,"")}<small>${st}${shutNow(b)?` <span class="pill" style="background:#EEF0F3;color:#5B6472">${shutTxt(b)}</span>`:""}</small></span><span class="v c1">${n?yen(fu):dash}</span><span class="v c2">${n?yen(Math.round(cu)):dash}</span></div>`};
     const both=bs.some(x=>x[4])&&bs.some(x=>!x[4]),sub=g=>bs.filter(x=>(g==="B")===!!x[4]),gsum=a=>a.reduce((s,x)=>s+x[2],0);
     const csum=(a,i)=>a.reduce((s,x)=>s+x[i],0),colh=`<div class="row b2 b2h"><span class="k"></span><span class="v c1">Full delivery<small>no cut</small></span><span class="v c2">After cut<small>delivery −35%</small></span></div>`;
     const body=colh+(both?["B","A"].map(g=>`<div class="bhead b2g"><span>${g==="B"?"AEON/OBC":"Non AEON"}</span><span class="c1">${yen(csum(sub(g),5))}</span><span class="c2">${yen(Math.round(csum(sub(g),6)))}</span></div>`+sub(g).map(brow).join("")).join(""):bs.map(brow).join(""));
-    h+=sec("#16130F","#F1EEEA","Branches",`${bs.filter(x=>x[1]).length} of ${bs.length} submitted`,body+
+    h+=sec("#16130F","#F1EEEA","Branches",(o=>`${o.filter(x=>x[1]).length} of ${o.length} submitted`)(bs.filter(x=>one||!shutNow(x[0]))),body+
       // two columns (user, 2026-12-06): full delivery (no cut) | after 35% delivery cut, total of each at the bottom
       `<div class="row sum b2 b2t"><span class="k">= Total</span><span class="v c1">${yen(csum(bs,5))}</span><span class="v c2">${yen(Math.round(csum(bs,6)))}</span></div>`);}
   // years / months table for long ranges
@@ -1209,7 +1217,7 @@ function renderStats(){
   for(const pb of BL){const all=AB[pb],dp=BRANCHES[pb].dep,add=(x,w,f)=>probs.push([x,w,f,pb]),firstD=Object.keys(all).sort()[0];
   if(!firstD){add(today,"No reports submitted yet","Branch manager needs to start daily reports");continue}
   for(const x of days){const r=all[x];
-    if(!r){if(x!==today&&x>firstD)add(x,"Report missing","Submit this day's report");continue}
+    if(!r){if(x!==today&&x>firstD&&!shut(pb,x))add(x,"Report missing","Submit this day's report");continue}
     const t=r.totals,f=r.form.f;
     if(t.lunch+t.dinner===0)add(x,"No sales entered","Enter lunch and dinner");
     if(!t.typeOk)add(x,`Eat-in + takeout off by ${yen(t.type-t.regSales)}`,t.delIn?"Takeout must include delivery":"Correct eat-in or takeout");
@@ -1407,7 +1415,7 @@ const oH=t=>`<h2 class="wh">${t}</h2>`,oQ=o=>`<div class="tnote">QR orders only$
 const oKpi=R=>`<div class="tk">${R.map(([l,v,g])=>`<div><small>${l}</small><b>${v}</b>${g===undefined||g===null?"":grw(g)}</div>`).join("")}</div>`;
 /* ---- Advice ---- */
 function owAdvice(){const D=Object.fromEntries(oAll().map(b=>[b,reportsFor(b)])),L=oAll(),A=oO(trOwn.advice),S=oO(trOwn.stats),ref=trRef(D,L,owPer);let h=oOld()+oPerSeg();
-  const it=oL(A.items).filter(x=>oT(x.title)),mine=it.filter(x=>!["day","week","month"].includes(x.period)||x.period===owPer),urg=x=>oLv(oS(x.level))[0]==="r";
+  const it=oL(A.items).filter(x=>oT(x.title)&&brOpen(x)),mine=it.filter(x=>!["day","week","month"].includes(x.period)||x.period===owPer),urg=x=>oLv(oS(x.level))[0]==="r";
   const U=(owPer==="day"?[]:it.filter(x=>x.period==="day"&&urg(x))).concat(mine.filter(urg)),R=mine.filter(x=>!urg(x)).sort((x,y)=>oRank(x)-oRank(y)),key=x=>oS(x.br)+oS(x.title);
   let c=null,C=[],P=null;
   if(ref){P=trPeriod(ref,owPer,0);c=trCalc(D,L,P.days,P.prev);C=L.map(b=>[b,trCalc(D,[b],P.days,P.prev)]);const z=P.days[P.days.length-1],miss=L.length*P.days.length-c.A.n;
@@ -1440,7 +1448,7 @@ function owGuests(){const S=trOwn.stats;if(!isObj(S))return oOld()+oNone("Guests
   let h=oOld()+oChips("gb",[["all","Whole company"],...oAll().map(b=>[b,SHORT[b]])],all?"all":owGb);
   // real guests first: the daily reports count everybody, QR only some
   if(isDay(X.from)&&isDay(X.to)&&X.from<=X.to){const D=Object.fromEntries(L.map(b=>[b,reportsFor(b)])),d=trSpan(X.from,X.to).slice(0,62),c=trCalc(D,L,d,()=>null),ys={};for(const b of L){const o=owTypes(b).T,v=OWK.map(k=>oN(oO(o[k]).sales));if(v.some(x=>x!==null))ys[b]=v.reduce((q,x)=>q+(x??0),0)}const cv=owCover(D,Object.keys(ys),d,ys,-1);
-    if(c.A.n)h+=oKpi([["Real guests",c.A.gn?nf(c.A.guests):"–"],["Per guest",c.spend?yen(c.spend):"–"],["QR covers",cv===null||cv>130?"–":pc0(Math.min(100,cv))+"<small>of eat-in sales</small>"]])+`<p class="hint">Real guests: GB Report, ${oSpan(X)}, ${all?"all 8 branches":one}.${c.A.n-c.A.gn?` ${c.A.n-c.A.gn} report${c.A.n-c.A.gn>1?"s have":" has"} no guest number.`:""}</p>`}
+    if(c.A.n)h+=oKpi([["Real guests",c.A.gn?nf(c.A.guests):"–"],["Per guest",c.spend?yen(c.spend):"–"],["QR covers",cv===null||cv>130?"–":pc0(Math.min(100,cv))+"<small>of eat-in sales</small>"]])+`<p class="hint">Real guests: GB Report, ${oSpan(X)}, ${all?`all ${oAll().length} branches`:one}.${c.A.n-c.A.gn?` ${c.A.n-c.A.gn} report${c.A.n-c.A.gn>1?"s have":" has"} no guest number.`:""}</p>`}
   const nq=L.filter(b=>!OWK.some(k=>oN(oO(owTypes(b).T[k]).tables)>0)).map(b=>esc(SHORT[b])),lg=`<div class="wlg">${OWK.map(k=>`<span style="--k:${OWC[k]}">${OWN3[k]}</span>`).join("")}</div>`;
   if(K.length){const typ=K.includes(owTyp)?owTyp:K[0],t=T[typ],has=f=>K.some(k=>oN(T[k][f])!==null),bar=f=>oList(K.map(k=>[OWN3[k],oN(T[k][f]),k]),(v,r)=>oN(v)===null?"–":yen(v)+(all||oN(oO(C[r[2]])[f])===null?"":`<small>company ${yen(C[r[2]][f])}</small>`),r=>OWC[r[2]]),few=K.filter(k=>T[k].tables<OWMIN);
     h+=oH(all?"Who eats in the whole company":"Who eats at "+one)+`<section class="tc">${lg}<div class="wst"><small>Tables (${nf(nT)})</small>${oStack(K,T,"share")}</div>${!all&&oN(oO(C.family).share)!==null?`<div class="wst thin"><small>Company, tables</small>${oStack(OWK.filter(k=>isObj(C[k])),C,"share")}</div>`:""}${has("salesShare")?`<div class="wst"><small>QR sales</small>${oStack(K,T,"salesShare")}</div>`:""}<div class="tnote">QR orders only, ${oSpan(X)}${days?` (${nf(days)} days with orders)`:""}. A family is a table with a child.${all&&nq.length?` ${nq.join(" and ")} ${nq.length>1?"have":"has"} no QR orders.`:""}</div></section>`;
@@ -1506,9 +1514,9 @@ function owSpeed(){const S=trOwn.stats;if(!isObj(S))return oOld()+oNone("Speed")
     +tCard("From scan to first order","",oList(by("toOrder"),mn,first))
     +tCard("Orders late to the kitchen",oN(P.n)===null?"":`${L.length} of ${nf(P.n)}`,L.map(x=>`<div class="ti"><div><b>${esc(SHORT[x[1]])}, table ${oT(x[2])}</b><small>${fmtD("2024-"+x[0].slice(0,5))}, ${x[0].slice(6)}</small></div><b style="color:var(--bad)">${x[3]>90?Math.round(x[3]/60)+" min":Math.round(x[3])+" sec"}</b></div>`).join("")+`<div class="tnote${L.length?"":" ok"}">${L.length?"Over 30 seconds to print.":"✓ Every order printed within 30 seconds."}${oN(P.med)===null?"":` Usual: ${nf(P.med)} seconds.`}</div>`)+`<p class="hint">QR orders only, ${oSpan(S)}.</p>`}
 /* ---- Events, Reviews ---- */
-function owEvents(){const A=trOwn.advice;if(!isObj(A))return oOld()+oNone("Events near your branches");const td=iso(new Date()),E=oL(A.events).filter(x=>isDay(x.from)&&isDay(x.to)&&x.to>=td).sort((x,y)=>x.from<y.from?-1:1);
+function owEvents(){const A=trOwn.advice;if(!isObj(A))return oOld()+oNone("Events near your branches");const td=iso(new Date()),E=oL(A.events).filter(x=>brOpen(x)&&isDay(x.from)&&isDay(x.to)&&x.to>=td).sort((x,y)=>x.from<y.from?-1:1);
   return oOld()+(E.map(x=>`<section class="tc wev"><div class="wday"><span>${fmtD(x.from,{month:"short"})}</span><b>${oT(x.label)?"?":+x.from.slice(8)}</b></div><div><small><b>${x.from<=td&&!x.label?"Now · ":""}${oT(x.label)||spanLab(x.from,x.to)}</b> · ${oT(x.br)}</small><h4>${oT(x.title)}</h4>${oT(x.do)?`<p class="wdo">${oT(x.do)}</p>`:""}${oMore("e"+oS(x.title),"Details",`<p>${oT(x.info)}</p>${oLink(x)}`)}</div></section>`).join("")||tCard("Events near your branches","",`<div class="tnote">No coming events found.</div>`))+(oT(A.eventsNote)?`<p class="hint">${oT(A.eventsNote)}</p>`:"")}
-function owReviews(){const A=trOwn.advice;if(!isObj(A))return oOld()+oNone("Reviews");const S=oL(A.scores),R=oL(A.reviews),st=t=>{const n=parseFloat(oS(t));return n>0&&n<=5?`<div class="wst2">${"★".repeat(Math.floor(n))}<i>${"★".repeat(5-Math.floor(n))}</i> ${n.toFixed(1)}</div>`:""},ti=t=>oT(oS(t).replace(/^[\d.]+ out of 5: /,""));
+function owReviews(){const A=trOwn.advice;if(!isObj(A))return oOld()+oNone("Reviews");const S=oL(A.scores).filter(brOpen),R=oL(A.reviews).filter(brOpen),st=t=>{const n=parseFloat(oS(t));return n>0&&n<=5?`<div class="wst2">${"★".repeat(Math.floor(n))}<i>${"★".repeat(5-Math.floor(n))}</i> ${n.toFixed(1)}</div>`:""},ti=t=>oT(oS(t).replace(/^[\d.]+ out of 5: /,""));
   return oOld()+oH("Needs your attention")+(R.map(x=>`<section class="tc wa"><div><small><b>${oT(x.br)}</b> · ${oT(x.when)}</small>${st(x.title)}<h4>${ti(x.title)}</h4>${oT(x.do)?`<p class="wdo">${oT(x.do)}</p>`:""}${oMore("r"+oS(x.title),"What the guest wrote",`<p>${oT(x.text)}</p>${oLink(x)}`)}</div></section>`).join("")||`<section class="tc"><div class="tnote ok" style="border:0">✓ No review needs you now.</div></section>`)
     +(S.length?oH("Tabelog score")+`<div class="wsc">${S.map(x=>{const u=/^https:\/\/[^\s"'<>]+$/.test(oS(x.url)),t=u?"a":"div";return `<${t}${u?` href="${esc(oS(x.url))}" target="_blank" rel="noopener noreferrer"`:""}>${oT(x.br)}<b>${oT(x.score)}</b><small>${oN(x.n)===null?"":nf(x.n)+" reviews"}</small></${t}>`}).join("")}</div>`:"")+(oT(A.reviewsNote)?`<p class="hint">${oT(A.reviewsNote)}</p>`:"")}
 /* Notice Response (user 2026-12-26): notices sent to the branch iPads and what each branch answered. The QR app's server writes mowner/notices = {v:1,at,json}, json={list:[one entry per branch and notice]}.
@@ -1545,7 +1553,7 @@ function trCampaign(D,end){
 function trTable(rows,ph,nh){return `<table class="t tt3"><thead><tr><th></th><th>${ph}</th><th>${nh}</th><th></th></tr></thead><tbody>`+rows.map(([k,p,n,g,cnt])=>{const f=v=>cnt?Math.round(v).toLocaleString("en-US"):yen(v);return `<tr><td>${k}</td><td>${f(p)}</td><td><b>${f(n)}</b></td><td>${g===null?"":grw(g)}</td></tr>`}).join("")+`</tbody></table>`}
 function renderTrend(kept){
   if(!isOwner()){trWipe();return}if(!kept){trQRget();if(trView==="no"&&trOwnSt!=="loading"&&Date.now()-trOwnAt>6e4)trOwnGet()}const dy=trMode==="day";trCharts.forEach(c=>c.destroy());trCharts=[];
-  $("trWho").innerHTML=`<option value="T">All 8 branches</option><option value="B">AEON/OBC</option><option value="A">Non AEON</option>`+GROUPS.T.list.map(b=>`<option value="${b}">${esc(BRANCHES[b].name)}</option>`).join("");$("trWho").value=trWho;
+  $("trWho").innerHTML=`<option value="T">All ${GROUPS.T.list.length} branches</option><option value="B">AEON/OBC</option><option value="A">Non AEON</option>`+GROUPS.T.list.map(b=>`<option value="${b}">${esc(BRANCHES[b].name)}</option>`).join("");$("trWho").value=trWho;
   document.querySelectorAll("#trSeg button").forEach(x=>x.classList.toggle("on",x.dataset.m===trMode));document.querySelectorAll("#trNav button").forEach(x=>x.classList.toggle("on",x.dataset.v===trView));
   const own=TROWN[trView],up=oAt(),sd=oO(trOwn.stats).to;$("trUpd").textContent=up?`Advice ${oWhen(up)}${isDay(sd)?" · QR orders to "+fmtD(sd):""}`:"Only you can see this";
   for(const i of ["trSeg","trStep","trWhoBox"])$(i).classList.toggle("hidden",!!own);$("trSub").classList.toggle("hidden",!!own);if(own){$("trBody").innerHTML=own();return} // these pages have their own dates
@@ -1611,11 +1619,10 @@ function renderReports(){
   const m=$("repMonth");m.value=repMonth;m.min=HIST_START.slice(0,7);m.max=today.slice(0,7);
   const end=monthEnd(repMonth)>today?today:monthEnd(repMonth),start=repMonth+"-01";
   const cnt=b=>{const a=reportsFor(b);let n=0;for(let x=start;x<=end;x=addDays(x,1))if(a[x])n++;return n};
-  const nd=Math.round((dObj(end)-dObj(start))/864e5)+1;
   const row=(key,title,sub)=>`<div class="row" style="cursor:pointer;min-height:58px" data-rep="${key}"><span class="k">${title}<small>${sub}</small></span><button class="btn" style="width:auto;padding:9px 14px;font-size:14px;border-radius:10px">${'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>'}<span>PDF</span></button></div>`;
-  const all=Object.keys(BRANCHES),c=Object.fromEntries(all.map(b=>[b,cnt(b)]));
-  let h=`<div class="card sec" style="--c:#A8232A;--ct:#FBEDED"><div class="card-h"><h3>Whole company</h3><span class="aside">${fmtM(repMonth)}</span></div>`+row("T","All 8 branches",`Summary page + every branch · ${all.reduce((s,b)=>s+c[b],0)} reports`)+`</div>`;
-  for(const g of ["B","A"])h+=`<div class="card sec" style="--c:${g==="B"?"#B7860B":"#0F8B7E"};--ct:${g==="B"?"#FCF5E3":"#E6F5F3"}"><div class="card-h"><h3>${GROUPS[g].name}</h3></div>`+row(g,`All ${GROUPS[g].list.length} ${g==="B"?"AEON/OBC":"Non AEON"} branches`,`Summary page + each branch`)+GROUPS[g].list.map(b=>row("b:"+b,BRANCHES[b].name,`${c[b]} of ${nd} daily reports`)).join("")+`</div>`;
+  const c=Object.fromEntries(GROUPS.T.full.map(b=>[b,cnt(b)])),mon=trSpan(start,end),inM=g=>GROUPS[g].full.filter(b=>c[b]||!shutNow(b)),all=inM("T");
+  let h=`<div class="card sec" style="--c:#A8232A;--ct:#FBEDED"><div class="card-h"><h3>Whole company</h3><span class="aside">${fmtM(repMonth)}</span></div>`+row("T",`All ${all.length} branches`,`Summary page + every branch · ${all.reduce((s,b)=>s+c[b],0)} reports`)+`</div>`;
+  for(const g of ["B","A"])h+=`<div class="card sec" style="--c:${g==="B"?"#B7860B":"#0F8B7E"};--ct:${g==="B"?"#FCF5E3":"#E6F5F3"}"><div class="card-h"><h3>${GROUPS[g].name}</h3></div>`+row(g,`All ${inM(g).length} ${g==="B"?"AEON/OBC":"Non AEON"} branches`,`Summary page + each branch`)+inM(g).map(b=>row("b:"+b,BRANCHES[b].name,`${c[b]} of ${Math.max(c[b],openDays(b,mon))} daily reports${shutNow(b)?" · "+shutTxt(b):""}`)).join("")+`</div>`;
   $("repBody").innerHTML=h;
   $("repDemo").classList.toggle("hidden",!all.some(b=>{const a=reportsFor(b);return Object.keys(a).some(x=>x>=start&&x<=end&&a[x].demo)}));
 }
@@ -1666,7 +1673,7 @@ async function makeMonthPdf(btn){
       columnStyles:{0:{halign:"left"},1:{halign:"left"}},showFoot:"lastPage"},opts||{}));return doc.lastAutoTable.finalY};
     const branchRows=b=>{const A=AB[b],dep=BRANCHES[b].dep,rows=[],T={lunch:0,dinner:0,sales:0,eatin:0,takeout:0,delivery:0,cashless:0,cash:0,food:0,other:0,dep:0,n:0};
       for(const x of days){const r=A[x],dd=fmtD(x,{day:"numeric",month:"short"}),wd=dObj(x).toLocaleDateString("en-GB",{weekday:"short"});
-        if(!r){rows.push([dd,wd,{content:x===bizDay()?"Today, not yet submitted":"No report",colSpan:11,styles:{halign:"center",textColor:[180,35,24],fontStyle:"italic"}}]);continue}
+        if(!r){rows.push([dd,wd,{content:shut(b,x)?"Closed":x===bizDay()?"Today, not yet submitted":"No report",colSpan:11,styles:{halign:"center",textColor:[180,35,24],fontStyle:"italic"}}]);continue}
         const t=r.totals,dv=dep?t.deposit:t.bankDeposit;T.n++;
         for(const k of ["lunch","dinner","sales","eatin","takeout","delivery","cashless","cash","food","other"])T[k]+=t[k]||0;T.dep+=dv||0;
         rows.push([dd,wd,pN(t.lunch),pN(t.dinner),{content:pN(t.sales),styles:{fontStyle:"bold"}},pN(t.eatin),pN(t.takeout),pN(t.delivery),pN(t.cashless),pN(t.cash),pN(t.food),pN(t.other),pN(dv)]);}
@@ -1677,7 +1684,7 @@ async function makeMonthPdf(btn){
     const all=BL.map(b=>[b,branchRows(b)]);
     if(BL.length>1){let y=header(scope+" · "+mName,BL.length+" branches · summary");
       const G={lunch:0,dinner:0,sales:0,eatin:0,takeout:0,delivery:0,cashless:0,cash:0,food:0,other:0,dep:0};
-      const body=all.map(([b,{T}])=>{for(const k in G)G[k]+=T[k];return [BRANCHES[b].name,T.n+"/"+days.length,pN(T.lunch),pN(T.dinner),{content:pN(T.sales),styles:{fontStyle:"bold"}},pN(T.eatin),pN(T.takeout),pN(T.delivery),pN(T.cashless),pN(T.cash),pN(T.food),pN(T.other),pN(T.dep)]});
+      const body=all.map(([b,{T}])=>{for(const k in G)G[k]+=T[k];return [BRANCHES[b].name,T.n+"/"+Math.max(T.n,openDays(b,days)),pN(T.lunch),pN(T.dinner),{content:pN(T.sales),styles:{fontStyle:"bold"}},pN(T.eatin),pN(T.takeout),pN(T.delivery),pN(T.cashless),pN(T.cash),pN(T.food),pN(T.other),pN(T.dep)]});
       y=tbl(y,["Branch","Reports","Lunch","Dinner","Total sales","Eat-in","Takeout","Delivery","Cashless","Cash","Food cost","Non-food","Deposits"],body,foot(G,"Group total"),{columnStyles:{0:{halign:"left",cellWidth:42},1:{halign:"center"}}});
       doc.setFontSize(8);doc.setTextColor(...mut);
       const notes=["Deposits: AEON deposits for AEON/OBC branches, bank deposits (furikomi) for Non AEON branches.","AEON/OBC: eat-in + takeout + delivery = total sales (takeout column shown without delivery; the register takeout includes it). Non AEON: eat-in + takeout = total sales; delivery is recorded only."];
@@ -1686,7 +1693,7 @@ async function makeMonthPdf(btn){
       doc.text(`Total sales ${pY(G.sales)}   ·   Food cost ${pY(G.food)} (${fc}%)   ·   Non-food ${pY(G.other)}`,M,y+18);doc.setFont("helvetica","normal");}
     // one daily page per branch
     for(const [b,{rows,T,dep}] of all){
-      let y=header(BRANCHES[b].name+" · "+mName,(dep?"AEON/OBC · daily AEON deposit":"Non AEON · register cash")+` · ${T.n} of ${days.length} daily reports`);
+      let y=header(BRANCHES[b].name+" · "+mName,(dep?"AEON/OBC · daily AEON deposit":"Non AEON · register cash")+` · ${T.n} of ${Math.max(T.n,openDays(b,days))} daily reports`);
       y=tbl(y,HEAD(dep),rows,foot(T));
       const bp=probs.filter(p=>p[3]===b);
       doc.setFontSize(8.5);const chk=bp.length?doc.splitTextToSize(`Data check: ${bp.length} item${bp.length>1?"s":""} to confirm: `+bp.slice(0,20).map(p=>`${fmtD(p[0],{day:"numeric",month:"short"})} ${p[1].replace(/−/g,"-")}`).join("; ")+(bp.length>20?` (+${bp.length-20} more)`:"")+".",W-2*M):["Data check: all daily reports are complete and balanced."];
@@ -1723,7 +1730,7 @@ function pdfSheet(blob,file,fname,pages){
 /* ================= Account ================= */
 function renderLogins(){
   $("loginAdmin").classList.toggle("hidden",!isOwner());if(!isOwner())return;
-  $("loginRows").innerHTML=Object.keys(BRANCHES).map(b=>`<div class="row" data-lg="${b}" style="flex-wrap:wrap;gap:6px"><span class="k" style="flex:1 1 100%">${BRANCHES[b].name}<small>Login ID: ${b}</small></span><label class="in" style="flex:1"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="New password (10+ characters)" data-lgpw></label><button class="btn" style="width:auto;padding:9px 14px;font-size:14px;border-radius:10px" data-lgbtn>Create</button><small class="lgmsg" style="flex:1 1 100%;color:var(--muted)"></small></div>`).join("");
+  $("loginRows").innerHTML=GROUPS.T.list.map(b=>`<div class="row" data-lg="${b}" style="flex-wrap:wrap;gap:6px"><span class="k" style="flex:1 1 100%">${BRANCHES[b].name}<small>Login ID: ${b}</small></span><label class="in" style="flex:1"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="New password (10+ characters)" data-lgpw></label><button class="btn" style="width:auto;padding:9px 14px;font-size:14px;border-radius:10px" data-lgbtn>Create</button><small class="lgmsg" style="flex:1 1 100%;color:var(--muted)"></small></div>`).join("");
 }
 $("loginRows")&&$("loginRows").addEventListener("click",async e=>{const btn=e.target.closest("[data-lgbtn]");if(!btn)return;const row=btn.closest("[data-lg]"),b=row.dataset.lg,pw=row.querySelector("[data-lgpw]").value.trim(),msg=row.querySelector(".lgmsg");
   if(pw.length<10){msg.textContent="Use at least 10 characters, letters and numbers.";msg.style.color="var(--bad)";return}
@@ -1732,7 +1739,7 @@ $("loginRows")&&$("loginRows").addEventListener("click",async e=>{const btn=e.ta
   catch(err){const c=err&&err.code||"";msg.textContent=/already-in-use/.test(c)?"This login already exists. To change its password, delete it in Firebase (Authentication → Users) and create it again here.":/admin-restricted|operation-not-allowed/.test(c)?"Creating logins is switched off in Firebase (Authentication → Settings → User actions).":"Could not create: "+(err.message||c);msg.style.color="var(--bad)"}
   finally{btn.disabled=false}});
 function renderAccount(){renderLogins();
-  if(isOwner()){$("accBranch").textContent="All 8 branches";$("accId").textContent="owner";$("accDep").textContent="AEON/OBC deposit · Non AEON register";$("syncTxt").textContent="Owner view";return}
+  if(isOwner()){$("accBranch").textContent=`All ${GROUPS.T.list.length} branches`;$("accId").textContent="owner";$("accDep").textContent="AEON/OBC deposit · Non AEON register";$("syncTxt").textContent="Owner view";return}
   cloudSyncAll();const B=BRANCHES[session.branch];$("accBranch").textContent=B.name;$("accId").textContent=session.id;$("accDep").textContent=B.dep?"On":"Off (owner-managed)"}
 if($("resetDemo"))$("resetDemo").onclick=()=>{if(isOwner()){Object.keys(BRANCHES).forEach(seedDemo);toast("Test data reloaded");return}seedDemo(session.branch);toast("Test data reloaded");openDate(bizDay())};
 
@@ -1787,7 +1794,7 @@ function showWarn(next){const bg=$("warnBg"),dp=!!(BRANCHES[session&&session.bra
 const TARGETS={otaru:5500000,teine:4500000,ishikari:4500000,kushiro:4500000,batachi:2000000,shinhassamu:3500000,iwamizawa:2500000,surya:1000000};
 let tgtShown=false;
 function tgtCalc(){const ref=bizDay(),ym=ref.slice(0,7),y=+ym.slice(0,4),m=+ym.slice(5,7),dim=new Date(y,m,0).getDate();
-  return Object.keys(TARGETS).map(b=>{const R=ownerFor(b),ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref).sort(),tg=TARGETS[b];if(!ds.length)return{b,tg,none:true};
+  return Object.keys(TARGETS).filter(b=>!shutNow(b)).map(b=>{const R=ownerFor(b),ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref).sort(),tg=TARGETS[b];if(!ds.length)return{b,tg,none:true};
     const mtd=ds.reduce((s,d)=>{const t=R[d].totals;return s+t.sales+(BRANCHES[b].dep?0:(t.delivery||0))},0),el=+ds[ds.length-1].slice(8),avg=mtd/el,fc=Math.round(avg*dim),left=dim-el;
     return{b,tg,mtd,el,avg,fc,left,need:left>0?Math.max(0,(tg-mtd)/left):0,miss:fc<tg}})}
 // owner target popup: every day, first owner sign-in of the day
