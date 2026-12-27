@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8KQ4vtlJf8Yvj+iU/7IwDudI+izCfBs7ElUs81B98ug=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-N+fMpshPDCxUHu/tFPtifT2SvRreoJXSnuSDWhdz+Fo=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -297,7 +297,7 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .gr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.gr.up{color:var(--ok)}.gr.dn{color:var(--bad)}.gr.na{color:var(--muted);font-weight:500}
 details.exb>summary.tsum{display:grid;grid-template-columns:1fr auto auto;column-gap:10px}.tsum>b small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}.tsum .gr{font-size:15px}
 table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}table.t.tt3 .hi{color:var(--ok)}table.t.tt3 .lo{color:var(--bad)}
-#trNav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 16px 14px}#trNav button{min-height:44px;padding:0 2px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}#trNav button.on{background:var(--brand);border-color:var(--brand);color:#fff}#trNav [data-v=no]{grid-column:span 2}@media(min-width:760px){#trNav{grid-template-columns:repeat(10,1fr)}}
+#trNav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 16px 14px}#trNav button{min-height:44px;padding:0 2px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}#trNav button.on{background:var(--brand);border-color:var(--brand);color:#fff}#trNav [data-v=no]{grid-column:span 2}
 .tlead{margin:0;padding:0 16px 14px;font-size:15px;line-height:1.5;color:var(--ink)}.tdo{display:flex;align-items:flex-start;gap:10px;padding:11px 16px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}.tdo span{flex:1;min-width:0}
 .tev{padding:13px 16px;border-top:1px solid var(--line)}.tev small{display:block;font-size:13px;color:var(--muted)}.tev small b{color:var(--brand)}.tev h4{margin:3px 0 4px;font-size:15.5px;line-height:1.35}.tev p{margin:0 0 4px;font-size:14px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}.tev p.do{color:var(--ink);font-weight:600}.tev a,.tlk{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--brand)}
 .thr{display:flex;align-items:flex-end;gap:5px;height:150px;padding:4px 16px 12px}.thr div{flex:1;min-width:0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}.thr i{display:block;border-radius:4px 4px 0 0;background:#C9C2B8}.thr i.x{background:var(--brand)}
@@ -1523,7 +1523,8 @@ function noRow(r){const x=r.x,ti=oT(x.title)||oT(x.titleNe),full=[oS(x.title)&&o
   return `<div class="wnr"><b>${esc(SHORT[r.b])}</b><div>${ti?`<h4>${ti}</h4>`:""}${r.at?`<small>${r.k==="waiting"?"Starts":"Sent"} ${oWhen(r.at)}</small>`:""}${ans.map(a=>`<p class="rp">Reply: ${a}</p>`).join("")}${r.S.length?`<p class="sg">✓ Signed: ${r.S.map(y=>oT(y.n)).filter(Boolean).join(", ")}</p>`:""}${r.M.length&&r.k!=="done"?`<p class="ms">Not signed: ${r.M.map(esc).join(", ")}</p>`:""}${full.length?oMore("no"+oS(x.id)+r.b,"Read notice",full.map(t=>`<p>${t}</p>`).join("")):""}</div><div class="st ${r.st[0]}"><i>${r.st[1]}</i>${r.T?`<small>${oWhen(r.T)}</small>`:""}</div></div>`}
 function owNotices(){if(!isObj(trOwn.notices))return oNone("Notice Response");const R=noRows(),n=k=>R.filter(r=>r.k===k).length,V=R.filter(r=>owNo==="all"||r.k===owNo),up=noTime(trOwn.notices.at);
   if(!R.length)return tCard("Notice Response","",`<div class="tnote">No notices in the last 30 days.</div>`);
-  return oKpi([["No reply",n("noreply")],["Not all signed",n("signing")],["Done",n("done")]])+oChips("no",[["all","All"],["noreply","No reply"],["signing","Not all signed"],["done","Done"]],owNo)
+  const old=!up||trOwnAt-up>54e5?`<div class="demo">⚠ These notices may be old. ${up?`The last update came ${oWhen(up)}.`:"The time of the last update is not known."} Newer replies may be missing.</div>`:"";
+  return old+oKpi([["No reply",n("noreply")],["Not all signed",n("signing")],["Done",n("done")]])+oChips("no",[["all","All"],["noreply","No reply"],["signing","Not all signed"],["done","Done"]],owNo)
     +(V.length?`<section class="tc"><div class="wnr hd"><span>Branch</span><span>Notice</span><span style="text-align:center">Status</span></div>${V.slice(0,owNoN).map(noRow).join("")}</section>`:`<section class="tc"><div class="tnote" style="border:0">No notices with this status.</div></section>`)
     +(V.length>owNoN?oChips("noN",[["more",`Show older (${V.length-owNoN})`]],""):"")+`<p class="hint">Last 30 days.${up?` Updated ${oWhen(up)}.`:""}</p>`}
 const TROWN={ad:owAdvice,no:owNotices,gu:owGuests,se:owSellers,ea:owEating,sp:owSpeed,ev:owEvents,rv:owReviews};
@@ -1826,11 +1827,16 @@ function entryErrors(t){const f=cur.form.f,hard=[],cash=[];
    const mm=clMismatch(cur.form);if(mm.length)hard.push(`क्यासलेसमा <b>संख्या र रकम</b> मिलेन (एउटा 0 छ): <b>${mm.join(", ")}</b>। दुवै सही लेख्नुहोस्।`);}
   if(t.delIn&&t.takeout<0)hard.push(`टेकआउटमा डेलिभरी (${ny(t.delivery)}) पनि जोड्नुपर्छ। अहिले टेकआउट <b>${ny(t.takeoutIn)}</b> मात्र छ।`);
   else if(!t.typeOk)hard.push(`इट-इन + टेकआउट = कुल बिक्री (${ny(t.regSales)}) हुनुपर्छ। अहिले ${ny(t.eatin+t.takeoutIn)} छ — <b>${ny(t.eatin+t.takeoutIn-t.regSales)} फरक</b>। इट-इन ${ny(t.regSales-t.takeoutIn)} हुनुपर्छ।`);
+  // bank fell more than Withdrawal says (user, 2026-12-27; BATACHI 12 and 23 Dec). Bag over by the same amount = it was a withdrawal: BLOCK. Otherwise (fee, direct debit) a reason is enough.
+  let bankLow="";
+  if(dep()){const all=reports(),pv=prevBank(all,cur.date);if(pv&&!blank(f.bank)){const low=all[pv].totals.bank+t.bankIn-t.withdraw-t.bank;
+    if(low>=1000){const m=`बैंकको पैसा <b>${ny(low)} घटेको</b> छ, तर <b>Withdrawal today</b> मा ${ny(t.withdraw)} ${t.withdraw?"मात्र ":""}लेखिएको छ। बैंकबाट झिकेको सबै पैसा <b>Withdrawal today</b> मा लेख्नुहोस्।`;
+      if(t.bagGap!==null&&Math.abs(t.bagGap-low)<1000&&dayDiff(pv,cur.date)===1)hard.push(m);else bankLow=m+" झिकेको होइन भने कारण लेख्नुहोस्।"}}}
   const cards=num(f.coupon),g=num(f.guests);if(cards>0&&g>0&&cards>g)hard.push(`¥500 कुपन कार्ड: ${cards.toLocaleString("en-US")} कार्ड लेखिएको छ, तर ग्राहक ${g} जना मात्र। कार्डको <b>संख्या</b> लेख्नुहोस्, रकम होइन।`);
   if(dep()){if(t.gap!==0)cash.push(`AEON मा जम्मा गरेको पैसा <b>मिलेन</b>। पैसा र रसिद फेरि गनेर जाँच्नुहोस्।`);
     if(t.bagGap!==null&&t.bagGap!==0)cash.push(`रेस्टुरेन्ट (ब्याग) को पैसा <b>मिलेन</b>। फेरि गन्नुहोस्।`);}
   else{const R=regInfo(reports(),cur.date,t);if(R.gap!==null&&R.gap!==0)cash.push(`रेजीको पैसा <b>मिलेन</b>। फेरि गन्नुहोस्।`)}
-  const money=cash.length;
+  const money=cash.length;if(bankLow)cash.push(bankLow);
   // extra checks (user, 2026-12-04): impossible numbers = hard; unusual numbers = check, can send with a reason
   if(t.cashless>t.regSales)hard.push(`क्यासलेस (${ny(t.cashless)}) कुल बिक्री (${ny(t.regSales)}) भन्दा बढी हुन सक्दैन। क्यासलेस वा बिक्रीको अंक जाँच्नुहोस्।`);
   else if(t.delIn&&t.expected<0)hard.push(`क्यासलेस + डेलिभरी (${ny(t.cashless+t.delivery)}) कुल बिक्री (${ny(t.regSales)}) भन्दा बढी भयो। अंक जाँच्नुहोस्।`);
