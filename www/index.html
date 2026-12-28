@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-twouM1re2Shm66TbXiNMqOTtghLBdRG5j1cOofRBDbY=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-tLrtvZQ30cvRE0c9blcT8gpjAlp9DvSFxFYz/4Q4Pgc=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -297,7 +297,16 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .gr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.gr.up{color:var(--ok)}.gr.dn{color:var(--bad)}.gr.na{color:var(--muted);font-weight:500}
 details.exb>summary.tsum{display:grid;grid-template-columns:1fr auto auto;column-gap:10px}.tsum>b small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}.tsum .gr{font-size:15px}
 table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}table.t.tt3 .hi{color:var(--ok)}table.t.tt3 .lo{color:var(--bad)}
-#trNav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 16px 14px}#trNav button{min-height:44px;padding:0 2px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}#trNav button.on{background:var(--brand);border-color:var(--brand);color:#fff}#trNav [data-v=no]{grid-column:span 2}
+#trNav,.wsl{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}#trNav::-webkit-scrollbar,.wsl::-webkit-scrollbar{display:none}
+#trNav{position:relative;margin:0 0 14px;padding:0 16px;border-bottom:1px solid #DDD5CB;gap:4px}#trNav button{flex:none;min-height:46px;padding:0 12px;border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;background:none;font:inherit;font-size:15.5px;font-weight:600;color:var(--ink2);white-space:nowrap;cursor:pointer}#trNav button.on{border-bottom-color:var(--brand);color:var(--brand);font-weight:700;background:var(--brand-soft)}
+.wpn{margin:0 16px 12px;padding:10px 12px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.wpn.pe{border-color:#E8CF97;background:#FBF1DC}.wpn>h3{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ink2)}.wpn.pe>h3{color:#6B4A08}.wpn>h3 svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wpb{display:flex;gap:2px;padding:3px;border-radius:10px;background:#EFDDB4}.wpb button{flex:1 1 auto;min-height:44px;padding:0 4px;border:0;border-radius:8px;background:none;font:inherit;font-size:14px;font-weight:600;color:#5E430C;white-space:nowrap;cursor:pointer}.wpb button[aria-pressed=true]{background:#8A5A06;color:#fff}
+.wpd{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:44px}.wpd>div{flex:1;min-width:0;text-align:center}.wpd b{display:block;font-size:18px;line-height:1.25;letter-spacing:-.2px}.wpd small{display:block;font-size:12.5px;line-height:1.35;color:#6B4A08}.wpd button{flex:none;width:44px;height:44px;border:1px solid #E8CF97;border-radius:10px;background:#fff;font:inherit;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}.wpd button:disabled{opacity:.35}.wpn.fx .wpd{margin-top:0;min-height:0}.wpn.fx .wpd>div{text-align:left}
+.wpc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.wpc label{min-width:0;font-size:12.5px;font-weight:600;color:#6B4A08}.wpc input{display:block;width:100%;min-width:0;height:44px;margin-top:3px;padding:0 8px;border:1px solid #E8CF97;border-radius:10px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.wbr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.wbr button{min-height:44px;padding:2px 4px;border:1px solid var(--line);border-radius:8px;background:var(--fill);font:inherit;font-size:14px;line-height:1.15;font-weight:600;color:var(--ink);cursor:pointer}.wbr button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wsl{margin:0 0 12px;padding:0 16px}.wsl button{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink2);white-space:nowrap;cursor:pointer}.wsl button[aria-pressed=true]{background:#E7E1D9;color:var(--ink);font-weight:700}
+#vTrend .wpn .seg{margin:0;background:#EFDDB4}#vTrend .wpn .seg button{min-height:44px;font-size:14px;color:#5E430C}#vTrend .wpn .seg button.on{background:#8A5A06;color:#fff;box-shadow:none}#vTrend .wpn .tstep{margin:8px 0 0}#vTrend .wpn .tstep b{color:var(--ink);font-size:18px}#vTrend .wpn .tstep small{color:#6B4A08}#vTrend .wpn .datebar{margin:0}#vTrend .wpn .datebar .d{min-height:44px;border:1px solid var(--line);background:var(--fill)}
+@media(min-width:700px){.wbr{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.wbr button{grid-column:auto!important}}@media(max-width:380px){.wpb button{font-size:13px;padding:0 2px}.wbr button{font-size:13px}}
 .tlead{margin:0;padding:0 16px 14px;font-size:15px;line-height:1.5;color:var(--ink)}.tdo{display:flex;align-items:flex-start;gap:10px;padding:11px 16px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}.tdo span{flex:1;min-width:0}
 .tev{padding:13px 16px;border-top:1px solid var(--line)}.tev small{display:block;font-size:13px;color:var(--muted)}.tev small b{color:var(--brand)}.tev h4{margin:3px 0 4px;font-size:15.5px;line-height:1.35}.tev p{margin:0 0 4px;font-size:14px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}.tev p.do{color:var(--ink);font-weight:600}.tev a,.tlk{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--brand)}
 .thr{display:flex;align-items:flex-end;gap:5px;height:150px;padding:4px 16px 12px}.thr div{flex:1;min-width:0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}.thr i{display:block;border-radius:4px 4px 0 0;background:#C9C2B8}.thr i.x{background:var(--brand)}
@@ -323,6 +332,7 @@ table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}ta
 .owd summary{display:flex;align-items:center;min-height:44px;gap:6px;list-style:none;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--brand)}.owd summary::-webkit-details-marker{display:none}.owd summary:after{content:"›";margin-left:auto;font-size:20px;line-height:1;color:var(--muted);transition:transform .2s}.owd[open] summary:after{transform:rotate(90deg)}.owd a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--brand)}
 .wl .owd{padding:0 16px;border-top:1px solid var(--line)}.wl .owd:first-child{border-top:0}.wl summary{display:block;position:relative;padding:12px 22px 12px 0;color:var(--ink);line-height:1.4}.wl summary:after{position:absolute;right:0;top:12px}
 .whm td b{display:inline-block;min-width:50px;padding:4px 6px;border-radius:6px;text-align:right;font-size:13.5px}#vTrend .whm th,#vTrend .whm td{padding:6px 5px}#vTrend .whm td:first-child{padding-left:14px}.whm .p{background:var(--ok-soft);color:var(--ok)}.whm .m{background:var(--bad-soft);color:var(--bad)}
+.wdt{display:block;margin-top:2px;font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
 .wlg{display:flex;flex-wrap:wrap;gap:4px 16px;padding:14px 16px 4px;font-size:14px}.wlg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--k);margin-right:6px}
 .wst{padding:4px 16px 12px}.wst small{font-size:13px;color:var(--muted)}.wst>div{display:flex;gap:2px;height:44px;margin-top:4px;border-radius:8px;overflow:hidden}.wst i{min-width:36px;color:#fff;font-style:normal;font-weight:700;font-size:16px;line-height:44px;text-align:center}
 .wst.thin{padding-bottom:8px}.wst.thin>div{height:28px}.wst.thin i{line-height:28px;font-size:13.5px;min-width:0}.wst small b{color:var(--ink)}
@@ -550,10 +560,11 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
   <div class="view hidden" id="vTrend">
     <div class="h1">Owner View</div><div class="sub" id="trUpd">Only you can see this</div>
     <div id="trNav"><button class="on" data-v="ad">Advice</button><button data-v="no">Notice Response</button><button data-v="gu">Guests</button><button data-v="se">Sellers</button><button data-v="ea">Eating</button><button data-v="sp">Speed</button><button data-v="ev">Events</button><button data-v="rv">Reviews</button><button data-v="mo">More</button></div>
-    <div class="wch" id="trSub"></div>
-    <div class="seg" id="trSeg"><button class="on" data-m="day">Daily</button><button data-m="week">Weekly</button><button data-m="month">Monthly</button></div>
-    <div class="datebar" id="trWhoBox"><label class="d"><svg class="ic" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><select id="trWho" aria-label="Branches"></select></label></div>
-    <div class="tstep" id="trStep"><button id="trPrev" aria-label="Earlier">‹</button><div><b id="trLab"></b><small id="trCmp"></small></div><button id="trNext" aria-label="Later">›</button></div>
+    <div class="wsl" id="trSub"></div>
+    <div class="wpn pe" id="trPerBox"><h3><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Period</h3>
+      <div class="seg" id="trSeg"><button class="on" data-m="day">Daily</button><button data-m="week">Weekly</button><button data-m="month">Monthly</button></div>
+      <div class="tstep" id="trStep"><button id="trPrev" aria-label="Earlier">‹</button><div><b id="trLab"></b><small id="trCmp"></small></div><button id="trNext" aria-label="Later">›</button></div></div>
+    <div class="wpn" id="trWhoBox"><h3><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></svg>Branch</h3><div class="datebar"><label class="d"><select id="trWho" aria-label="Branches"></select></label></div></div>
     <div id="trBody"></div>
   </div>
 
@@ -1278,7 +1289,7 @@ async function trOwnGet(){trOwnAt=Date.now();trOwnSt=trOwnSt==="on"?"on":"loadin
   trOwnSt=st;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}
 async function trQRget(){if(!isOwner()||!window.GB||!GB.readPrivate||Date.now()-trQRat<6e5)return;trQRat=Date.now();trOwnGet();owPhGet();if(trQRst!=="on")trQRst="loading";
   try{const d=await GB.readPrivate("mqr");if(!isOwner())return;trQRst="on";trQRload(d)}catch(e){if(!isOwner())return;trQRst=e&&e.code==="permission-denied"?"off":"err";trQRat=0;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}}
-function trWipe(){trQR=null;trOwn={};trOwnSt="off";trQRat=0;trQRst="off";trMsg={};trCamp=null;trMode="day";trOff=0;trWho="T";trView="ad";trSub="ov";owPer="week";owTyp="family";owCat=owSel=owEat=owGb=owNo="all";owNoN=40;$("trUpd").textContent="Only you can see this";trCharts.forEach(c=>c.destroy());trCharts=[];$("trBody").innerHTML="";$("trLab").textContent="";$("trCmp").textContent=""}
+function trWipe(){trQR=null;trOwn={};trOwnSt="off";trQRat=0;trQRst="off";trMsg={};trCamp=null;trMode="day";trOff=0;trWho="T";trView="ad";trSub="ov";owPer=owFam=owSp="week";owOff=0;owA=owZ="";owTyp="family";owCat=owSel=owEat=owGb=owNo="all";owNoN=40;$("trUpd").textContent="Only you can see this";trCharts.forEach(c=>c.destroy());trCharts=[];$("trBody").innerHTML="";$("trLab").textContent="";$("trCmp").textContent=""}
 const trNoQR=()=>trQRst==="loading"?"Loading QR orders…":trQRst==="err"?"QR orders could not be loaded. Open this tab again to retry.":trQRst==="on"?"No QR orders have arrived yet.":"The daily QR summary is not connected yet.";
 function trQRload(docs){const o={items:{},rows:[],visits:[],setc:[],menu:{}},nm=x=>String(x.n).replace(/ \(with meal\)$/,""),last={};for(const d of docs){const r=d;if(!r||!BRANCHES[r.branch]||!r.date||!Array.isArray(r.items))continue;if(r.sample)o.sample=true;
     o.visits.push([r.branch,r.date,num(r.visits),num(r.guests),num(r.kids)]);
@@ -1398,7 +1409,7 @@ const oKeys=()=>{const B=oO(oO(trOwn.stats).br);return GROUPS.T.list.filter(b=>O
 const oTab=(H,R,f)=>{const best=(k,g)=>{const c=R.map(r=>oN(r[k])).filter(x=>x!==null);return c.length>1?g(...c):NaN};return `<table class="t tt3"><thead><tr>${H.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${R.map(r=>`<tr><td>${esc(SHORT[r[0]])}</td>${r.slice(1).map((v,i)=>`<td><b class="${f.lo&&v===best(i+1,Math.min)?"lo":f.lo&&v===best(i+1,Math.max)?"hi":""}">${f.p(v)}</b></td>`).join("")}</tr>`).join("")}</tbody></table>`};
 /* ================= Owner View (owner only, user 2026-12-26: "remove customer trend in gb report and replace with this owner view") =================
    Facts are charts and big numbers; words are only for things that need the owner. Real sales always come from the daily reports. QR orders are partial, so they are labelled and used for trends only. */
-let owPer="week",owTyp="family",owCat="all",owSel="all",owEat="all",owGb="all",owPh=null,owPhAt=0;
+let owPer="week",owFam="week",owSp="week",owOff=0,owA="",owZ="",owTyp="family",owCat="all",owSel="all",owEat="all",owGb="all",owPh=null,owPhAt=0;
 const OWK=["family","normal","single"],OWN3={family:"Families",normal:"2+ adults",single:"One guest"},OWC={family:"#A86F08",normal:"#A8232A",single:"#2A78A8"},OWG=[["all","All food"],["curry","Curries"],["set","Sets"],["naan","Special naan"],["side","Sides"],["drink","Drinks"]];
 const nf=n=>Math.round(oN(n)??0).toLocaleString("en-US"),oMax=(R,f)=>Math.max(...R.map(r=>oN(f(r))??0),.01),oPart=(v,m)=>Math.max(0,Math.min(100,(oN(v)??0)/m*100)).toFixed(1),oAll=()=>GROUPS.T.list;
 // menu photos: a public file of this app without any sales data; the page works without it
@@ -1409,19 +1420,30 @@ const oList=(R,f,col)=>{const m=oMax(R,r=>r[1]);return `<div class="wb">${R.map(
 const oCols=(R,col,f)=>{const m=oMax(R,r=>r[1]);return `<div class="thr" style="--k:${col}">${R.map(([l,v,hot],i)=>`<div${hot?' class="we"':""}>${f?f(v,i):nf(v)}<i style="height:${Math.max(2,oPart(v,m)*.96).toFixed(0)}px"></i>${l}</div>`).join("")}</div>`};
 const oRank2=(R,col,no)=>{const m=oMax(R,r=>r[1]);return `<div class="wb">${R.map((r,i)=>`<div class="wr${no?" nn":""}">${no?"":`<em>${i+1}</em>`}${oPic(r[0])}<span>${oT(r[0])}${r[3]?` <q>${oT(r[3])}</q>`:""}${r[1]>0&&col?`<i style="width:${oPart(r[1],m)}%;background:${col}"></i>`:""}</span><b>${r[4]??nf(r[1])}${r[2]?`<small>${r[2]}</small>`:""}</b></div>`).join("")}</div>`};
 const oChips=(k,R,on)=>`<div class="wch" role="group">${R.map(([v,l])=>`<button data-ow="${k}" data-v="${esc(v)}" aria-pressed="${on===v}">${esc(l)}</button>`).join("")}</div>`;
-const oPerSeg=()=>`<div class="seg">${[["day","Day"],["week","Week"],["month","Month"]].map(([v,l])=>`<button data-ow="per" data-v="${v}" class="${owPer===v?"on":""}">${l}</button>`).join("")}</div>`;
+const oFamSeg=()=>`<div class="seg">${[["day","Day"],["week","Week"],["month","Month"]].map(([v,l])=>`<button data-ow="fam" data-v="${v}" class="${owFam===v?"on":""}">${l}</button>`).join("")}</div>`;
+/* Period panel and Branch panel (user 2026-12-28: "make panel distinctive", first day, week, month and custom). A page whose numbers come for fixed dates only shows those dates and no buttons. */
+const OWIC={pe:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',br:'<svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></svg>'};
+const OWP5=[["day","Day"],["week","Week"],["month","Month"],["custom","Custom"],["all","All time"]];
+const owDates=()=>{if(isDay(owA)&&isDay(owZ))return;owZ=addDays(bizDay(),-1);owA=addDays(owZ,-6)};
+const owBad=()=>!isDay(owA)||!isDay(owZ)?"Choose both dates.":owA>owZ?"Choose a start date before the end date.":trSpan(owA,owZ).length>366?"Choose one year or less.":"";
+const oPeriod=(k,on,R,lab,sub,nav)=>`<section class="wpn pe"><h3>${OWIC.pe}Period</h3><div class="wpb" role="group" aria-label="Period">${R.map(([v,l])=>`<button data-ow="${k}" data-v="${v}" aria-pressed="${on===v}">${l}</button>`).join("")}</div>${on==="custom"?`<div class="wpc"><label>From<input type="date" data-owd="A" value="${esc(owA)}" max="${bizDay()}"></label><label>To<input type="date" data-owd="Z" value="${esc(owZ)}" max="${bizDay()}"></label></div>`:""}<div class="wpd">${nav?`<button data-ow="off" data-v="1" aria-label="Earlier"${nav[0]?"":" disabled"}>‹</button>`:""}<div><b>${lab}</b>${sub?`<small>${sub}</small>`:""}</div>${nav?`<button data-ow="off" data-v="-1" aria-label="Later"${nav[1]?"":" disabled"}>›</button>`:""}</div></section>`;
+const oFixed=(o,sub)=>oSpan(oO(o))?`<section class="wpn pe fx"><h3>${OWIC.pe}Period</h3><div class="wpd"><div><b>${oSpan(o)}</b><small>${sub}</small></div></div></section>`:"";
+const oBranch=(k,all,L,on)=>`<section class="wpn"><h3>${OWIC.br}Branch</h3><div class="wbr" role="group" aria-label="Branch">${[["all",all],...L.map(b=>[b,SHORT[b]])].map(([v,l],i)=>`<button data-ow="${k}" data-v="${v}" aria-pressed="${on===v}"${i?"":` style="grid-column:span ${3-L.length%3}"`}>${esc(l)}</button>`).join("")}</div></section>`;
+const oSlide=(k,R,on)=>`<div class="wsl" role="group">${R.map(([v,l])=>`<button data-ow="${k}" data-v="${esc(v)}" aria-pressed="${on===v}">${esc(l)}</button>`).join("")}</div>`;
 const oMore=(k,sum,body)=>`<details class="owd" data-ex="${esc("ow_"+k)}"${EXOPEN.has("ow_"+k)?" open":""}><summary>${sum}</summary>${body}</details>`;
 const oH=t=>`<h2 class="wh">${t}</h2>`,oQ=o=>`<div class="tnote">QR orders only${oSpan(o)?", "+oSpan(o):""}.</div>`;
 const oKpi=R=>`<div class="tk">${R.map(([l,v,g])=>`<div><small>${l}</small><b>${v}</b>${g===undefined||g===null?"":grw(g)}</div>`).join("")}</div>`;
 /* ---- Advice ---- */
-function owAdvice(){const D=Object.fromEntries(oAll().map(b=>[b,reportsFor(b)])),L=oAll(),A=oO(trOwn.advice),S=oO(trOwn.stats),ref=trRef(D,L,owPer);let h=oOld()+oPerSeg();
+function owAdvice(){const D=Object.fromEntries(oAll().map(b=>[b,reportsFor(b)])),L=oAll(),A=oO(trOwn.advice),S=oO(trOwn.stats),cu=owPer==="custom",bad=cu?owBad():"",ref=cu?(bad?null:owZ):trRef(D,L,owPer);let h="";
   const it=oL(A.items).filter(x=>oT(x.title)&&brOpen(x)),mine=it.filter(x=>!["day","week","month"].includes(x.period)||x.period===owPer),urg=x=>oLv(oS(x.level))[0]==="r";
   const U=(owPer==="day"?[]:it.filter(x=>x.period==="day"&&urg(x))).concat(mine.filter(urg)),R=mine.filter(x=>!urg(x)).sort((x,y)=>oRank(x)-oRank(y)),key=x=>oS(x.br)+oS(x.title);
-  let c=null,C=[],P=null;
-  if(ref){P=trPeriod(ref,owPer,0);c=trCalc(D,L,P.days,P.prev);C=L.map(b=>[b,trCalc(D,[b],P.days,P.prev)]);const z=P.days[P.days.length-1],miss=L.length*P.days.length-c.A.n;
+  let c=null,C=[],P=null;const head=()=>oOld()+oPeriod("per",owPer,OWP5.slice(0,4),bad||(P?owPer==="day"?fmtD(ref,{weekday:"short",day:"numeric",month:"short"}):spanLab(P.days[0],P.days[P.days.length-1]):"No reports yet"));
+  if(ref){P=trPeriod(ref,owPer,0);if(cu){const d=trSpan(owA,owZ),n=Math.ceil(d.length/7)*7;P={days:d,prev:x=>addDays(x,-n)}}c=trCalc(D,L,P.days,P.prev);C=L.map(b=>[b,trCalc(D,[b],P.days,P.prev)]);const z=P.days[P.days.length-1],miss=L.length*P.days.length-c.A.n;
     h+=oKpi([["Real sales",yen(c.A.sales),c.G.sales],["Guests",c.A.gn?nf(c.A.guests):"–",c.G.guests],["Per guest",c.spend?yen(c.spend):"–",c.G.spend]])+`<p class="hint">GB Report, ${spanLab(P.days[0],z)}${c.okS?`, compared with ${spanLab(P.prev(P.days[0]),P.prev(z)||monthEnd(P.prev(P.days[0]).slice(0,7)))}`:""}.${miss?` ${miss} report${miss>1?"s are":" is"} missing.`:""}</p>`}
-  else h+=`<div class="live ${ownState==="off"?"off":"loading"}">${ownState==="off"?"Online reports unavailable.":ownState==="live"?"No reports yet.":"Loading reports…"}</div>`;
-  if(isObj(trOwn.advice)){
+  else if(!bad)h+=`<div class="live ${ownState==="off"?"off":"loading"}">${ownState==="off"?"Online reports unavailable.":ownState==="live"?"No reports yet.":"Loading reports…"}</div>`;
+  h=head()+h;if(bad)return h;
+  if(cu)h+=`<p class="hint">Written advice is made for Day, Week and Month only.</p>`;
+  else if(isObj(trOwn.advice)){
     h+=oH("Needs you now")+(U.map((x,i)=>`<section class="tc wa"><em>${i+1}</em><div><small><b>${oT(x.br)}</b>${oT(x.dates)?" · "+oT(x.dates):""}</small><h4>${oT(x.title)}</h4>${oT(x.do)?`<p>${oT(x.do)}</p>`:""}${oT(x.why)?oMore("u"+key(x),"Why",`<p>${oT(x.why)}</p>`):""}</div></section>`).join("")||`<section class="tc"><div class="tnote ok" style="border:0">✓ Nothing urgent.</div></section>`);
     if(R.length)h+=oH("To look at")+`<section class="tc wl">${R.map(x=>oMore("l"+key(x),`<b>${oT(x.br)}</b> ${oT(x.title)}`,`${oT(x.dates)?`<p class="mu">${oT(x.dates)}</p>`:""}${oT(x.why)?`<p>${oT(x.why)}</p>`:""}${oT(x.do)?`<p class="wdo">${oT(x.do)}</p>`:""}${oT(x.gain)?`<p class="wg">${oT(x.gain)}</p>`:""}`)).join("")}</section>`}
   else h+=oNone("Advice");
@@ -1445,7 +1467,7 @@ function owTypes(b){const X=oO(oO(trOwn.stats).types),A=oO(X.types);if(b==="all"
   const n=k=>{const r=oA(oO(A[k]).br).find(r=>Array.isArray(r)&&r[0]===b);return r&&oN(r[1])>0?r[1]:0},t=OWK.reduce((q,k)=>q+n(k),0);return{T:t?Object.fromEntries(OWK.map(k=>[k,{tables:n(k),share:n(k)/t*100}])):{},week:null}}
 const oStack=(K,T,f)=>`<div>${K.map(k=>{const v=Math.max(0,oN(T[k][f])??0);return v?`<i style="flex:${Math.max(.1,v)} 1 0;background:${OWC[k]}">${v>=7?pc0(v):""}</i>`:""}).join("")}</div>`;
 function owGuests(){const S=trOwn.stats;if(!isObj(S))return oOld()+oNone("Guests");const X=oO(S.types),all=!oAll().includes(owGb),one=all?"":esc(SHORT[owGb]),L=all?oAll():[owGb],C=oO(X.types),{T,week,days}=owTypes(all?"all":owGb),K=OWK.filter(k=>isObj(T[k])&&oN(T[k].tables)>0),nT=K.reduce((q,k)=>q+T[k].tables,0);
-  let h=oOld()+oChips("gb",[["all","Whole company"],...oAll().map(b=>[b,SHORT[b]])],all?"all":owGb);
+  let h=oOld()+oFixed(X,"The QR app sends guest types for these dates only.")+oBranch("gb","Whole company",oAll(),all?"all":owGb);
   // real guests first: the daily reports count everybody, QR only some
   if(isDay(X.from)&&isDay(X.to)&&X.from<=X.to){const D=Object.fromEntries(L.map(b=>[b,reportsFor(b)])),d=trSpan(X.from,X.to).slice(0,62),c=trCalc(D,L,d,()=>null),ys={};for(const b of L){const o=owTypes(b).T,v=OWK.map(k=>oN(oO(o[k]).sales));if(v.some(x=>x!==null))ys[b]=v.reduce((q,x)=>q+(x??0),0)}const cv=owCover(D,Object.keys(ys),d,ys,-1);
     if(c.A.n)h+=oKpi([["Real guests",c.A.gn?nf(c.A.guests):"–"],["Per guest",c.spend?yen(c.spend):"–"],["QR covers",cv===null||cv>130?"–":pc0(Math.min(100,cv))+"<small>of eat-in sales</small>"]])+`<p class="hint">Real guests: GB Report, ${oSpan(X)}, ${all?`all ${oAll().length} branches`:one}.${c.A.n-c.A.gn?` ${c.A.n-c.A.gn} report${c.A.n-c.A.gn>1?"s have":" has"} no guest number.`:""}</p>`}
@@ -1470,33 +1492,46 @@ function owGuests(){const S=trOwn.stats;if(!isObj(S))return oOld()+oNone("Guests
     h+=tips.map(x=>`<section class="tc wtr">${oPic(oS(x.pic))}<div><h4>${oT(x.do)}</h4>${oT(x.gain)?`<p class="wg">${all?"":"Whole company: "}${oT(x.gain)}</p>`:""}${oT(x.why)?oMore("t"+typ+oS(x.do),"Why",`<p>${oT(x.why)}</p>`):""}</div></section>`).join("")}
     else if(!all)h+=`<section class="tc"><div class="tnote" style="border:0">Spend and dishes for ${one} arrive with the next QR update.</div></section>`}
   else h+=tCard(all?"Who eats in the whole company":"Who eats at "+one,"",`<div class="tnote">${all||!isObj(X.types)?"Guest types arrive with the next QR update.":`${one} has no QR orders, so guest types are not known. Only the real numbers above are shown.`}</div>`);
-  const f=oO(oO(S.family)[owPer]),FR=oA(f.br).filter(r=>Array.isArray(r)&&L.includes(r[0])&&[r[2],r[3],r[4]].every(x=>oN(x)!==null&&x>=0)&&r[3]>0&&r[2]<=r[3]),s=[2,3,4].map(i=>FR.reduce((q,r)=>q+r[i],0));
-  if(isObj(S.family)&&(all||K.length)){h+=oH("Families with children"+(all?"":", "+one))+oPerSeg();h+=s[1]?oKpi([["Of tables",pc0(s[0]/s[1]*100)],["Family tables",`${nf(s[0])}<small>of ${nf(s[1])}</small>`],["Children",nf(s[2])]])+`<section class="tc">${oList(FR.map(r=>[esc(SHORT[r[0]]),r[2]/r[3]*100,r]).sort((x,y)=>y[1]-x[1]),(v,r)=>`${pc0(v)}<small>${r[2][2]} of ${r[2][3]}</small>`,OWC.family)}${oQ(f)}</section>`:`<section class="tc"><div class="tnote" style="border:0">No QR tables in this period.</div></section>`}
+  const f=oO(oO(S.family)[owFam]),FR=oA(f.br).filter(r=>Array.isArray(r)&&L.includes(r[0])&&[r[2],r[3],r[4]].every(x=>oN(x)!==null&&x>=0)&&r[3]>0&&r[2]<=r[3]),s=[2,3,4].map(i=>FR.reduce((q,r)=>q+r[i],0));
+  if(isObj(S.family)&&(all||K.length)){h+=oH("Families with children"+(all?"":", "+one))+oFamSeg();h+=s[1]?oKpi([["Of tables",pc0(s[0]/s[1]*100)],["Family tables",`${nf(s[0])}<small>of ${nf(s[1])}</small>`],["Children",nf(s[2])]])+`<section class="tc">${oList(FR.map(r=>[esc(SHORT[r[0]]),r[2]/r[3]*100,r]).sort((x,y)=>y[1]-x[1]),(v,r)=>`${pc0(v)}<small>${r[2][2]} of ${r[2][3]}</small>`,OWC.family)}${oQ(f)}</section>`:`<section class="tc"><div class="tnote" style="border:0">No QR tables in this period.</div></section>`}
   return h}
-/* ---- Sellers: the QR app's list (stats.sell); without it, the same list worked out from the daily QR summaries ---- */
-function owSell(){const Z=oO(trOwn.stats).sell,o={};
-  if(isObj(Z))for(const b of oAll())if(Object.hasOwn(Z,b)&&isObj(Z[b])){const R=oA(Z[b].rows).filter(r=>Array.isArray(r)&&oS(r[0])&&[r[2],r[3],r[4]].every(x=>oN(x)!==null)).map(r=>[oS(r[0]),oS(r[1]),r[2],r[3],r[4],oS(r[5]),oN(r[6])??0]);if(R.length)o[b]={rows:R,days:oN(Z[b].days),off:oA(Z[b].off).map(oS).filter(Boolean)}}
-  if(Object.keys(o).length)return{o,sp:oSpan(oO(oO(trOwn.stats).types))};if(!trQR)return null;
-  const KD={Curry:"curry","Soup curry":"curry",Set:"set","Naan upgrade":"naan",Side:"side",Drink:"drink"},G={},Q={};let a="9",z="";const at=(b,i)=>((Q[b]??={})[i]??=[0,0,0]);
-  for(const [b,d,,g] of trQR.visits){(G[b]??=[0,0])[0]+=g;G[b][1]++;if(d<a)a=d;if(d>z)z=d}
-  for(const [b,,i,q,y] of trQR.rows){const x=at(b,i);x[0]+=q;x[1]+=q;x[2]+=y}for(const [b,,i,q] of trQR.setc)at(b,i)[0]+=q;for(const b in trQR.menu)for(const [i] of trQR.menu[b])at(b,i);
-  for(const b in Q){if(!G[b])continue;const R=[];for(const i in Q[b]){const k=KD[(trQR.items[i]||{}).g];if(!k)continue;let oq=0,og=0;for(const c in Q)if(c!==b&&Q[c][i]&&G[c]){oq+=Q[c][i][0];og+=G[c][0]}R.push([i,k,...Q[b][i],"",og?oq/og*G[b][0]:0])}if(R.length)o[b]={rows:R,days:G[b][1],off:[]}}
-  return Object.keys(o).length?{o,sp:a<=z?spanLab(a,z):""}:null}
-function owSellers(){const Y=owSell();if(!Y)return oOld()+tCard("Sellers","",`<div class="tnote">${trNoQR()}</div>`);const Z=Y.o,K=oAll().filter(b=>Z[b]),all=!Z[owSel];let L;
+/* ---- Sellers for any dates: added up from the daily QR summaries (user 2026-12-28: "top sellers for that day or month"). stats.sell covers only one fixed period, so it gives the spelling and the notes (Lunch only, Sold out now), and stands in for All time while the daily summaries are not here. ---- */
+function owSellFix(){const Z=oO(oO(trOwn.stats).sell),o={};
+  for(const b of oAll())if(Object.hasOwn(Z,b)&&isObj(Z[b])){const R=oA(Z[b].rows).filter(r=>Array.isArray(r)&&oS(r[0])&&[r[2],r[3],r[4]].every(x=>oN(x)!==null)).map(r=>[oS(r[0]),oS(r[1]),r[2],r[3],r[4],oS(r[5]),oN(r[6])??0]);if(R.length)o[b]={rows:R,days:oN(Z[b].days),off:oA(Z[b].off).map(oS).filter(Boolean)}}
+  return o}
+const OWKD={Curry:"curry","Soup curry":"curry",Set:"set","Naan upgrade":"naan",Side:"side",Drink:"drink"};
+/* the daily summaries write paid naan as "Cheese naan upgrade"; count it with the plain name. Plain sides that are not dishes are left out, as in stats.sell (QR project, 2026-12-28). */
+const OWNOT=/^(plain naan|rice|turmeric rice|oomori|container|other paid option)$|topping/i;
+function owSell(from,to){const F=owSellFix(),nm=new Map(),nt={},off={},o={},G={},Q={},kd=new Map(),low=x=>x.toLowerCase(),at=(b,i)=>{const g=(trQR.items[i]||{}).g,n=g==="Naan upgrade"?i.replace(/ upgrade$/i,""):i,k=low(n);if(!nm.has(k))nm.set(k,n);if(!kd.has(k)||g==="Naan upgrade")kd.set(k,OWKD[g]);return((Q[b]??={})[k]??=[0,0,0])},inn=d=>d>=from&&d<=to;
+  for(const n in oO(oO(trOwn.stats).pic))nm.set(low(n),n); // photos are found by the exact spelling
+  for(const b in F){nt[b]=new Map(F[b].rows.map(r=>[low(r[0]),r[5]]));off[b]=new Set(F[b].off.map(low));for(const r of F[b].rows)nm.set(low(r[0]),r[0])}const fk=new Map();for(const b in F)for(const r of F[b].rows)fk.set(low(r[0]),r[1]);
+  for(const [b,d,,g] of trQR.visits)if(inn(d)&&oAll().includes(b)){(G[b]??=[0,0])[0]+=g;G[b][1]++}
+  for(const [b,d,i,q,y] of trQR.rows)if(inn(d)&&G[b]){const x=at(b,i);x[0]+=q;x[1]+=q;x[2]+=y}
+  for(const [b,d,i,q] of trQR.setc)if(inn(d)&&G[b])at(b,i)[0]+=q;
+  for(const b in trQR.menu)if(G[b])for(const [i] of trQR.menu[b])at(b,i);
+  for(const b in Q){const R=[];for(const i in Q[b]){const k=fk.get(i)||kd.get(i);if(!k||OWNOT.test(nm.get(i))||off[b]&&off[b].has(i)&&!Q[b][i][0])continue;let oq=0,og=0;for(const c in Q)if(c!==b&&Q[c][i]){oq+=Q[c][i][0];og+=G[c][0]}R.push([nm.get(i),k,...Q[b][i],(nt[b]&&nt[b].get(i))||"",og?oq/og*G[b][0]:0])}if(R.length)o[b]={rows:R,days:G[b][1],off:F[b]?F[b].off:[]}}
+  return o}
+function owSellers(){const V=trQR?trQR.visits.filter(v=>oAll().includes(v[0])):[],D=V.map(v=>v[1]).sort(),d0=D[0],d1=D[D.length-1],cu=owSp==="custom";let Y=null,lab="",sub="",nav=null;
+  if(d0){let a=d0,z=d1;if(cu){lab=owBad();a=owA;z=owZ}else if(owSp!=="all"){const P=trPeriod(d1,owSp,owOff).days;a=P[0];z=P[P.length-1];nav=[a>d0,owOff>0]}
+    if(!lab){Y={o:owSell(a,z)};lab=a===z?fmtD(a,{weekday:"short",day:"numeric",month:"short"}):spanLab(a,z);const mine=V.filter(v=>v[0]===owSel).map(v=>v[1]).sort()[0],f=mine||d0;if(owSp==="all"||a<f)sub=`${mine?esc(SHORT[owSel])+" ":""}QR orders start ${fmtD(f)}`;Y.sp=lab}}
+  else{const o=owSellFix();if(owSp==="all"&&Object.keys(o).length){lab=oSpan(oO(oO(trOwn.stats).types))||"All QR orders";Y={o,sp:lab}}else lab=trNoQR()}
+  const BL=oKeys().length?oKeys():oAll().filter(b=>V.some(v=>v[0]===b)),head=oOld()+oPeriod("sp",owSp,OWP5,lab,sub,nav)+(BL.length?oBranch("sel","All branches",BL,BL.includes(owSel)?owSel:"all"):"");
+  if(!Y)return head;if(!Object.keys(Y.o).length||(BL.includes(owSel)&&!Y.o[owSel]))return head+`<section class="tc"><div class="tnote" style="border:0">No QR orders${BL.includes(owSel)?" at "+esc(SHORT[owSel]):""} in this period.</div></section>`;
+  const Z=Y.o,K=oAll().filter(b=>Z[b]),all=!Z[owSel];let L;
   if(all){const by=new Map();for(const k of K)for(const r of Z[k].rows){const x=by.get(r[0])||[r[0],r[1],0,0,0,"",0,0];x[2]+=r[2];x[3]+=r[3];x[4]+=r[4];x[7]++;if(r[5]&&r[5]!=="Sold out now")x[5]=r[5];by.set(r[0],x)}
     L=[...by.values()].map(x=>{if(x[7]<K.length)x[5]=x[7]+(x[7]===1?" branch":" branches");return x})}else L=Z[owSel].rows.slice();
   const ai=owCat==="all"?3:2,n=owCat==="all"?10:6;L=L.filter(r=>owCat==="all"?r[1]!=="drink":r[1]===owCat);
   const top=[...L].sort((a,b)=>b[ai]-a[ai]||b[4]-a[4]).slice(0,n).filter(r=>r[ai]>0),lowAll=L.filter(r=>r[5]!=="Sold out now"&&!top.includes(r)).sort((a,b)=>a[ai]-b[ai]||b[6]-a[6]||a[4]-b[4]),zero=lowAll.filter(r=>!r[ai]),low=lowAll.slice(0,n);
   const sm=r=>owCat==="curry"?`${nf(r[2]-r[3])} in sets`:"",R=(l,z0)=>l.map(r=>[r[0],r[ai],z0&&!r[ai]?"":sm(r),r[5]]);
-  let h=oOld()+oChips("sel",[["all","All branches"],...K.map(b=>[b,SHORT[b]])],all?"all":owSel)+oChips("cat",OWG,owCat);
-  h+=tCard(`<i class="wup">▲</i> Top sellers`,"pieces",top.length?oRank2(R(top),"#1E7B46"):`<div class="tnote">Nothing sold yet.</div>`)+tCard(`<i class="wdn">▼</i> Worst sellers`,"pieces",(low.length?oRank2(R(low,1),""):`<div class="tnote">None.</div>`)+(zero.length>low.length?`<div class="wl">${oMore("zero",`All ${zero.length} with no sale`,`<p>${zero.map(r=>oT(r[0])).join(", ")}</p>`)}</div>`:""));
-  h+=`<p class="hint">QR orders only${all?(Y.sp?", "+Y.sp:""):Z[owSel].days?`, last ${nf(Z[owSel].days)} days with orders`:""}.${owCat==="all"?" Curries chosen inside sets are under Curries.":""}${!all&&Z[owSel].off.length?" Sold out now, so left out: "+Z[owSel].off.map(oT).join(", ")+".":""}</p>`;
+  const wh=`${all?"All branches":esc(SHORT[owSel])}, ${Y.sp}`;let h=head+oSlide("cat",OWG,owCat);
+  h+=tCard(`<i class="wup">▲</i> Top sellers<small class="wdt">${wh}</small>`,"pieces",top.length?oRank2(R(top),"#1E7B46"):`<div class="tnote">Nothing sold yet.</div>`)+tCard(`<i class="wdn">▼</i> Worst sellers<small class="wdt">${wh}</small>`,"pieces",(low.length?oRank2(R(low,1),""):`<div class="tnote">None.</div>`)+(zero.length>low.length?`<div class="wl">${oMore("zero",`All ${zero.length} with no sale`,`<p>${zero.map(r=>oT(r[0])).join(", ")}</p>`)}</div>`:""));
+  h+=`<p class="hint">QR orders only, ${Y.sp}${!all&&Z[owSel].days?` (${nf(Z[owSel].days)} day${Z[owSel].days===1?"":"s"} with orders)`:""}.${owCat==="all"?" Curries chosen inside sets are under Curries."+(trQR?" Takeout is included. The lunch curry of the day is counted under that name.":""):""}${!all&&Z[owSel].off.length?" Sold out now, so left out: "+Z[owSel].off.map(oT).join(", ")+".":""}</p>`;
   if(!all){const P=Z[owSel].rows.filter(r=>r[6]>=6&&r[2]<=r[6]/2&&r[5]!=="Sold out now"&&r[5]!=="Lunch only").sort((a,b)=>b[6]-b[2]-a[6]+a[2]).slice(0,6);
     h+=oH("Sells better at your other branches")+`<section class="tc">${P.length?`<div class="wlg"><span style="--k:#A8232A">${esc(SHORT[owSel])}</span><span style="--k:#B9ACA0">Normal for this many guests</span></div><div class="wb">${P.map(r=>`<div class="wpr">${oPic(r[0])}<div>${oT(r[0])}<div><u><i style="width:${oPart(r[2],r[6])}%;background:#A8232A"></i></u><span>${nf(r[2])} sold</span></div><div><u><i style="width:100%;background:#B9ACA0"></i></u><span>${nf(r[6])} normal</span></div></div></div>`).join("")}</div>`:`<div class="tnote ok" style="border:0">✓ No clear gap.</div>`}</section>`}
   return h}
 /* ---- Eating ---- */
 function owEating(){const S=trOwn.stats;if(!isObj(S))return oOld()+oNone("Eating");const K=oKeys(),B=S.br;if(!K.length)return oNone("Eating");const all=!K.includes(owEat);
-  let h=oOld()+oChips("eat",[["all","All branches"],...K.map(b=>[b,SHORT[b]])],all?"all":owEat);
+  let h=oOld()+oFixed(S,"The QR app sends this page for these dates only.")+oBranch("eat","All branches",K,all?"all":owEat);
   if(all){const one=(f,g)=>K.map(b=>[esc(SHORT[b]),g?g(B[b]):oN(B[b][f])]).sort((x,y)=>(y[1]??-1)-(x[1]??-1)),av=oO(S.avg),Y=v=>oN(v)===null?"–":yen(v);
     h+=oH("Yen each guest spends on extras")+[["drink","Drinks"],["side","Side dishes"],["naan","Paid naan"]].map(([f,l])=>tCard(l,oN(av[f])===null?"":"average "+yen(av[f]),oList(one(f),Y,r=>oN(av[f])!==null&&(r[1]??0)<av[f]*.8?"#A8232A":""))).join("")+`<p class="hint">Red is 20% or more below the average.</p>`;
     h+=oH("Spend per guest")+tCard("Lunch","",oList(one("lunch"),Y))+tCard("Dinner","",oList(one("dinner"),Y))+tCard("Tables with one guest","",oList(one("",b=>oN(oA(b.party)[0])),pc0,OWC.single))}
@@ -1509,7 +1544,7 @@ function owEating(){const S=trOwn.stats;if(!isObj(S))return oOld()+oNone("Eating
 /* ---- Speed ---- */
 function owSpeed(){const S=trOwn.stats;if(!isObj(S))return oOld()+oNone("Speed");const K=oKeys(),B=S.br,P=oO(S.print);if(!K.length)return oNone("Speed");const mn=v=>oN(v)===null?"–":v.toFixed(v<10?1:0)+" min",by=f=>K.map(b=>[esc(SHORT[b]),oN(B[b][f])]).sort((x,y)=>(y[1]??-1)-(x[1]??-1)),first=(r,i)=>i?"":"#A8232A",
     L=oA(P.slow).filter(x=>Array.isArray(x)&&oAll().includes(x[1])&&/^\d\d-\d\d \d\d:\d\d$/.test(oS(x[0]))&&oN(x[3])!==null);
-  return oOld()+tCard("From order to all served","half are faster",oList(by("wait"),mn,first)+`<div class="tnote">Timed by the button staff press. A late press looks like slow food.</div>`)
+  return oOld()+oFixed(S,"The QR app sends this page for these dates only.")+tCard("From order to all served","half are faster",oList(by("wait"),mn,first)+`<div class="tnote">Timed by the button staff press. A late press looks like slow food.</div>`)
     +tCard("Can you trust the time?","",oTab(["","Button used","Pressed together","Over 20 min"],K.map(b=>[b,oN(B[b].btn),oN(B[b].together),oN(B[b].over20)]),{p:pc0})+`<div class="tnote">Pressed together: within 15 seconds of another order.</div>`)
     +tCard("From scan to first order","",oList(by("toOrder"),mn,first))
     +tCard("Orders late to the kitchen",oN(P.n)===null?"":`${L.length} of ${nf(P.n)}`,L.map(x=>`<div class="ti"><div><b>${esc(SHORT[x[1]])}, table ${oT(x[2])}</b><small>${fmtD("2024-"+x[0].slice(0,5))}, ${x[0].slice(6)}</small></div><b style="color:var(--bad)">${x[3]>90?Math.round(x[3]/60)+" min":Math.round(x[3])+" sec"}</b></div>`).join("")+`<div class="tnote${L.length?"":" ok"}">${L.length?"Over 30 seconds to print.":"✓ Every order printed within 30 seconds."}${oN(P.med)===null?"":` Usual: ${nf(P.med)} seconds.`}</div>`)+`<p class="hint">QR orders only, ${oSpan(S)}.</p>`}
@@ -1554,9 +1589,10 @@ function trTable(rows,ph,nh){return `<table class="t tt3"><thead><tr><th></th><t
 function renderTrend(kept){
   if(!isOwner()){trWipe();return}if(!kept){trQRget();if(trView==="no"&&trOwnSt!=="loading"&&Date.now()-trOwnAt>6e4)trOwnGet()}const dy=trMode==="day";trCharts.forEach(c=>c.destroy());trCharts=[];
   $("trWho").innerHTML=`<option value="T">All ${GROUPS.T.list.length} branches</option><option value="B">AEON/OBC</option><option value="A">Non AEON</option>`+GROUPS.T.list.map(b=>`<option value="${b}">${esc(BRANCHES[b].name)}</option>`).join("");$("trWho").value=trWho;
-  document.querySelectorAll("#trSeg button").forEach(x=>x.classList.toggle("on",x.dataset.m===trMode));document.querySelectorAll("#trNav button").forEach(x=>x.classList.toggle("on",x.dataset.v===trView));
+  document.querySelectorAll("#trSeg button").forEach(x=>x.classList.toggle("on",x.dataset.m===trMode));document.querySelectorAll("#trNav button").forEach(x=>{const on=x.dataset.v===trView;x.classList.toggle("on",on);if(on&&!kept){const n=$("trNav");n.scrollLeft=x.offsetLeft-(n.clientWidth-x.offsetWidth)/2}}); // the open page stays in sight on the sliding row
+ 
   const own=TROWN[trView],up=oAt(),sd=oO(trOwn.stats).to;$("trUpd").textContent=up?`Advice ${oWhen(up)}${isDay(sd)?" · QR orders to "+fmtD(sd):""}`:"Only you can see this";
-  for(const i of ["trSeg","trStep","trWhoBox"])$(i).classList.toggle("hidden",!!own);$("trSub").classList.toggle("hidden",!!own);if(own){$("trBody").innerHTML=own();return} // these pages have their own dates
+  for(const i of ["trPerBox","trWhoBox"])$(i).classList.toggle("hidden",!!own);$("trSub").classList.toggle("hidden",!!own);if(own){$("trBody").innerHTML=own();return} // these pages have their own dates
   $("trSub").innerHTML=[["ov","Check first"],["br","Branches"],["cp","Campaign"]].map(([v,l])=>`<button data-v="${v}" aria-pressed="${trSub===v}">${l}</button>`).join("");
   const D=Object.fromEntries(GROUPS.T.list.map(b=>[b,reportsFor(b)])),L=trList(),ref=trRef(D,L),wk=trMode!=="month";
   if(!ref){$("trLab").textContent="No reports yet";$("trCmp").textContent="";$("trPrev").disabled=$("trNext").disabled=true;$("trBody").innerHTML=`<div class="live ${ownState==="off"?"off":"loading"}">${ownState==="off"?"Online reports unavailable.":ownState==="live"?"No reports from this selection yet.":"Loading reports…"}</div>`;return}
@@ -1606,8 +1642,11 @@ function renderTrend(kept){
 $("trSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){trMode=b.dataset.m;trOff=0;renderTrend()}});
 $("trNav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){trView=b.dataset.v;renderTrend();$("vTrend").scrollTop=0}});
 $("trSub").addEventListener("click",e=>{const b=e.target.closest("button");if(b){trSub=b.dataset.v;renderTrend()}});
-const OWSET={no:v=>{owNo=v;owNoN=40},noN:()=>owNoN+=40,per:v=>owPer=v,typ:v=>owTyp=v,cat:v=>owCat=v,sel:v=>owSel=v,eat:v=>owEat=v,gb:v=>owGb=v};
+const OWSET={no:v=>{owNo=v;owNoN=40},noN:()=>owNoN+=40,per:v=>{owPer=v;if(v==="custom")owDates()},fam:v=>owFam=v,sp:v=>{owSp=v;owOff=0;if(v==="custom")owDates()},off:v=>owOff=Math.max(0,owOff+(+v||0)),typ:v=>owTyp=v,cat:v=>owCat=v,sel:v=>owSel=v,eat:v=>owEat=v,gb:v=>owGb=v};
 $("trBody").addEventListener("click",e=>{const b=e.target.closest("[data-ow]");if(!b||!OWSET[b.dataset.ow])return;OWSET[b.dataset.ow](b.dataset.v);const y=$("vTrend").scrollTop;renderTrend(1);$("vTrend").scrollTop=y});
+$("trBody").addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.owd;if(!k||!isOwner()||!TROWN[trView])return;if(k==="A")owA=e.target.value;else owZ=e.target.value;
+  const t=document.createElement("div"),old=$("trBody").querySelector(".wpn.pe");t.innerHTML=TROWN[trView]();const nu=t.querySelector(".wpn.pe");if(!old||!nu)return;
+  old.querySelector(".wpd").replaceWith(nu.querySelector(".wpd"));while(old.nextSibling)old.nextSibling.remove();while(nu.nextSibling)old.parentNode.append(nu.nextSibling)});
 $("trWho").addEventListener("change",e=>{trWho=e.target.value;trOff=0;trCamp=null;renderTrend()});
 $("trBody").addEventListener("click",e=>{const b=e.target.closest("[data-trmsg]");if(b&&trMsg[b.dataset.trmsg])shareText(trMsg[b.dataset.trmsg])});
 $("trPrev").onclick=()=>{trOff++;renderTrend()};$("trNext").onclick=()=>{if(trOff)trOff--;renderTrend()};
