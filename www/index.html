@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-N+fMpshPDCxUHu/tFPtifT2SvRreoJXSnuSDWhdz+Fo=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ckrKqi9D2UDF36tGpTNRu6nptGAHM+vZeqN2ctCA9tI=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -326,6 +326,7 @@ table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}ta
 .wlg{display:flex;flex-wrap:wrap;gap:4px 16px;padding:14px 16px 4px;font-size:14px}.wlg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--k);margin-right:6px}
 .wst{padding:4px 16px 12px}.wst small{font-size:13px;color:var(--muted)}.wst>div{display:flex;gap:2px;height:44px;margin-top:4px;border-radius:8px;overflow:hidden}.wst i{min-width:36px;color:#fff;font-style:normal;font-weight:700;font-size:16px;line-height:44px;text-align:center}
 .wst.thin{padding-bottom:8px}.wst.thin>div{height:28px}.wst.thin i{line-height:28px;font-size:13.5px;min-width:0}.wst small b{color:var(--ink)}
+.wst.ph i{color:var(--c)}
 .wty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 16px 14px}.wty button{padding:9px 4px;border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}.wty b{display:block;font-size:22px}.wty button[aria-pressed=true]{background:#FBF1DC;border-color:var(--k)}
 #vTrend .thr i{background:var(--k,#C9C2B8)}.thr .we{color:var(--ink);font-weight:700}#vTrend .thr{height:auto;min-height:150px}
 .wph{display:block;flex:none;width:46px;height:46px;border-radius:9px;object-fit:cover;background:#F1E9DD}.wr{display:grid;grid-template-columns:18px 46px minmax(0,1fr) auto;gap:10px;align-items:center;margin:10px 0}.wr em{font-style:normal;font-weight:700;color:var(--muted);text-align:center}.wr span{font-size:14.5px;line-height:1.25}.wr span i{display:block;height:8px;margin-top:5px;border-radius:0 4px 4px 0;min-width:2px}.wr b{text-align:right;font-size:17px;line-height:1.15;font-variant-numeric:tabular-nums}.wr b small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}.wr q{quotes:none;display:inline-block;padding:0 7px;border-radius:6px;background:#FBF1DC;color:#6B4A08;font-size:12px;font-weight:700}
@@ -1434,7 +1435,18 @@ function owAdvice(){const D=Object.fromEntries(oAll().map(b=>[b,reportsFor(b)]))
   if(owPer==="month"){const M=oO(S.m),R2=oA(M.curryDrink).filter(r=>Array.isArray(r)&&oN(r[3])!==null).map(r=>[oT(r[0]),r[3]]).sort((x,y)=>y[1]-x[1]);if(R2.length)h+=oH("Single curries sold with a drink")+`<section class="tc">${oList(R2,pc0,(r,i)=>i===R2.length-1?"#A8232A":"")}${oQ(M)}</section>`}
   if(owPer==="week"&&isDay(S.from)&&isDay(S.to)){const d=trSpan(S.from,S.to).slice(0,31),Q=oKeys().map(b=>[esc(SHORT[b]),owCover(D,[b],d,{[b]:S.br[b].sales},S.br[b].days)]).filter(r=>r[1]!==null&&r[1]<=130).sort((x,y)=>y[1]-x[1]);
     if(Q.length)h+=oH("How much QR covers")+`<section class="tc">${oList(Q,pc0,"#2A78A8")}<div class="tnote">QR orders as a share of real eat-in sales on days with QR, ${oSpan(S)}.</div></section>`}
+  if(owPer==="week")h+=owPhones();
   return h}
+/* ---- Phones used to order at one table (user 2026-12-28), like "How much QR covers" ----
+   stats.phones = {from,to,all:ROW,br:{branch:ROW}}, ROW = {tables,unknown,n:[1,2,3,4,5+ phones],solo}. solo = 1-phone tables with only one guest. Tables with an unknown phone are left out of the shares. */
+const OWP=[["1 phone","#BFDCEC","#17364A"],["2 phones","#7FB4D3","#0E2636"],["3 phones","#2A78A8","#fff"],["4 phones","#1B5377","#fff"],["5 or more","#0F3049","#fff"]];
+function owPhones(){const X=oO(oO(trOwn.stats).phones),ti=oH("Phones used to order, per table"),ok=v=>oN(v)!==null&&v>=0,
+    row=r=>{const a=oA(oO(r).n);if(a.length!==5||!a.every(ok))return null;const t=a.reduce((q,v)=>q+v,0);return t?{a,t,solo:ok(r.solo)&&r.solo<=a[0]?r.solo:null,un:ok(r.unknown)?r.unknown:0}:null},
+    A=row(X.all),R=oAll().filter(b=>Object.hasOwn(oO(X.br),b)).map(b=>[b,row(X.br[b])]).filter(r=>r[1]);
+  if(!A)return ti+`<section class="tc"><div class="tnote" style="border:0">The QR app has not sent phone numbers per table yet.</div></section>`;
+  const bar=o=>`<div>${o.a.map((v,i)=>v?`<i style="flex:${v} 1 0;background:${OWP[i][1]};--c:${OWP[i][2]}">${v/o.t>=.09?pc0(v/o.t*100):""}</i>`:"").join("")}</div>`;
+  return ti+`<section class="tc">${oList(OWP.map((x,i)=>[x[0],A.a[i]/A.t*100,A.a[i]]),(v,r)=>`${v>0&&v<1?"<1%":pc0(v)}<small>${nf(r[2])} tables</small>`,"#2A78A8")}${A.solo===null?"":`<div class="tnote">${nf(A.solo)} of the 1-phone tables had only one guest.</div>`}</section>`
+    +(R.length?`<section class="tc"><div class="wlg">${OWP.map(x=>`<span style="--k:${x[1]}">${x[0]}</span>`).join("")}</div>${[["",A],...R.sort((x,y)=>y[1].a[0]/y[1].t-x[1].a[0]/x[1].t)].map(([b,o])=>`<div class="wst thin ph"><small>${b?esc(SHORT[b]):"<b>All branches</b>"} · ${nf(o.t)} tables${b&&o.t<OWMIN?", too few to judge":""}</small>${bar(o)}</div>`).join("")}<div class="tnote">QR orders only${oSpan(X)?", "+oSpan(X):""}. Counts phones that sent an order.${A.un?` ${nf(A.un)} tables without a known phone are left out.`:""}</div></section>`:"")}
 // QR sales as % of real eat-in sales, on the days each branch had QR orders
 function owCover(D,L,d,sales,days){let q=0,s=0;for(const b of L){const y=oN(sales[b]);if(y===null)continue;const on=trQR&&new Set(trQR.visits.filter(v=>v[0]===b).map(v=>v[1]));if(!on&&days!==d.length)return null;q+=y;for(const x of d)if(D[b][x]&&(!on||on.has(x)))s+=D[b][x].totals.eatin}return s&&q?q/s*100:null}
 /* ---- Guests: whole company or one branch (user 2026-12-26: "can i see branchwise data and also total companywise") ----
