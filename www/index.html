@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-N+fMpshPDCxUHu/tFPtifT2SvRreoJXSnuSDWhdz+Fo=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-v+hcQeetwyL0fIz5QnPXKWp5cvx2jtoCfX3mRNF1x0E=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1112,9 +1112,9 @@ function renderStats(){
     .map(([l,v,x])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${x}</div></div>`).join("")+`</div>`;
   const typeOk=S("eatin")+S("takeout")+S("delInAmt")===sales;
   // groups (Total only)
-  if(isOwner()&&OWN){const late=tgDay()>=TGT_FROM;let body="",T={mtd:0,tg:0,fc:0};
-    for(const b of BL){const p=tgPace(ownerFor(b),b);if(!TARGETS[b]||shutNow(b))continue;
-      if(!p){body+=`<div class="otg"><div class="otg-a"><b>${esc(SHORT[b])}</b><span style="color:var(--muted)">No reports yet</span></div><div class="otg-m">Target ${yen(TARGETS[b])}</div></div>`;T.tg+=TARGETS[b];continue}
+  if(isOwner()&&OWN){const late=tgDay()>=TGT_FROM,TG=targetsFor(bizDay().slice(0,7));let body="",T={mtd:0,tg:0,fc:0};
+    for(const b of BL){const p=tgPace(ownerFor(b),b);if(!TG[b]||shutNow(b))continue;
+      if(!p){body+=`<div class="otg"><div class="otg-a"><b>${esc(SHORT[b])}</b><span style="color:var(--muted)">No reports yet</span></div><div class="otg-m">Target ${yen(TG[b])}</div></div>`;T.tg+=TG[b];continue}
       T.mtd+=p.mtd;T.tg+=p.tg;T.fc+=p.fc;T.sb=(T.sb||0)+Math.round(p.tg/p.dim*p.el);const cl=!late?"neu":p.pct<80?"bad":p.pct<100?"mid":"good";
       body+=`<div class="otg ${cl}"><div class="otg-a"><b>${esc(SHORT[b])}</b><span>${late?`Forecast ${p.pct}%`:`${Math.round(p.mtd/p.tg*100)}% done`}</span></div><span class="tb"><i style="width:${Math.min(100,p.mtd/p.tg*100).toFixed(1)}%"></i><u style="left:${(p.el/p.dim*100).toFixed(1)}%"></u></span><div class="otg-m otg-mb"><span>Sales ${yen(p.mtd)} · target ${yen(p.tg)}</span>${(()=>{const sb=Math.round(p.tg/p.dim*p.el),g=p.mtd-sb;return g<0?`<b class="miss">Behind by ${yen(-g)}</b>`:`<b class="over">Ahead by ${yen(g)}</b>`})()}</div></div>`}
     if(body){const mo=dObj(bizDay()).toLocaleDateString("en-GB",{month:"long"});if(BL.length>1&&T.tg)body+=line("All shown branches",yen(T.mtd),`Target ${yen(T.tg)} · ${Math.round(T.mtd/T.tg*100)}% done${T.sb?` · <b style="color:${T.mtd<T.sb?"#B42318":"#1E7B3A"}">${T.mtd<T.sb?"Behind by "+yen(T.sb-T.mtd):"Ahead by "+yen(T.mtd-T.sb)}</b>`:""}`,true);
@@ -1791,15 +1791,19 @@ function showWarn(next){const bg=$("warnBg"),dp=!!(BRANCHES[session&&session.bra
   $("cntGo").onclick=()=>{try{sessionStorage.setItem("gb_cnt",JSON.stringify({ok:1,bag:dp?1:0,at:new Date().toISOString()}))}catch{}bg.classList.remove("open");next&&next()};
   bg.classList.add("open")}
 // Monthly sales targets (owner only). Sales = total sales incl. delivery.
-const TARGETS={otaru:5500000,teine:4500000,ishikari:4500000,kushiro:4500000,batachi:2000000,shinhassamu:3500000,iwamizawa:2500000,surya:1000000};
+// One line per month in which targets change. A month (or a branch) without its own figure keeps the latest earlier one.
+const TARGETS={
+  "2026-12":{otaru:5500000,teine:4500000,ishikari:4500000,kushiro:4500000,batachi:2000000,shinhassamu:3500000,iwamizawa:2500000,surya:1000000},
+  "2027-01":{otaru:6000000,teine:5000000,ishikari:5000000,kushiro:5000000,batachi:2500000,shinhassamu:3500000,iwamizawa:3000000}};
+const targetsFor=ym=>{const ks=Object.keys(TARGETS).sort();return Object.assign({},...ks.filter((k,i)=>!i||k<=ym).map(k=>TARGETS[k]))};
 let tgtShown=false;
 function tgtCalc(){const ref=bizDay(),ym=ref.slice(0,7),y=+ym.slice(0,4),m=+ym.slice(5,7),dim=new Date(y,m,0).getDate();
-  return Object.keys(TARGETS).filter(b=>!shutNow(b)).map(b=>{const R=ownerFor(b),ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref).sort(),tg=TARGETS[b];if(!ds.length)return{b,tg,none:true};
+  return Object.keys(targetsFor(ym)).filter(b=>!shutNow(b)).map(b=>{const R=ownerFor(b),ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref).sort(),tg=targetsFor(ym)[b];if(!ds.length)return{b,tg,none:true};
     const mtd=ds.reduce((s,d)=>{const t=R[d].totals;return s+t.sales+(BRANCHES[b].dep?0:(t.delivery||0))},0),el=+ds[ds.length-1].slice(8),avg=mtd/el,fc=Math.round(avg*dim),left=dim-el;
     return{b,tg,mtd,el,avg,fc,left,need:left>0?Math.max(0,(tg-mtd)/left):0,miss:fc<tg}})}
 // owner target popup: every day, first owner sign-in of the day
 function tgtAuto(){const d=new Date(),k=iso(d);if(tgDay()<TGT_FROM)return;if(window.__tgtForce)return showTargets();let seen="";try{seen=localStorage.getItem("gb_tgt")||""}catch{}if(seen===k)return;try{localStorage.setItem("gb_tgt",k)}catch{}showTargets()}
-function tgPace(R,b){const ref=bizDay(),ym=ref.slice(0,7),dim=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate(),tg=TARGETS[b];
+function tgPace(R,b){const ref=bizDay(),ym=ref.slice(0,7),dim=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate(),tg=targetsFor(ym)[b];
   const ds=Object.keys(R).filter(d=>d.startsWith(ym)&&d<=ref&&R[d].submittedAt&&R[d].totals).sort();if(!tg||!ds.length)return null;
   const mtd=ds.reduce((s,d)=>{const t=R[d].totals;return s+t.sales+(BRANCHES[b].dep?0:(t.delivery||0))},0),el=+ds[ds.length-1].slice(8),avg=mtd/el,fc=Math.round(avg*dim);
   return{tg,mtd,el,avg,fc,dim,day:tg/dim,pct:Math.round(fc/tg*100),mo:dObj(ref).toLocaleDateString("en-GB",{month:"short"})}}
