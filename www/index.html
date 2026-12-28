@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-v+hcQeetwyL0fIz5QnPXKWp5cvx2jtoCfX3mRNF1x0E=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-twouM1re2Shm66TbXiNMqOTtghLBdRG5j1cOofRBDbY=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1794,7 +1794,7 @@ function showWarn(next){const bg=$("warnBg"),dp=!!(BRANCHES[session&&session.bra
 // One line per month in which targets change. A month (or a branch) without its own figure keeps the latest earlier one.
 const TARGETS={
   "2026-12":{otaru:5500000,teine:4500000,ishikari:4500000,kushiro:4500000,batachi:2000000,shinhassamu:3500000,iwamizawa:2500000,surya:1000000},
-  "2027-01":{otaru:6000000,teine:5000000,ishikari:5000000,kushiro:5000000,batachi:2500000,shinhassamu:3500000,iwamizawa:3000000}};
+  "2027-01":{otaru:6300000,teine:5000000,ishikari:5000000,kushiro:5000000,batachi:2500000,shinhassamu:3500000,iwamizawa:3000000}};
 const targetsFor=ym=>{const ks=Object.keys(TARGETS).sort();return Object.assign({},...ks.filter((k,i)=>!i||k<=ym).map(k=>TARGETS[k]))};
 let tgtShown=false;
 function tgtCalc(){const ref=bizDay(),ym=ref.slice(0,7),y=+ym.slice(0,4),m=+ym.slice(5,7),dim=new Date(y,m,0).getDate();
