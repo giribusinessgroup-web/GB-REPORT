@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NiTNYaiSg6TWj1hPb4y4P8tYTbxGiHPK2pqLfJ1nUjo=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cvGrrSY0VlHJLuVP4tcAnLTqQEENkJZtCo9i7Xl/D1I=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1438,15 +1438,15 @@ function owAdvice(){const D=Object.fromEntries(oAll().map(b=>[b,reportsFor(b)]))
   if(owPer==="week")h+=owPhones();
   return h}
 /* ---- Phones that opened the QR menu at one table (user 2026-12-28; opened, NOT ordered: orders hold no phone id), like "How much QR covers" ----
-   stats.phones = {from,to,all:ROW,br:{branch:ROW}}, ROW = {tables,unknown,n:[1,2,3,4,5+ phones],solo}. solo = 1-phone tables with only one guest. Tables with an unknown phone are left out of the shares. */
+   stats.phones = {from,to,all:ROW,br:{branch:ROW}}, ROW = {tables,unknown,earlier,n:[1,2,3,4,5+ phones],guests,sales,solo}, a branch ROW also has its own from. tables = visits since phone counting began, earlier = visits before it. solo = 1-phone tables with only one guest. Tables with an unknown phone are left out of the shares. */
 const OWP=[["1 phone","#BFDCEC","#17364A"],["2 phones","#7FB4D3","#0E2636"],["3 phones","#2A78A8","#fff"],["4 phones","#1B5377","#fff"],["5 or more","#0F3049","#fff"]];
-function owPhones(){const X=oO(oO(trOwn.stats).phones),ti=oH("Phones that opened the menu, per table"),ok=v=>oN(v)!==null&&v>=0,
-    row=r=>{const a=oA(oO(r).n);if(a.length!==5||!a.every(ok))return null;const t=a.reduce((q,v)=>q+v,0);return t?{a,t,solo:ok(r.solo)&&r.solo<=a[0]?r.solo:null,un:ok(r.unknown)?r.unknown:0}:null},
-    A=row(X.all),R=oAll().filter(b=>Object.hasOwn(oO(X.br),b)).map(b=>[b,row(X.br[b])]).filter(r=>r[1]);
-  if(!A)return ti+`<section class="tc"><div class="tnote" style="border:0">The QR app has not sent the phone counts yet.</div></section>`;
+function owPhones(){const X=oO(oO(trOwn.stats).phones),ti=oH("Phones that opened the menu, per table"),ok=v=>oN(v)!==null&&v>=0,day=v=>typeof v==="string"&&isDay(v.slice(0,10))?v.slice(0,10):"",sp=oSpan({from:day(X.from),to:day(X.to)}),
+    row=r=>{const a=oA(oO(r).n);if(a.length!==5||!a.every(ok))return null;const t=a.reduce((q,v)=>q+v,0);return t?{a,t,solo:ok(r.solo)&&r.solo<=a[0]?r.solo:null,un:ok(r.unknown)?r.unknown:0,from:day(r.from)}:null},
+    A=row(X.all),R=oAll().filter(b=>Object.hasOwn(oO(X.br),b)).map(b=>[b,row(X.br[b])]).filter(r=>r[1]),no=oAll().filter(b=>isObj(oO(X.br)[b])&&!row(X.br[b])).map(b=>esc(SHORT[b]));
+  if(!A)return ti+`<section class="tc"><div class="tnote" style="border:0">${isObj(X.all)?"No data yet. Phone counting has just started.":"The QR app has not sent the phone counts yet."}</div></section>`;
   const bar=o=>`<div>${o.a.map((v,i)=>v?`<i style="flex:${v} 1 0;background:${OWP[i][1]};--c:${OWP[i][2]}">${v/o.t>=.09?pc0(v/o.t*100):""}</i>`:"").join("")}</div>`;
   return ti+`<section class="tc">${oList(OWP.map((x,i)=>[x[0],A.a[i]/A.t*100,A.a[i]]),(v,r)=>`${v>0&&v<1?"<1%":pc0(v)}<small>${nf(r[2])} tables</small>`,"#2A78A8")}${A.solo===null?"":`<div class="tnote">${nf(A.solo)} of the 1-phone tables had only one guest.</div>`}</section>`
-    +(R.length?`<section class="tc"><div class="wlg">${OWP.map(x=>`<span style="--k:${x[1]}">${x[0]}</span>`).join("")}</div>${[["",A],...R.sort((x,y)=>y[1].a[0]/y[1].t-x[1].a[0]/x[1].t)].map(([b,o])=>`<div class="wst thin ph"><small>${b?esc(SHORT[b]):"<b>All branches</b>"} · ${nf(o.t)} tables${b&&o.t<OWMIN?", too few to judge":""}</small>${bar(o)}</div>`).join("")}<div class="tnote">QR orders only${oSpan(X)?", "+oSpan(X):""}. These are phones that opened the menu, not phones that ordered. Real numbers can be lower: one phone can count twice if it changes browser.${A.un?` ${nf(A.un)} tables with no phone saved are left out.`:""}</div></section>`:"")}
+    +(R.length?`<section class="tc"><div class="wlg">${OWP.map(x=>`<span style="--k:${x[1]}">${x[0]}</span>`).join("")}</div>${[["",A],...R.sort((x,y)=>y[1].a[0]/y[1].t-x[1].a[0]/x[1].t)].map(([b,o])=>`<div class="wst thin ph"><small>${b?esc(SHORT[b]):"<b>All branches</b>"} · ${nf(o.t)} tables${b&&o.from&&o.from!==day(X.from)?" · from "+fmtD(o.from):""}${b&&o.t<OWMIN?", too few to judge":""}</small>${bar(o)}</div>`).join("")}<div class="tnote">${no.length?`${no.join(", ")}: no data yet. `:""}QR orders only${sp?", "+sp:""}. These are phones that opened the menu, not phones that ordered. Real numbers can be lower: one phone can count twice if it changes browser.${A.un?` ${nf(A.un)} tables with no phone saved are left out.`:""}</div></section>`:"")}
 // QR sales as % of real eat-in sales, on the days each branch had QR orders
 function owCover(D,L,d,sales,days){let q=0,s=0;for(const b of L){const y=oN(sales[b]);if(y===null)continue;const on=trQR&&new Set(trQR.visits.filter(v=>v[0]===b).map(v=>v[1]));if(!on&&days!==d.length)return null;q+=y;for(const x of d)if(D[b][x]&&(!on||on.has(x)))s+=D[b][x].totals.eatin}return s&&q?q/s*100:null}
 /* ---- Guests: whole company or one branch (user 2026-12-26: "can i see branchwise data and also total companywise") ----
