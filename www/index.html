@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vIZoMCOa515y0UVfetsAi69UVF8p+d8vltmH+B5gKtI=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GTadjE9FvCmSUuA+H+Puh//lP4v/QW4wq49un+9VJrg=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1554,11 +1554,21 @@ function owEating(){const S=trOwn.stats;if(!isObj(S))return oOld()+oNone("Eating
     if(pt.length)h+=tCard("Guests at one table","% of tables",oList(pt.map((v,i)=>[i?i>3?"5 or more":i+1+" guests":"1 guest",oN(v)]),pc0,hi(pt)));if(sp.length)h+=tCard("Spice level","% of choices",oList(sp.map((v,i)=>["Level "+i,oN(v)]),pc0,hi(sp)))}
   return h+`<p class="hint">QR orders only, ${oSpan(S)}. Lunch means the table started before 16:00.</p>`}
 /* ---- Speed ---- */
+/* From scan to first order (user 2026-12-29): how easily do tables order? stats.firstorder = {from,to,all:ROW,br:{branch:ROW},hours:[[label,avg,visits]]}, ROW = {tables,unknown,noorder,avg,med,n:[under 3, 3-5, 5-10, 10-15, 15+ min]}, tables = sum of n. Starts when the guests confirm how many they are, right after the scan. Without it only the median br[b].toOrder is known. */
+const OWF=[["Under 3 min","#1E8A5A"],["3 to 5 min","#1E8A5A"],["5 to 10 min","#B85C00"],["10 to 15 min","#A8232A"],["Over 15 min","#A8232A"]];
+function owFirst(by,mn,first){const X=oO(oO(trOwn.stats).firstorder),ok=v=>oN(v)!==null&&v>=0,m1=v=>v.toFixed(1)+" min",tb=n=>nf(n)+(n===1?" table":" tables"),
+    row=r=>{r=oO(r);const a=oA(r.n);if(a.length!==5||!a.every(ok)||!ok(r.avg)||!ok(r.med))return null;const t=a.reduce((q,v)=>q+v,0);return t?{a,t,avg:r.avg,med:r.med,five:(a[0]+a[1])/t*100,no:ok(r.noorder)?r.noorder:0,un:ok(r.unknown)?r.unknown:0}:null},A=row(X.all);
+  if(!A)return tCard("From scan to first order","half are faster",oList(by("toOrder"),mn,first));
+  const R=oAll().filter(b=>Object.hasOwn(oO(X.br),b)).map(b=>[b,row(X.br[b])]).filter(r=>r[1]).sort((x,y)=>y[1].avg-x[1].avg),sp=oSpan(X),H=oA(X.hours).filter(r=>Array.isArray(r)&&ok(r[1])&&r[2]>0),hm=oMax(H,r=>r[1]);
+  return oH("From scan to first order")+oKpi([["Average",m1(A.avg)],["Half are within",m1(A.med)],["Within 5 min",pc0(A.five)]])
+    +tCard("How long tables take",tb(A.t),oList(OWF.map((x,i)=>[x[0],A.a[i]/A.t*100,A.a[i]]),(v,r)=>`${v>0&&v<1?"<1%":pc0(v)}<small>${tb(r[2])}</small>`,(r,i)=>OWF[i][1]))
+    +(R.length?tCard("Average by branch","slowest first",oList(R.map(([b,o])=>[esc(SHORT[b]),o.avg,o]),(v,r)=>`${m1(v)}<small>${r[2].t<OWMIN?"few tables":pc0(r[2].five)+" in 5 min"}</small>`,"#2A78A8")):"")
+    +(H.length>1?tCard("By time of day","average minutes",oCols(H.map(r=>[oT(r[0]),r[1],r[1]===hm]),"#2A78A8",v=>v.toFixed(1))):"")
+    +`<p class="hint">QR orders only${sp?", "+sp:""}. The clock starts when guests confirm how many they are, just after the scan. Reading the paper menu or talking also counts.${A.no?` ${tb(A.no)} did this but never ordered.`:""}${A.un?` Left out: ${tb(A.un)} with no usable time.`:""}</p>`}
 function owSpeed(){const S=trOwn.stats;if(!isObj(S))return oOld()+oNone("Speed");const K=oKeys(),B=S.br,P=oO(S.print);if(!K.length)return oNone("Speed");const mn=v=>oN(v)===null?"–":v.toFixed(v<10?1:0)+" min",by=f=>K.map(b=>[esc(SHORT[b]),oN(B[b][f])]).sort((x,y)=>(y[1]??-1)-(x[1]??-1)),first=(r,i)=>i?"":"#A8232A",
     L=oA(P.slow).filter(x=>Array.isArray(x)&&oAll().includes(x[1])&&/^\d\d-\d\d \d\d:\d\d$/.test(oS(x[0]))&&oN(x[3])!==null);
-  return oOld()+oFixed(S,"The QR app sends this page for these dates only.")+tCard("From order to all served","half are faster",oList(by("wait"),mn,first)+`<div class="tnote">Timed by the button staff press. A late press looks like slow food.</div>`)
+  return oOld()+oFixed(S,"The QR app sends this page for these dates only.")+owFirst(by,mn,first)+tCard("From order to all served","half are faster",oList(by("wait"),mn,first)+`<div class="tnote">Timed by the button staff press. A late press looks like slow food.</div>`)
     +tCard("Can you trust the time?","",oTab(["","Button used","Pressed together","Over 20 min"],K.map(b=>[b,oN(B[b].btn),oN(B[b].together),oN(B[b].over20)]),{p:pc0})+`<div class="tnote">Pressed together: within 15 seconds of another order.</div>`)
-    +tCard("From scan to first order","",oList(by("toOrder"),mn,first))
     +tCard("Orders late to the kitchen",oN(P.n)===null?"":`${L.length} of ${nf(P.n)}`,L.map(x=>`<div class="ti"><div><b>${esc(SHORT[x[1]])}, table ${oT(x[2])}</b><small>${fmtD("2024-"+x[0].slice(0,5))}, ${x[0].slice(6)}</small></div><b style="color:var(--bad)">${x[3]>90?Math.round(x[3]/60)+" min":Math.round(x[3])+" sec"}</b></div>`).join("")+`<div class="tnote${L.length?"":" ok"}">${L.length?"Over 30 seconds to print.":"✓ Every order printed within 30 seconds."}${oN(P.med)===null?"":` Usual: ${nf(P.med)} seconds.`}</div>`)+`<p class="hint">QR orders only, ${oSpan(S)}.</p>`}
 /* ---- Events, Reviews ---- */
 function owEvents(){const A=trOwn.advice;if(!isObj(A))return oOld()+oNone("Events near your branches");const td=iso(new Date()),E=oL(A.events).filter(x=>brOpen(x)&&isDay(x.from)&&isDay(x.to)&&x.to>=td).sort((x,y)=>x.from<y.from?-1:1);
