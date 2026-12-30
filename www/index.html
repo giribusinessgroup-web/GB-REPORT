@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aIQGIdpDNpDro9lARVNuONCBx+tRyGbgnQF38JNEPX4=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rezTBeg+N64SwUYf7tzHk8dTBfk3H4KTV63oTw0TBFo=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1845,7 +1845,7 @@ const LVH={otaru:[660,1260],teine:[660,1260],ishikari:[660,1260],kushiro:[660,12
 const LVSPEC={}; // other hours for one day, like {"2027-01-05":{iwamizawa:[660,1260]}}
 const LVDAY={shinhassamu:["2026-12-31","2027-01-01"],iwamizawa:["2026-12-31","2027-01-01"]}; // days a branch is closed
 function lvShut(b,now){if(!Object.hasOwn(LVH,b))return false;const t=new Date(now.getTime()+324e5),day=t.toISOString().slice(0,10),m=t.getUTCHours()*60+t.getUTCMinutes(),h=(LVSPEC[day]||{})[b]||LVH[b];return (LVDAY[b]||[]).includes(day)||m<h[0]||m>=h[1]}
-/* Afternoon break on weekdays: BREAK shows only while no table is open. Not on Sat/Sun, holidays or LVNOBR days (user, 2026-12-30: no break that day). */
+/* Afternoon break on weekdays: BREAK shows the whole time, also with guests still seated; sales go on counting. Not on Sat/Sun, holidays or LVNOBR days (user, 2026-12-30: no break that day). */
 const LVBR={shinhassamu:[900,1020],iwamizawa:[900,1020]},LVNOBR=["2026-12-30"];
 const LVHOL=["2027-01-01","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22","2027-04-29","2027-05-03","2027-05-04","2027-05-05","2027-07-19","2027-08-11","2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23"]; // national holidays; add 2028 in time
 function lvBreak(b,now){if(!Object.hasOwn(LVBR,b)||lvShut(b,now))return false;const t=new Date(now.getTime()+324e5),day=t.toISOString().slice(0,10),m=t.getUTCHours()*60+t.getUTCMinutes(),w=t.getUTCDay();return w>0&&w<6&&!LVHOL.includes(day)&&!LVNOBR.includes(day)&&m>=LVBR[b][0]&&m<LVBR[b][1]}
@@ -1859,7 +1859,7 @@ function lvRow(b){const day=bizDay(),r=OWN&&OWN[b]&&OWN[b][day],o={b,sales:null,
   if(isObj(x)){o.open=oL(x.open).length||Array.isArray(x.open)?x.open.filter(Array.isArray).map(t=>({n:oS(t[0])||String(t[0]??""),g:Math.max(0,Number(t[1])||0),at:noTime(t[2])})):null;o.total=Math.max(Number(x.total)||0,o.open?o.open.length:0);o.names=Array.isArray(x.names)?x.names.map(String):null;if(Number.isFinite(x.sales))o.sales=x.sales;o.guests=o.open?o.open.reduce((s,t)=>s+t.g,0):0}
   if(r&&r.submittedAt){const t=calcForm(r.form,b);o.sales=t.sales+(t.delIn?0:t.delivery);o.rep=true}
   o.shut=lvShut(b,new Date())||(LVOFF.includes(b)&&!isObj(x)); // Closed only outside opening hours, on a closed day, or in LVOFF
-  o.brk=!o.shut&&lvBreak(b,new Date())&&!(o.open&&o.open.length);
+  o.brk=!o.shut&&lvBreak(b,new Date()); // guests who came before 15:00 may still sit; their sales keep counting
   return o}
 const lvCol=(o,t)=>o===null||!t?"":o*100>=t*80?" r":o*100>=t*60?" y":o*100>=t*40?" g":" l";
 function lvPanel(n,open,total,sales,cls,shut,b){return `<section class="lvp${shut?shut==="BREAK"?" bk":" sh":lvCol(open,total)}${cls||""}"><h3>${esc(n)}</h3>${shut?`<b class="cl">${shut}</b>`:open===null?'<b class="no">–</b>':`<b>${open}<i>/${total}</i></b>`}${sales===null?(shut?"":`<span class="no">No live data</span>`):`<span class="sal">${yen(sales)}</span>`}${b&&!shut?lvBtn(b):""}</section>`}
