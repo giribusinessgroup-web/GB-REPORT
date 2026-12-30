@@ -860,9 +860,11 @@ function buildStatic(){
   $("delGroup").innerHTML=DELIVERY.map(([k,l])=>`<div class="row"><span class="k">${l}</span><label class="in"><span>¥</span><input data-del="${k}" data-f="d" inputmode="numeric" placeholder="—"></label></div>`).join("");
 }
 // Restaurant utility bills (user, 2026-12-30): tick = the amount box opens. Saved as a normal non-food line {n,a,u}, so totals, cash checks and the owner's utilities count it as before.
-const UTBOX=[["el","Restaurant electricity"],["gas","Restaurant gas"],["wa","Restaurant water"]],utOf=r=>UTBOX.find(x=>x[0]===r.u);
+const UTBOX=[["el","Restaurant electricity"],["gas","Restaurant gas"],["wa","Restaurant water"],["sel","Staff electricity"],["swa","Staff water"]],utOf=r=>UTBOX.find(x=>x[0]===r.u);
+const UT_ON={iwamizawa:["el","gas","wa","sel","swa"],shinhassamu:["el","gas","wa"]}; // staff bills: DIYO Iwamizawa only (user, 2026-12-30)
+// // only DIYO Iwamizawa and Shin-Hassamu (user, 2026-12-30); add a branch id to extend, only if the user asks
 // Shin-Hassamu gas is paid by the company bank and has its own box, so no second gas box there
-const utList=()=>{const bank=(BNONF[session&&session.branch]||[]).some(([k])=>k==="bnGas");return UTBOX.filter(([u])=>!(u==="gas"&&bank)||cur.form.other.some(r=>r.u===u))};
+const utList=()=>{const bank=(BNONF[session&&session.branch]||[]).some(([k])=>k==="bnGas");return UTBOX.filter(([u])=>(UT_ON[session&&session.branch]||[]).includes(u)&&!(u==="gas"&&bank)||cur.form.other.some(r=>r.u===u))};
 const utRows=()=>utList().map(([u,l])=>{const i=cur.form.other.findIndex(r=>r.u===u),r=cur.form.other[i];
   return `<div class="row utr${r?" on":""}" data-utr="${u}"><button type="button" class="utc" role="checkbox" aria-checked="${!!r}" data-ut="${u}"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="k">${l}</span></button>${r?`<label class="in"><span>¥</span><input data-line="other" data-i="${i}" data-f="a" value="${esc(badNum(r.a)?r.a:fmt(r.a))}" inputmode="numeric" placeholder="—"></label>`:`<span class="in off"><span>¥</span><b>0</b></span>`}</div>`}).join("");
 function utTap(u){if($("vToday").classList.contains("locked"))return toast("Submitted · tap Edit mistakes to change");
@@ -1235,11 +1237,12 @@ function renderStats(){
     const ym=days[days.length-1].slice(0,7),mo=fmtD(ym+"-01",{month:"long"});let ub="",UT=0,US=0;
     const UTY=[["gas","🔥 Gas",/gas|ガス|ग्यास/i],["el","💡 Electricity",/electric|elec|denki|電気|बिजुली/i],["wa","💧 Water",/water|suido|水道|पानी/i]];
     const uKind=n=>{const t=UTY.filter(x=>x[2].test(n||""));return t.length?t.map(x=>x[0]).join("+"):"oth"};
-    const uLab=k=>k==="oth"?"⚡ Other utility":k.includes("+")?k.split("+").map(x=>UTY.find(y=>y[0]===x)[1].split(" ")[0]).join("")+" "+k.split("+").map(x=>UTY.find(y=>y[0]===x)[1].replace(/^\S+ /,"")).join(" + ")+" <small>(one bill)</small>":UTY.find(y=>y[0]===k)[1];
-    const uOrd=k=>{const i=["gas","el","wa"].indexOf(k);return i<0?9:i};const pc=(a,ms)=>`<small>${ms?(a/ms*100).toFixed(1):"0"}%</small>`;
+    const STU={sel:"🏠 Staff electricity",swa:"🏠 Staff water"}; // staff bills stay on their own lines (tick boxes, 2026-12-30)
+    const uLab=k=>STU[k]?STU[k]:k==="oth"?"⚡ Other utility":k.includes("+")?k.split("+").map(x=>UTY.find(y=>y[0]===x)[1].split(" ")[0]).join("")+" "+k.split("+").map(x=>UTY.find(y=>y[0]===x)[1].replace(/^\S+ /,"")).join(" + ")+" <small>(one bill)</small>":UTY.find(y=>y[0]===k)[1];
+    const uOrd=k=>{const i=["gas","el","wa","sel","swa"].indexOf(k);return i<0?9:i};const pc=(a,ms)=>`<small>${ms?(a/ms*100).toFixed(1):"0"}%</small>`;
     const AK={};
     BL.forEach(b=>{const R=Object.keys(AB[b]).filter(d=>d.startsWith(ym)&&d<=days[days.length-1]).map(d=>AB[b][d]);if(!R.length)return;
-      const K={};R.flatMap(r=>(r.form.other||[]).concat((BNONF[b]||[]).map(([k,n])=>({n,a:(r.form.f||{})[k]})))).filter(x=>isU(x.n)).forEach(x=>{const a=num(x.a);if(!a)return;const k=uKind(x.n);K[k]=(K[k]||0)+a;AK[k]=(AK[k]||0)+a});
+      const K={};R.flatMap(r=>(r.form.other||[]).concat((BNONF[b]||[]).map(([k,n])=>({n,a:(r.form.f||{})[k]})))).filter(x=>isU(x.n)).forEach(x=>{const a=num(x.a);if(!a)return;const k=STU[x.u]?x.u:uKind(x.n);K[k]=(K[k]||0)+a;AK[k]=(AK[k]||0)+a});
       const u=Object.values(K).reduce((s,a)=>s+a,0),ms=R.reduce((s,r)=>s+exS(r),0);UT+=u;US+=ms;
       ub+=`<div class="row exi${u?" util":""}"><span class="k">${esc(SHORT[b]||b)}</span><span class="v">${u?yen(u)+" "+pc(u,ms):"—"}</span></div>`;
       Object.keys(K).sort((a,b)=>uOrd(a)-uOrd(b)).forEach(k=>{ub+=`<div class="row uty"><span class="k">${uLab(k)}</span><span class="v">${yen(K[k])} ${pc(K[k],ms)}</span></div>`})});
