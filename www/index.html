@@ -861,7 +861,7 @@ function buildStatic(){
 }
 // Restaurant utility bills (user, 2026-12-30): tick = the amount box opens. Saved as a normal non-food line {n,a,u}, so totals, cash checks and the owner's utilities count it as before.
 const UTBOX=[["el","Restaurant electricity"],["gas","Restaurant gas"],["wa","Restaurant water"],["sel","Staff electricity"],["swa","Staff water"]],utOf=r=>UTBOX.find(x=>x[0]===r.u);
-const UT_ON={iwamizawa:["el","gas","wa","sel","swa"],shinhassamu:["el","gas","wa"]}; // staff bills: DIYO Iwamizawa only (user, 2026-12-30)
+const UT_ON={otaru:["gas"],teine:["gas"],ishikari:["gas"],iwamizawa:["el","gas","wa","sel","swa"],shinhassamu:["el","gas","wa"]}; // chosen by the user per branch, 2026-12-30; Kushiro and BATACHI: none
 // // only DIYO Iwamizawa and Shin-Hassamu (user, 2026-12-30); add a branch id to extend, only if the user asks
 // Shin-Hassamu gas is paid by the company bank and has its own box, so no second gas box there
 const utList=()=>{const bank=(BNONF[session&&session.branch]||[]).some(([k])=>k==="bnGas");return UTBOX.filter(([u])=>(UT_ON[session&&session.branch]||[]).includes(u)&&!(u==="gas"&&bank)||cur.form.other.some(r=>r.u===u))};
