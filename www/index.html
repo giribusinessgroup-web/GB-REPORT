@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xj1kxdvFlIc4ofLnMyvG7dzd6BHhq+2kNWpii+x6Xrk=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-T5tYQF+k7A+bX1OvJpHLkNXWbfBJqyX0++ZPzWoQOk8=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1848,7 +1848,7 @@ async function lvSend(b){if(!LVWARN||!isOwner()||!Object.hasOwn(BRANCHES,b)||lvW
 let lvD=null,lvSt="off",lvAt=0,lvTm=0;
 function lvWipe(){lvD=null;lvW={};lvWs={};lvSkew=0;lvSt="off";lvAt=0;clearInterval(lvTm);lvTm=0;$("lvBody").innerHTML="";$("lvUpd").textContent="Only you can see this"}
 /* Opening and closing time, minutes after midnight, Japan time (diyo.jp; BATACHI from the user). No guests shows 0/total, never Closed (user, 2026-12-30). */
-const LVH={otaru:[660,1260],teine:[660,1260],ishikari:[660,1260],kushiro:[660,1260],batachi:[660,1260],shinhassamu:[660,1260],iwamizawa:[660,1290]};
+const LVH={otaru:[660,1290],teine:[660,1290],ishikari:[660,1290],kushiro:[660,1290],batachi:[660,1290],shinhassamu:[660,1290],iwamizawa:[660,1320]}; // end = when the register closes, guests stay longer than the door time (user, 2026-12-30: 21:30, Iwamizawa 22:00)
 const LVSPEC={}; // other hours for one day, like {"2027-01-05":{iwamizawa:[660,1260]}}
 const LVDAY={shinhassamu:["2026-12-31","2027-01-01"],iwamizawa:["2026-12-31","2027-01-01"]}; // days a branch is closed
 function lvShut(b,now){if(!Object.hasOwn(LVH,b))return false;const t=new Date(now.getTime()+324e5),day=t.toISOString().slice(0,10),m=t.getUTCHours()*60+t.getUTCMinutes(),h=(LVSPEC[day]||{})[b]||LVH[b];return (LVDAY[b]||[]).includes(day)||m<h[0]||m>=h[1]}
