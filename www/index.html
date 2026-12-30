@@ -176,6 +176,12 @@ body.native{--top:env(safe-area-inset-top)}
 .hrow .mid b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
 .hrow .mid span{display:block;font-size:12px;color:var(--muted)}
 .hrow .chev{color:#C4BDB5}
+.mcal{margin:0 16px}.mcal .mh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.mcal .mh b{font-size:19px}.mcal .mh button{width:48px;height:44px;border:none;border-radius:10px;background:var(--card);box-shadow:0 0 0 1px var(--line);font:inherit;font-size:24px;line-height:1;color:var(--ink);cursor:pointer}.mcal .mh button:disabled{opacity:.25}
+.mcal .np{margin:0 0 10px;font-size:16px;line-height:1.5;color:var(--ink2)}.mcal .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.mcal .gr i{font-style:normal;text-align:center;font-size:12px;color:var(--muted)}
+.mcal .gr button{height:52px;padding:0;border:none;border-radius:10px;font:inherit;font-size:17px;font-weight:700;line-height:1.1;cursor:pointer;color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.mcal .gr button small{display:block;font-size:13px;font-weight:700}.mcal .gr button:disabled{opacity:.3;cursor:default}
+.mcal .ok{background:#E3F3E8!important;color:#14532d!important}.mcal .ck{background:#FFEFC2!important;color:#6B4A08!important}.mcal .ms{background:#FBE1DE!important;color:#9B1C12!important}.mcal .gr button.now{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.mcal .lg{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:12px;font-size:13px}.mcal .lg span{border-radius:7px;padding:4px 9px;font-weight:600}
+.editing #edPast{background:var(--brand);color:#fff;border-radius:9px;padding:9px 12px}.editing #edPast+button{margin-left:0}
 
 /* analytics */
 .seg{display:flex;background:#E9E5DF;border-radius:10px;padding:2px;margin:0 16px 12px}
@@ -451,7 +457,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
       <span class="badge neutral" id="status">Draft</span>
     </div>
     <div class="tgline hidden" id="tgLine"></div>
-    <div class="editing hidden" id="editing"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span id="editingTxt">Editing a past report</span><button id="backToday">Today</button></div>
+    <div class="editing hidden" id="editing"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span id="editingTxt">Editing a past report</span><button id="edPast" class="hidden">Edit mistakes</button><button id="backToday">Today</button></div>
 
     <div class="hero idle" id="todayHero">
       <div class="l">Total sales</div>
@@ -557,6 +563,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
   <!-- HISTORY -->
   <div class="view hidden" id="vHistory">
     <div class="h1">History</div><div class="sub" id="histSub">Last 30 days</div>
+    <div class="hidden" id="histPrev" style="margin:0 16px 12px"><button class="btn sec" data-mcal></button></div>
     <div class="card" id="histList"></div>
   </div>
 
@@ -844,7 +851,7 @@ async function login(id,pw){
   try{await GB.signIn(id,pw)}catch(e){const c=e&&e.code||"";throw new Error(/network/.test(c)?"No internet connection. Try again.":/too-many/.test(c)?"Too many tries. Wait a few minutes.":"Login ID or password is incorrect")}
   return true; // onAuth below opens the app
 }
-function logout(){trWipe();tgtShown=false;const was=session;session=null;if(was&&window.GB&&GB.configured)GB.signOut().catch(()=>{});if(ownUnsub){ownUnsub();ownUnsub=null}OWN=null;ownState="idle";session=null;statDay=null;grp="T";grpB="";try{localStorage.removeItem(SKEY);sessionStorage.removeItem("gb_s");sessionStorage.removeItem("gb_tab")}catch{};document.documentElement.classList.remove("own");$("lpw").value="";$("login").classList.remove("hidden");$("tabs").classList.add("hidden");$("appbar").classList.add("hidden");$("lpw").value=""}
+function logout(){for(const k in DRAFT)delete DRAFT[k];trWipe();tgtShown=false;const was=session;session=null;if(was&&window.GB&&GB.configured)GB.signOut().catch(()=>{});if(ownUnsub){ownUnsub();ownUnsub=null}OWN=null;ownState="idle";session=null;statDay=null;grp="T";grpB="";try{localStorage.removeItem(SKEY);sessionStorage.removeItem("gb_s");sessionStorage.removeItem("gb_tab")}catch{};document.documentElement.classList.remove("own");$("lpw").value="";$("login").classList.remove("hidden");$("tabs").classList.add("hidden");$("appbar").classList.add("hidden");$("lpw").value=""}
 $("lgo").onclick=async()=>{const b=$("lgo");$("lerr").textContent="";b.disabled=true;b.textContent="Signing in…";try{await login($("lid").value,$("lpw").value)}catch(e){$("lerr").textContent=e.message}finally{b.disabled=false;b.textContent="Sign in"}};
 $("lpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
 $("lshow").onclick=()=>{const p=$("lpw");p.type=p.type==="password"?"text":"password";$("lshow").textContent=p.type==="password"?"Show":"Hide"};
@@ -877,9 +884,11 @@ function lines(kind){
   $(kind+"Group").innerHTML=(kind==="other"?utRows():"")+f[kind].map((r,i)=>utOf(r)?"":`<div class="row"><label class="in name"><input data-line="${kind}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Item"></label><label class="in" style="width:118px"><span>¥</span><input style="width:76px" data-line="${kind}" data-i="${i}" data-f="a" value="${esc(badNum(r.a)?r.a:fmt(r.a))}" inputmode="numeric" placeholder="0"></label><button class="rm" data-rm="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")+
    `<button class="addline" data-add="${kind}"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add expense</button><div class="row sum"><span class="k">Total</span><span class="v" id="${kind}Total">¥0</span></div>`;
 }
+const DRAFT={}; // unsent numbers of another day, kept while the manager opens an old report (user, 2026-12-30)
 function openDate(date){
-  const all=reports(),r=all[date];
-  cur={date,form:r?JSON.parse(JSON.stringify(r.form)):blankForm(),submittedAt:r?r.submittedAt:null,dirty:false,dateOk:!!r};
+  if(cur.dirty&&cur.br===session.branch&&cur.date!==date)DRAFT[cur.br+cur.date]=cur;
+  const all=reports(),r=all[date],dk=session.branch+date,dr=DRAFT[dk];delete DRAFT[dk];
+  cur=dr&&(r?r.submittedAt:null)===dr.submittedAt?dr:{date,br:session.branch,form:r?JSON.parse(JSON.stringify(r.form)):blankForm(),submittedAt:r?r.submittedAt:null,dirty:false,dateOk:!!r};
   if(!cur.form.food.length)cur.form.food.push({n:"",a:""});cur.form.other.sort((a,b)=>!!utOf(b)-!!utOf(a));if(cur.form.other.every(utOf))cur.form.other.push({n:"",a:""});
   $("date").value=date;
   BFOOD.forEach(([k])=>{if(blank(cur.form.f[k]))cur.form.f[k]="0"});if(dep()&&blank(cur.form.f.bankIn))cur.form.f.bankIn="0";
@@ -890,7 +899,7 @@ function openDate(date){
   document.querySelectorAll("[data-del]").forEach(e=>e.value=fmtS((cur.form.del[e.dataset.del]||{})[e.dataset.f]));
   lines("food");lines("other");markEnter();
   const isToday=date===bizDay();$("editing").classList.toggle("hidden",isToday);
-  $("editingTxt").textContent=date>bizDay()?"This date is in the future":"Viewing "+dObj(date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+  $("editingTxt").textContent=date>bizDay()?"This date is in the future":(date.slice(0,7)<bizDay().slice(0,7)?dObj(date).toLocaleDateString("en-GB",{month:"long"})+" report · ":"Viewing ")+dObj(date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
   render();$("vToday").scrollTop=0;
 }
 // bank balance (user, 2026-12-26): yesterday + owner deposit - withdrawal, filled in automatically. A balance typed by hand (bank fee) is kept.
@@ -963,7 +972,7 @@ function render(){
   document.querySelectorAll("#vToday input:not([type=date])").forEach(i=>i.readOnly=locked);
   zNote();
   const sb=$("btnSubmit");sb.classList.toggle("done",locked);sb.innerHTML=locked?I.check+"Submitted":cur.submittedAt?"Submit corrected report":"Submit report";
-  $("btnEdit").classList.toggle("hidden",!locked);$("subNote").classList.toggle("hidden",!locked);
+  $("btnEdit").classList.toggle("hidden",!locked);$("edPast").classList.toggle("hidden",!locked);$("subNote").classList.toggle("hidden",!locked);
   if(locked){const at=new Date(cur.submittedAt),iss=issuesFor(reports(),cur.date,calcForm(cur.form));$("subNote").innerHTML=(iss.length?`<div class="okwarn">${I.alert} Submitted with: ${esc(iss.join(" · "))}</div>`:`<div class="okcirc"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="okt">No mistakes</div>`)+`${esc(BRANCHES[session.branch].name)} · Nippo data for <mark>${dObj(cur.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</mark> submitted<br><small>at ${at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})} on ${at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</small>`}
 }
 document.addEventListener("input",e=>{
@@ -985,10 +994,21 @@ document.addEventListener("focusout",e=>{const el=e.target;if(el.dataset&&el.dat
 $("date").addEventListener("change",e=>{if(e.target.value){openDate(e.target.value);cur.dateOk=true}});
 // a new report always starts by choosing which business day it is for
 function askDate(){const td=bizDay(),yd=addDays(td,-1),L=d=>dObj(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
-  $("sheet").innerHTML=`<div class="grab"></div><h3>Which day’s report do you want to write or see?</h3><div class="btns" style="flex-direction:column"><button class="btn" data-pick="${td}" style="padding:18px;font-size:18px">Today · ${L(td)}</button><button class="btn sec" data-pick="${yd}">Yesterday · ${L(yd)}</button></div><div class="btns"><label class="btn sec" style="position:relative;padding:16px;font-size:16px"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Choose other dates<input type="date" id="pickOther" max="${td}" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer"></label></div>`;
+  $("sheet").innerHTML=`<div class="grab"></div><h3>Which day’s report do you want to write or see?</h3><div class="btns" style="flex-direction:column"><button class="btn" data-pick="${td}" style="padding:18px;font-size:18px">Today · ${L(td)}</button><button class="btn sec" data-pick="${yd}">Yesterday · ${L(yd)}</button>${prevHas()?`<button class="btn sec" data-mcal>${mLab(prevM())}</button>`:""}</div><div class="btns"><label class="btn sec" style="position:relative;padding:16px;font-size:16px"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Choose other dates<input type="date" id="pickOther" max="${td}" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer"></label></div>`;
   $("sheetBg").classList.add("open");}
+// Previous month (user, 2026-12-30): managers open any day of last month and correct it, for example on 2 January. The report keeps its own date, so it counts in its own month.
+const prevM=()=>addDays(bizDay().slice(0,8)+"01",-1).slice(0,7),prevHas=()=>Object.keys(reports()).some(d=>d.startsWith(prevM())),mName=m=>dObj(m+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+const mLab=m=>`<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Previous month · ${mName(m)}`;
+function monthCal(m){const all=reports(),td=bizDay(),first=Object.keys(all).sort()[0]||td,lo=first.slice(0,7),hi=td.slice(0,7),n=+monthEnd(m).slice(8),pad=(dObj(m+"-01").getDay()+6)%7;let g="";
+  for(let i=1;i<=n;i++){const d=m+"-"+String(i).padStart(2,"0"),r=all[d],off=d>td||d<first||(!r&&shut(session.branch,d)),bad=r&&issuesFor(all,d).length;
+    g+=`<button data-mday="${d}"${off?" disabled":""} class="${off?"":r?bad?"ck":"ok":d===td?"":"ms"}${d===cur.date?" now":""}" aria-label="${dObj(d).toLocaleDateString("en-GB",{day:"numeric",month:"long"})}, ${off?"not open":r?bad?"check":"sent":"missing"}">${i}<small>${off?"&nbsp;":r?bad?"!":"✓":d===td?"&nbsp;":"×"}</small></button>`}
+  $("sheet").innerHTML=`<div class="grab"></div><div class="mcal"><div class="mh"><button data-mcal="${addDays(m+"-01",-1).slice(0,7)}" aria-label="Month before"${m<=lo?" disabled":""}>‹</button><b>${mName(m)}</b><button data-mcal="${addDays(monthEnd(m),1).slice(0,7)}" aria-label="Month after"${m>=hi?" disabled":""}>›</button></div><p class="np">सच्याउनु पर्ने दिन छान्नुहोस्।</p><div class="gr">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<i>${x}</i>`).join("")}${"<span></span>".repeat(pad)}${g}</div><div class="lg"><span class="ok">✓ Sent</span><span class="ck">! Cash or sales off</span><span class="ms">× Missing</span></div></div>`;
+  $("sheet").scrollTop=0;$("sheetBg").classList.add("open")}
+document.addEventListener("click",e=>{const m=e.target.closest("[data-mcal]"),d=e.target.closest("[data-mday]");
+  if(m&&!m.disabled)monthCal(m.dataset.mcal||prevM());
+  else if(d&&!d.disabled){$("sheetBg").classList.remove("open");tab("Today");openDate(d.dataset.mday);cur.dateOk=true;render()}});
 function chooseDate(d){if(!d||d>bizDay())return toast("Choose a date up to today");$("sheetBg").classList.remove("open");
-  if(reports()[d]){openDate(d);if(d!==bizDay())toast("This day already has a report",3000)}else if(cur.dirty&&!cur.submittedAt){cur.date=d;$("date").value=d;render()}else openDate(d)
+  if(reports()[d]||DRAFT[session.branch+d]){openDate(d);if(d!==bizDay()&&reports()[d])toast("This day already has a report",3000)}else if(cur.dirty&&!cur.submittedAt){cur.date=d;$("date").value=d;render()}else openDate(d)
   cur.dateOk=true;render();}
 $("sheet").addEventListener("change",e=>{if(e.target.id==="pickOther"&&e.target.value)chooseDate(e.target.value)});
 $("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(b)chooseDate(b.dataset.pick);if(e.target.closest("#pickGo"))chooseDate($("pickOther").value)});
@@ -1002,6 +1022,7 @@ document.addEventListener("click",e=>{
 });
 $("dateBox").onclick=()=>askDate();
 $("ownDate").onclick=()=>{$("vStats").scrollTo({top:0,behavior:"smooth"})};
+$("edPast").onclick=()=>$("btnEdit").click();
 $("btnEdit").onclick=()=>{cur.editing=true;render();toast("Edit the mistakes, then tap Submit corrected report",3500);const fs=fields();if(fs[0])focusField(fs[0])};
 $("btnSubmit").onclick=()=>{
   if(cur.submittedAt&&!cur.dirty&&!cur.editing){toast("Already submitted · tap Edit mistakes to change");return}
@@ -1022,7 +1043,7 @@ $("btnSubmit").onclick=()=>{
   if(!save(session.branch,all)){toast("Could not save on this device");return}
   cloudSyncAll();
   cur.submittedAt=now;cur.dirty=false;cur.editing=false;render();
-  const iss=issuesFor(all,cur.date,t);toast(iss.length?"Submitted · "+iss[0]:"Report submitted ✓");
+  const iss=issuesFor(all,cur.date,t),old=cur.date.slice(0,7)<bizDay().slice(0,7);toast((iss.length?"Submitted · "+iss[0]:"Report submitted ✓")+(old?" · counts in "+dObj(cur.date).toLocaleDateString("en-GB",{month:"long"}):""),old?3500:undefined);
 };
 
 /* ================= guided entry: Next moves to the following field ================= */
@@ -1084,6 +1105,7 @@ function renderHistory(){
   const all=reports(),today=bizDay(),rows=[];
   const firstD=Object.keys(all).sort()[0]||today;
   for(let i=0;i<30;i++){const d=addDays(today,-i);if(d<firstD)break;rows.push(d)}
+  $("histPrev").classList.toggle("hidden",!prevHas());$("histPrev").firstElementChild.innerHTML=mLab(prevM());
   const sub=rows.filter(d=>all[d]).length;$("histSub").textContent=`${sub} of ${rows.length} day${rows.length>1?"s":""} submitted`;
   $("histList").innerHTML=rows.map(d=>{const r=all[d],o=dObj(d);
     const left=`<div class="dt"><b>${o.getDate()}</b><span>${o.toLocaleDateString("en-US",{month:"short"})}</span></div>`;
