@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+xYbgmWgaNGaMN6YkHSUkqIr/3Rc2WQcGjWLCT/K+r4=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q/EYvjg2gVdPHEBdwE4UqpsskeRWLFUU62Bl9qwO1x4=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1864,7 +1864,7 @@ function renderLive(){if(!isOwner()){lvWipe();return}if(!lvTm)lvTm=setInterval((
   const R=GROUPS.T.list.map(lvRow),S=R.filter(o=>o.sales!==null),T=R.filter(o=>o.open&&!o.shut),sum=(a,f)=>a.reduce((s,o)=>s+f(o),0),old=R.some(o=>!o.shut)&&(!lvD.at||Date.now()-lvD.at>9e5);
   $("lvUpd").textContent="Occupied / total tables, sales till now"+(lvD.at?" · "+lvD.at.toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"}):"");
   $("lvBody").innerHTML=(old?`<div class="demo">⚠ These numbers may be old.${lvD.at?` The last update came ${oWhen(lvD.at)}.`:""}</div>`:"")
-    +`<div class="lvg">${R.map(o=>lvPanel(SHORT[o.b],o.open?o.open.length:null,o.total,o.sales,"",o.shut,o.b)).join("")}${lvPanel("TOTAL",T.length?sum(T,o=>o.open.length):null,sum(T,o=>o.total),S.length?sum(S,o=>o.sales):null," tot",R.every(o=>o.shut||!o.open)&&R.some(o=>o.shut))}</div>
+    +`<div class="lvg">${R.map(o=>lvPanel(SHORT[o.b],o.open?o.open.length:null,o.total,o.sales,"",o.shut,o.b)).join("")}${lvPanel("TOTAL",T.length?sum(T,o=>o.open.length):null,sum(T,o=>o.total),S.length?sum(S,o=>o.sales):null," tot",R.every(o=>o.shut))}</div>
     <div class="lvk"><span style="--k:var(--lvq)">Quiet</span><span style="--k:#0A8439">Normal 40%+</span><span style="--k:#FFCC00">Busier 60%+</span><span style="--k:#E0202B">Busy 80%+</span><span style="--k:#fff">Closed</span></div>
     <p class="hint">Sales are QR orders only, until the branch sends its daily report.</p>`}
 $("lvBody").addEventListener("click",e=>{const b=e.target.closest("[data-lvw]");if(b)lvSend(b.dataset.lvw)});
