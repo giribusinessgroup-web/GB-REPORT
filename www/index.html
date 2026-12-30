@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rezTBeg+N64SwUYf7tzHk8dTBfk3H4KTV63oTw0TBFo=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yJuUc06ihhCPTvNlA+AusOt1yL+7iDHDctzg9r6DNso=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -351,7 +351,7 @@ table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}ta
 .lvp{padding:10px 8px 9px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center;font-variant-numeric:tabular-nums}.lvp h3{margin:0;font-size:16px;line-height:1.3;font-weight:800;text-transform:uppercase;color:var(--ink);white-space:nowrap}@media(max-width:379px){.lvp h3{font-size:14.5px}}.lvp b{display:block;margin:1px 0 0;font-size:34px;line-height:1.15;letter-spacing:-.5px}.lvp b i{font-style:normal;font-weight:600;color:var(--muted)}.lvp span{display:block;font-size:18px;font-weight:700}.lvp .cl{font-size:24px;line-height:39px;font-weight:600;letter-spacing:-.2px;color:var(--muted)}.lvp .no{color:var(--muted);font-weight:500}.lvp span.no{font-size:14px;line-height:25px}
 .lvw{display:block;width:100%;min-height:42px;margin-top:9px;padding:0 4px;border:1px solid rgba(0,0,0,.28);border-radius:9px;background:#fff;font:inherit;font-size:14px;font-weight:800;color:#16130F;white-space:nowrap;cursor:pointer}.lvw:disabled{opacity:1;cursor:default;font-weight:700}#vLive .lvp .lvw{color:#16130F}.lvs{display:block;margin-top:5px;font-size:13px;font-weight:700;line-height:1.2}
 #vLive .lvp .sal{align-self:center;margin-top:3px;padding:3px 14px;border-radius:8px;background:#16130F;color:#fff;font-size:18px;line-height:1.4}
-/* colours by share of tables occupied (user, 2026-12-30): green 40%+, yellow 60%+, red 80%+, light blue under 40%; white = closed or no live data */
+/* colours by share of tables occupied (user, 2026-12-30): green 30%+, yellow 50%+, red 70%+, light blue under 30%; white = closed or no live data */
 #vLive{--lvq:#CFE6FA}.lvp.l{background:var(--lvq);border-color:var(--lvq)}.lvp.l b i{color:var(--ink)}.lvp.g{background:#0A8439;border-color:#0A8439}.lvp.y{background:#FFCC00;border-color:#FFCC00}.lvp.r{background:#E0202B;border-color:#E0202B}.lvp.g,.lvp.r,.lvp.g *,.lvp.r *{color:#fff}.lvp.y,.lvp.y *{color:#2B2000}.lvp.sh{background:repeating-linear-gradient(135deg,rgba(22,19,15,.4) 0 1.5px,transparent 1.5px 11px),#fff;border-color:#B9B3A8}.lvp.sh h3,.lvp.sh .cl{align-self:center;padding:0 9px;border-radius:7px;background:#fff}.lvp.sh .cl{margin-top:4px;color:#4A443C}.lvp.bk{border-color:#B9B3A8}.lvp.bk .cl{color:#4A443C;font-weight:800;letter-spacing:.5px}.lvp.tot{box-shadow:0 0 0 3px var(--ink)}
 .lvk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:14px 16px 0;font-size:13px;color:var(--ink2)}.lvk span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--k);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.lvk .sh:before{background:repeating-linear-gradient(135deg,rgba(22,19,15,.4) 0 1px,transparent 1px 4px),#fff}
 /* Notice Response: branch | notice | status */
@@ -1861,7 +1861,7 @@ function lvRow(b){const day=bizDay(),r=OWN&&OWN[b]&&OWN[b][day],o={b,sales:null,
   o.shut=lvShut(b,new Date())||(LVOFF.includes(b)&&!isObj(x)); // Closed only outside opening hours, on a closed day, or in LVOFF
   o.brk=!o.shut&&lvBreak(b,new Date()); // guests who came before 15:00 may still sit; their sales keep counting
   return o}
-const lvCol=(o,t)=>o===null||!t?"":o*100>=t*80?" r":o*100>=t*60?" y":o*100>=t*40?" g":" l";
+const lvCol=(o,t)=>o===null||!t?"":o*100>=t*70?" r":o*100>=t*50?" y":o*100>=t*30?" g":" l";
 function lvPanel(n,open,total,sales,cls,shut,b){return `<section class="lvp${shut?shut==="BREAK"?" bk":" sh":lvCol(open,total)}${cls||""}"><h3>${esc(n)}</h3>${shut?`<b class="cl">${shut}</b>`:open===null?'<b class="no">–</b>':`<b>${open}<i>/${total}</i></b>`}${sales===null?(shut?"":`<span class="no">No live data</span>`):`<span class="sal">${yen(sales)}</span>`}${b&&!shut?lvBtn(b):""}</section>`}
 function renderLive(){if(!isOwner()){lvWipe();return}if(!lvTm)lvTm=setInterval(()=>{if(lvOn()&&!document.hidden){renderLive();lvGet()}},6e4);
   if(!lvD){$("lvUpd").textContent="Only you can see this";$("lvBody").innerHTML=`<section class="tc"><div class="tnote" style="border:0">${lvSt==="loading"?"Loading…":lvSt==="err"?"Could not load. Trying again in a minute.":"Live tables are not connected yet."}</div></section>`;return}
@@ -1869,7 +1869,7 @@ function renderLive(){if(!isOwner()){lvWipe();return}if(!lvTm)lvTm=setInterval((
   $("lvUpd").textContent="Occupied / total tables, sales till now"+(lvD.at?" · "+lvD.at.toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"}):"");
   $("lvBody").innerHTML=(old?`<div class="demo">⚠ These numbers may be old.${lvD.at?` The last update came ${oWhen(lvD.at)}.`:""}</div>`:"")
     +`<div class="lvg">${R.map(o=>lvPanel(SHORT[o.b],o.open?o.open.length:null,o.total,o.sales,"",o.shut?"Closed":o.brk?"BREAK":"",o.b)).join("")}${lvPanel("TOTAL",T.length?sum(T,o=>o.open.length):null,sum(T,o=>o.total),S.length?sum(S,o=>o.sales):null," tot",R.every(o=>o.shut)?"Closed":"")}</div>
-    <div class="lvk"><span style="--k:var(--lvq)">Quiet</span><span style="--k:#0A8439">Normal 40%+</span><span style="--k:#FFCC00">Busier 60%+</span><span style="--k:#E0202B">Busy 80%+</span><span class="sh" style="--k:#fff">Closed</span></div>
+    <div class="lvk"><span style="--k:var(--lvq)">Quiet</span><span style="--k:#0A8439">Normal 30%+</span><span style="--k:#FFCC00">Busy 50%+</span><span style="--k:#E0202B">Extremely busy 70%+</span><span class="sh" style="--k:#fff">Closed</span></div>
     <p class="hint">Sales are QR orders only, until the branch sends its daily report.</p>`}
 $("lvBody").addEventListener("click",e=>{const b=e.target.closest("[data-lvw]");if(b)lvSend(b.dataset.lvw)});
 document.addEventListener("visibilitychange",()=>{if(lvOn()&&!document.hidden){renderLive();lvGet()}});
