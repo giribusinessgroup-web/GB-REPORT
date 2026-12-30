@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-T5tYQF+k7A+bX1OvJpHLkNXWbfBJqyX0++ZPzWoQOk8=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ecAblSc/GWyeM2t+PMGtNNT3VJ55j+mnRWvDIGTYjt4=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -292,6 +292,9 @@ html.own,html.own body,html.own .view{overscroll-behavior-y:contain}
 .card.sec .in:focus-within{border-color:var(--c);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 15%,transparent)}
 .card.sec .row.active{background:color-mix(in srgb,var(--ct) 60%,#fff)}
 .card.sec .addline{color:var(--c)}
+/* food credit: paid by the company bank, food cost only (user, 2026-12-30) */
+.crb{margin:12px 12px 14px;border:2px solid #B9CBEA;border-radius:12px;background:#F3F7FE;overflow:hidden}.crb .crh{padding:11px 12px 9px;font-size:15px;font-weight:800;color:#1F4E9A;line-height:1.45}.crb .crh em{font-style:normal;font-size:12px;font-weight:800;background:#1F4E9A;color:#fff;border-radius:6px;padding:2px 8px;margin-right:6px}.crb .crh small{display:block;font-size:12px;font-weight:600;color:#4A5A75;margin-top:3px}
+.crb .row{padding-left:12px;padding-right:12px;border-color:#D7E2F4}.card.sec .crb .row.sum{background:#E3ECFB;border-radius:0}.card.sec .crb .row.sum .v{color:#1F4E9A}.card.sec .crb .in{background:#fff}.crc{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 12px;border-top:1px solid #D7E2F4}.crc button{border:1.5px solid #8FABDD;background:#fff;color:#1F4E9A;border-radius:10px;min-height:44px;padding:0 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}#vToday.locked .crc{display:none}.row.sum.fcost{border-radius:0 0 16px 16px}
 /* restaurant electricity / gas / water: tick to open the amount box (user, 2026-12-30) */
 .utr{min-height:54px;cursor:pointer}.utc{flex:1;display:flex;align-items:center;gap:12px;min-height:54px;border:none;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
 .utc i{flex:none;width:26px;height:26px;border:2px solid #A9B0BB;border-radius:8px;background:#fff;display:grid;place-items:center}.utc i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
@@ -461,12 +464,13 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
 
     <div style="margin:0 16px 12px"><button class="btn sec" id="startEntry"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Start entering</button></div>
     <div class="card sec" style="--c:#2E7D4F;--ct:#EAF5EE"><div class="card-h"><h3><span class="sn">1</span><svg class="si" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/></svg>Food expenses<span class="note rec">Record only</span></h3><span class="aside num" id="foodHdr">¥0</span></div><div id="foodGroup"></div>
-      <div class="bfh">रेस्टुरेन्टबाट पैसा तिर्न नपर्ने Food expenses<small>Paid from company bank · not from REJI · month food cost only</small></div>
-      <div class="row bf"><span class="k">Rice</span><label class="in"><span>¥</span><input data-k="bfRice" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row bf"><span class="k">Towani</span><label class="in"><span>¥</span><input data-k="bfTowani" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row bf"><span class="k">Aisu</span><label class="in"><span>¥</span><input data-k="bfAisu" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row bf"><span class="k">Drinks</span><label class="in"><span>¥</span><input data-k="bfDrinks" inputmode="numeric" placeholder="—"></label></div>
-      <div class="row sum bfs"><span class="k">Total · company bank</span><span class="v" id="bfTotal">¥0</span></div></div>
+      <div class="crb"><div class="crh"><em>CREDIT</em>रेस्टुरेन्टबाट पैसा तिर्न नपर्ने Food expenses<small>Paid by company bank · food cost only</small></div><div id="credGroup"></div>
+      <div class="row bf bfo hidden"><span class="k">Rice<small>Old bank box</small></span><label class="in"><span>¥</span><input data-k="bfRice" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row bf bfo hidden"><span class="k">Towani<small>Old bank box</small></span><label class="in"><span>¥</span><input data-k="bfTowani" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row bf bfo hidden"><span class="k">Aisu<small>Old bank box</small></span><label class="in"><span>¥</span><input data-k="bfAisu" inputmode="numeric" placeholder="—"></label></div>
+      <div class="row bf bfo hidden"><span class="k">Drinks<small>Old bank box</small></span><label class="in"><span>¥</span><input data-k="bfDrinks" inputmode="numeric" placeholder="—"></label></div>
+      <div id="credAdd"></div><div class="row sum"><span class="k">Total · credit</span><span class="v" id="bfTotal">¥0</span></div></div>
+      <div class="row sum fcost"><span class="k">Food cost today<small>Cash + credit</small></span><span class="v" id="foodCost">¥0</span></div></div>
     <div class="card sec" style="--c:#5B6472;--ct:#EEF0F3"><div class="card-h"><h3><span class="sn">2</span><svg class="si" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>Non-food expenses<span class="note rec">Record only</span></h3><span class="aside num" id="otherHdr">¥0</span></div><div id="otherGroup"></div>
       <div id="bnBlock" class="hidden"><div class="bfh bnh">रेस्टुरेन्टबाट पैसा तिर्न नपर्ने Non-food expenses<small>Paid from company bank · not from REJI · month non-food cost only</small></div>
       <div class="row bf"><span class="k">Gas</span><label class="in"><span>¥</span><input data-k="bnGas" inputmode="numeric" placeholder="—"></label></div>
@@ -718,7 +722,7 @@ function calcForm(f,branch){
   t.takeout=t.delIn?t.takeoutIn-t.delivery:t.takeoutIn; // AEON/OBC: register takeout includes delivery (user, 2026-12-02)
   t.type=t.eatin+t.takeout+(t.delIn?t.delivery:0);t.typeOk=t.type===t.regSales&&t.takeout>=0; // = eat-in + takeout (incl. delivery)
   t.sales=t.regSales;t.delInAmt=t.delIn?t.delivery:0; // delivery is never added; at delIn:false branches it is record only
-  t.food=f.food.reduce((s,r)=>s+num(r.a),0);t.foodBank=BFOOD.reduce((s,[k])=>s+F(k),0);t.otherBank=(BNONF[branch||(session&&session.branch)]||[]).reduce((s,[k])=>s+F(k),0); // paid from company bank: ONLY for month food cost, never in cash checks (user, 2026-12-06)
+  t.food=f.food.reduce((s,r)=>s+(r.cr?0:num(r.a)),0);t.foodBank=BFOOD.reduce((s,[k])=>s+F(k),0)+f.food.reduce((s,r)=>s+(r.cr?num(r.a):0),0);t.otherBank=(BNONF[branch||(session&&session.branch)]||[]).reduce((s,[k])=>s+F(k),0); // paid from company bank: ONLY for month food cost, never in cash checks (user, 2026-12-06)
   t.other=f.other.reduce((s,r)=>s+num(r.a),0);
   t.coupon=F("coupon")*500;t.discount=t.coupon+F("pctDiscount");
   t.deposit=F("deposit");t.expected=t.regSales-t.cashless-(t.delIn?t.delivery:0);t.gap=t.deposit-t.expected;
@@ -872,15 +876,31 @@ function utTap(u){if($("vToday").classList.contains("locked"))return toast("Subm
   if(i<0)L.unshift({n:UTBOX.find(x=>x[0]===u)[1],a:old[u]||"",u});else{old[u]=L[i].a;L.splice(i,1)}
   cur.dirty=true;lines("other");markEnter();render();if(i<0)focusField(document.querySelector(`[data-utr="${u}"] input`))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ut]"),r=e.target.closest(".utr:not(.on)");if(b)utTap(b.dataset.ut);else if(r)utTap(r.dataset.utr)});
+// food credit lines (user, 2026-12-30): {n,a,cr:1} in form.food, drawn in their own blue box
+const CRQ=["Aisu Shoten","Rice","Towani","Drinks"],offList=(k,r)=>k==="food"?!!r.cr:!!utOf(r);
+function credLines(){
+  $("credGroup").innerHTML=cur.form.food.map((r,i)=>r.cr?`<div class="row"><label class="in name"><input data-line="food" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Supplier"></label><label class="in" style="width:118px"><span>¥</span><input style="width:76px" data-line="food" data-i="${i}" data-f="a" value="${esc(badNum(r.a)?r.a:fmt(r.a))}" inputmode="numeric" placeholder="0"></label><button class="rm" data-rm="food" data-i="${i}" aria-label="Remove">×</button></div>`:"").join("");
+  $("credAdd").innerHTML=`<div class="crc">${CRQ.filter(n=>!cur.form.food.some(r=>r.cr&&r.n===n)).concat("").map(n=>`<button type="button" data-cred="${n}">+ ${n||"Other credit"}</button>`).join("")}</div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cred]");if(!b||$("vToday").classList.contains("locked"))return;
+  const n=b.dataset.cred,i=cur.form.food.push({n,a:"",cr:1})-1;cur.dirty=true;lines("food");markEnter();render();focusField($("credGroup").querySelector(`input[data-i="${i}"][data-f="${n?"a":"n"}"]`))});
+// the same bill typed two times (cash + credit today, or a big one on two days of the month) would count twice
+function credDup(all){const key=n=>String(n||"").trim().toLowerCase(),same=(a,b)=>{a=key(a);b=key(b);return!!a&&!!b&&(a.startsWith(b)||b.startsWith(a))},out=[],F=cur.form,
+  boxes=f=>BFOOD.map(([k,n])=>({n,a:(f.f||{})[k],cr:1}));
+  F.food.forEach((c,i)=>{const a=num(c.a);if(!c.cr||!a)return;const hit=(L,me)=>L.some((r,j)=>!(me&&j===i)&&num(r.a)===a&&same(r.n,c.n));
+    const say=w=>out.push(`Credit "<b>${esc(c.n)}</b>" ${ny(a)} ${w} पनि लेखिएको छ। <b>एउटै बिल दुई पटक</b> लेखियो कि हेर्नुहोस्।`);
+    if(hit(F.food.filter((r,j)=>j<i||!r.cr||j===i).concat(boxes(F)).filter(r=>r!==c)))say("आजकै रिपोर्टमा फेरि");
+    if(a>=10000){const d=Object.keys(all).filter(d=>d!==cur.date&&d.slice(0,7)===cur.date.slice(0,7)&&all[d].form&&hit((all[d].form.food||[]).concat(boxes(all[d].form)))).sort().pop();if(d)say(`<b>${fmtD(d,{day:"numeric",month:"short"})}</b> को रिपोर्टमा`)}});
+  return out}
 function lines(kind){
-  const f=cur.form;
-  $(kind+"Group").innerHTML=(kind==="other"?utRows():"")+f[kind].map((r,i)=>utOf(r)?"":`<div class="row"><label class="in name"><input data-line="${kind}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Item"></label><label class="in" style="width:118px"><span>¥</span><input style="width:76px" data-line="${kind}" data-i="${i}" data-f="a" value="${esc(badNum(r.a)?r.a:fmt(r.a))}" inputmode="numeric" placeholder="0"></label><button class="rm" data-rm="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")+
-   `<button class="addline" data-add="${kind}"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add expense</button><div class="row sum"><span class="k">Total</span><span class="v" id="${kind}Total">¥0</span></div>`;
+  const f=cur.form;if(kind==="food")credLines();
+  $(kind+"Group").innerHTML=(kind==="other"?utRows():"")+f[kind].map((r,i)=>offList(kind,r)?"":`<div class="row"><label class="in name"><input data-line="${kind}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Item"></label><label class="in" style="width:118px"><span>¥</span><input style="width:76px" data-line="${kind}" data-i="${i}" data-f="a" value="${esc(badNum(r.a)?r.a:fmt(r.a))}" inputmode="numeric" placeholder="0"></label><button class="rm" data-rm="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")+
+   `<button class="addline" data-add="${kind}"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add expense</button><div class="row sum"><span class="k">Total${kind==="food"?" · paid in cash":""}</span><span class="v" id="${kind}Total">¥0</span></div>`;
 }
 function openDate(date){
   const all=reports(),r=all[date];
   cur={date,form:r?JSON.parse(JSON.stringify(r.form)):blankForm(),submittedAt:r?r.submittedAt:null,dirty:false,dateOk:!!r};
-  if(!cur.form.food.length)cur.form.food.push({n:"",a:""});cur.form.other.sort((a,b)=>!!utOf(b)-!!utOf(a));if(cur.form.other.every(utOf))cur.form.other.push({n:"",a:""});
+  if(cur.form.food.every(r=>r.cr))cur.form.food.push({n:"",a:""});document.querySelectorAll("#vToday .bfo").forEach(r=>r.classList.toggle("hidden",!num(cur.form.f[r.querySelector("input").dataset.k])));cur.form.other.sort((a,b)=>!!utOf(b)-!!utOf(a));if(cur.form.other.every(utOf))cur.form.other.push({n:"",a:""});
   $("date").value=date;
   BFOOD.forEach(([k])=>{if(blank(cur.form.f[k]))cur.form.f[k]="0"});if(dep()&&blank(cur.form.f.bankIn))cur.form.f.bankIn="0";
   {const L=BNONF[session&&session.branch]||[];$("bnBlock").classList.toggle("hidden",!L.length);L.forEach(([k])=>{if(blank(cur.form.f[k]))cur.form.f[k]="0"})} // bank food boxes default to 0 (user, 2026-12-06: filled at month end)
@@ -907,7 +927,7 @@ function render(){
   const tillY=monthBefore(all,cur.date,"sales"),delM=monthBefore(all,cur.date,"delivery")+t.delivery;
   $("salesE").textContent=yen(t.sales);$("delNote").classList.toggle("hidden",t.delIn);$("typeTotal").textContent=yen(t.type);$("typeDelRow").classList.add("hidden");$("toNote").classList.toggle("hidden",!t.delIn);$("typeDel").textContent=yen(t.delivery);
   $("clTotal").textContent=yen(t.cashless);$("clCount").textContent=t.clCount;
-  $("foodTotal").textContent=yen(t.food);$("bfTotal").textContent=yen(t.foodBank);$("bnTotal").textContent=yen(t.otherBank);$("otherTotal").textContent=yen(t.other);$("foodHdr").textContent=yen(t.food);$("otherHdr").textContent=yen(t.other);
+  $("foodTotal").textContent=yen(t.food);$("bfTotal").textContent=yen(t.foodBank);$("foodCost").textContent=yen(t.food+t.foodBank);$("bnTotal").textContent=yen(t.otherBank);$("otherTotal").textContent=yen(t.other);$("foodHdr").textContent=yen(t.food);$("otherHdr").textContent=yen(t.other);
   $("delDay").textContent=yen(t.delivery);$("delMonth").textContent=yen(delM);$("couponAmt").textContent=yen(t.coupon);
   $("expected").textContent=yen(t.expected);$("gap").textContent=yen(t.gap);$("gap").style.color=t.gap===0?"var(--ok)":"var(--bad)";
   $("tillY").textContent=yen(tillY);$("tillToday").textContent=yen(tillY+t.sales);
@@ -997,7 +1017,7 @@ $("startEntry").onclick=()=>{if(!cur.dateOk){askDate();return}const fs=fields();
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.add){cur.form[b.dataset.add].push({n:"",a:""});lines(b.dataset.add);markEnter();render();const ins=$(b.dataset.add+"Group").querySelectorAll("input[data-f=n]");ins[ins.length-1].focus();}
-  if(b.dataset.rm){const k=b.dataset.rm;cur.form[k].splice(+b.dataset.i,1);if(cur.form[k].every(utOf))cur.form[k].push({n:"",a:""});lines(k);markEnter();cur.dirty=true;render();}
+  if(b.dataset.rm){const k=b.dataset.rm;cur.form[k].splice(+b.dataset.i,1);if(cur.form[k].every(r=>offList(k,r)))cur.form[k].push({n:"",a:""});lines(k);markEnter();cur.dirty=true;render();}
   if(b.dataset.tab)tab(b.dataset.tab);
 });
 $("dateBox").onclick=()=>askDate();
@@ -1053,10 +1073,10 @@ function go(step){
   // cashless count 0: amount is already 0, jump to the next payment type
   if(step>0&&el.dataset.cl&&el.dataset.f==="c"&&el.value.trim()!==""&&!num(el.value))return focusField(fs[i+2]);
   // the name of an expense row with nothing typed: skip the whole section
-  if(step>0&&el.dataset.line&&el.dataset.f==="n"&&!el.value){const sib=fs.filter(x=>x.dataset.line===el.dataset.line);const last=fs.indexOf(sib[sib.length-1]);return focusField(fs[last+1])}
+  if(step>0&&el.dataset.line&&el.dataset.f==="n"&&!el.value){const box=x=>x.closest('#credGroup')?'c':x.dataset.line,sib=fs.filter(x=>box(x)===box(el));const last=fs.indexOf(sib[sib.length-1]);return focusField(fs[last+1])}
   // finished an expense row: open a new empty row (leave its name blank and tap Next to move on)
-  if(step>0&&el.dataset.line&&el.dataset.f==="a"&&num(el.value)){const k=el.dataset.line,idx=+el.dataset.i;
-    if(idx===cur.form[k].length-1){cur.form[k].push({n:"",a:""});lines(k);markEnter();render();return focusField($(k+"Group").querySelector(`input[data-i="${idx+1}"][data-f="n"]`))}}
+  if(step>0&&el.dataset.line&&el.dataset.f==="a"&&num(el.value)){const k=el.dataset.line,idx=+el.dataset.i,cr=k==="food"&&cur.form.food[idx].cr;
+    if(!cr&&!cur.form[k].some((r,j)=>j>idx&&!offList(k,r))){cur.form[k].push({n:"",a:""});lines(k);markEnter();render();return focusField($(k+"Group").querySelector(`input[data-i="${cur.form[k].length-1}"][data-f="n"]`))}}
   const nx=fs[i+step];
   if(!nx&&step>0){finish();return}
   if(nx)focusField(nx);
@@ -1228,7 +1248,7 @@ function renderStats(){
     const op=k=>EXOPEN.has(k)?" open":"";
     const box=(k,cls,lab,tot,rows,extra)=>`<details class="exbox ${cls}" data-ex="${k}"${op(k)}><summary class="exbh"><span>${lab}${extra||""}</span><b>${yen(tot)} <i class="chev">›</i></b></summary>${rows||'<div class="exr none"><span>none</span></div>'}</details>`;
     let body=`<div class="exleg"><span class="lf">🍛 Food</span><span class="ln">📦 Non-food</span><span class="lu">⚡ Gas · electricity · water</span></div>`,anyE=false;
-    BL.forEach(b=>{const R=mdays.map(d=>AB[b][d]).filter(Boolean);if(!R.length)return;const fo=agg(R.flatMap(r=>(r.form.food||[]).concat(BFOOD.map(([k,n])=>({n:"🏦 "+n,a:(r.form.f||{})[k]}))))),ot=agg(R.flatMap(r=>(r.form.other||[]).concat((BNONF[b]||[]).map(([k,n])=>({n:"🏦 "+n,a:(r.form.f||{})[k]})))));
+    BL.forEach(b=>{const R=mdays.map(d=>AB[b][d]).filter(Boolean);if(!R.length)return;const fo=agg(R.flatMap(r=>(r.form.food||[]).map(x=>x.cr?{...x,n:"🏦 "+(x.n||"—")}:x).concat(BFOOD.map(([k,n])=>({n:"🏦 "+n,a:(r.form.f||{})[k]}))))),ot=agg(R.flatMap(r=>(r.form.other||[]).concat((BNONF[b]||[]).map(([k,n])=>({n:"🏦 "+n,a:(r.form.f||{})[k]})))));
       const tf=fo.reduce((s,x)=>s+x[1],0),to=ot.reduce((s,x)=>s+x[1],0),bs=R.reduce((s,r)=>s+exS(r),0);if(tf+to)anyE=true;
       const ut=ot.filter(x=>isU(x[0])).reduce((s,x)=>s+x[1],0);
       body+=`<details class="exb" data-ex="${b}"${op(b)}><summary class="exh"><b>${esc(BRANCHES[b].name)}${ut?` <em class="utag">⚡ ${yen(ut)}</em>`:""}</b><span><b>${yen(tf+to)}</b>${bs?` · ${((tf+to)/bs*100).toFixed(0)}%`:""} <i class="chev">›</i></span></summary>`+
@@ -1258,7 +1278,7 @@ function renderStats(){
       sumRow((rg?"Total in registers":"Register total (B)")+(!rg&&lasts[0][1]?" · "+fmtD(lasts[0][1]):""),anyL?yen(regTot):"—"));}
   // 5 Expenses: % of exact sales (user, 2026-12-06)
   const XS=mrs.reduce((s,r)=>s+exS(r),0),PX=v=>XS?` <span style="color:var(--muted);font-weight:500;font-size:12px">${(v/XS*100).toFixed(1)}%</span>`:"";
-  h+=sec("#2E7D4F","#EAF5EE","Expenses",mixed?"":d?"Record only":"Paid from register",leg([["#2a78d6","Food"],["#eb6834","Non-food"]])+chart("chExp")+(mLab?`<div class="mtd">Month to date · <b>${mLab}</b> · exact sales ${yen(Math.round(XS))}</div>`:"")+line("Food (C)",yen(foodRegM)+PX(foodRegM),"Paid by restaurant")+(foodBkM?line("Food · company bank",yen(foodBkM)+PX(foodBkM),"Rice · Towani · Aisu · Drinks"):"")+line("Non-food (D)",yen(otherRegM)+PX(otherRegM),otherBkM?"Paid by restaurant":"")+(otherBkM?line("Non-food · company bank",yen(otherBkM)+PX(otherBkM),"Shin-Hassamu gas"):"")+sumRow("Total expenses",yen(foodM+otherM)+PX(foodM+otherM)));
+  h+=sec("#2E7D4F","#EAF5EE","Expenses",mixed?"":d?"Record only":"Paid from register",leg([["#2a78d6","Food"],["#eb6834","Non-food"]])+chart("chExp")+(mLab?`<div class="mtd">Month to date · <b>${mLab}</b> · exact sales ${yen(Math.round(XS))}</div>`:"")+line("Food (C)",yen(foodRegM)+PX(foodRegM),"Paid by restaurant")+(foodBkM?line("Food · credit",yen(foodBkM)+PX(foodBkM),"Paid by company bank · food cost only"):"")+line("Non-food (D)",yen(otherRegM)+PX(otherRegM),otherBkM?"Paid by restaurant":"")+(otherBkM?line("Non-food · company bank",yen(otherBkM)+PX(otherBkM),"Shin-Hassamu gas"):"")+sumRow("Total expenses",yen(foodM+otherM)+PX(foodM+otherM)));
   // 6 Discounts
   const cp=rs.reduce((s,r)=>s+num(r.form.f.coupon),0);
   h+=sec("#7A4BC2","#F3EEFB","Discounts","",line("¥500 coupon cards",yen(cp*500),cp.toLocaleString("en-US")+" cards × ¥500")+line("% discount",yen(S("discount")-cp*500))+sumRow("Total discounts",yen(S("discount"))));
@@ -1782,8 +1802,8 @@ async function makeMonthPdf(btn){
       for(const x of days){const r=A[x],dd=fmtD(x,{day:"numeric",month:"short"}),wd=dObj(x).toLocaleDateString("en-GB",{weekday:"short"});
         if(!r){rows.push([dd,wd,{content:shut(b,x)?"Closed":x===bizDay()?"Today, not yet submitted":"No report",colSpan:11,styles:{halign:"center",textColor:[180,35,24],fontStyle:"italic"}}]);continue}
         const t=r.totals,dv=dep?t.deposit:t.bankDeposit;T.n++;
-        for(const k of ["lunch","dinner","sales","eatin","takeout","delivery","cashless","cash","food","other"])T[k]+=t[k]||0;T.dep+=dv||0;
-        rows.push([dd,wd,pN(t.lunch),pN(t.dinner),{content:pN(t.sales),styles:{fontStyle:"bold"}},pN(t.eatin),pN(t.takeout),pN(t.delivery),pN(t.cashless),pN(t.cash),pN(t.food),pN(t.other),pN(dv)]);}
+        for(const k of ["lunch","dinner","sales","eatin","takeout","delivery","cashless","cash","food","other"])T[k]+=t[k]||0;T.food+=t.foodBank||0;T.dep+=dv||0;
+        rows.push([dd,wd,pN(t.lunch),pN(t.dinner),{content:pN(t.sales),styles:{fontStyle:"bold"}},pN(t.eatin),pN(t.takeout),pN(t.delivery),pN(t.cashless),pN(t.cash),pN(t.food+(t.foodBank||0)),pN(t.other),pN(dv)]);}
       return {rows,T,dep}};
     const HEAD=dep=>["Date","Day","Lunch","Dinner","Total sales","Eat-in","Takeout",dep?"Delivery*":"Delivery†","Cashless","Cash","Food cost","Non-food",dep?"AEON deposit":"Bank deposit"];
     const foot=(T,lbl)=>[lbl||"Total","",pY(T.lunch),pY(T.dinner),pY(T.sales),pY(T.eatin),pY(T.takeout),pY(T.delivery),pY(T.cashless),pY(T.cash),pY(T.food),pY(T.other),pY(T.dep)];
@@ -1811,8 +1831,8 @@ async function makeMonthPdf(btn){
       doc.setTextColor(...ink);doc.setFontSize(9.5);doc.setFont("helvetica","bold");
       doc.text(`Total sales ${pY(T.sales)}   ·   Food cost ${pY(T.food)} (${fcp}%)   ·   Non-food ${pY(T.other)} (${ncp}%)   ·   Daily average ${pY(T.n?T.sales/T.n:0)}`,M,y+9.8);
       doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...(bp.length?[180,35,24]:[20,89,50]));doc.text(chk,M,y+14.6);doc.setTextColor(...ink);
-      const ex=[];for(const x of days){const r=AB[b][x];if(!r||r.hist)continue;const it=a=>a.filter(i=>num(i.a)).map(i=>(i.n||"(no name)")+" "+pN(num(i.a))).join(", ");
-        if(r.totals.food||r.totals.other)ex.push([fmtD(x,{day:"numeric",month:"short"}),{content:it(r.form.food),styles:{halign:"left"}},pN(r.totals.food),{content:it(r.form.other),styles:{halign:"left"}},pN(r.totals.other)])}
+      const ex=[];for(const x of days){const r=AB[b][x];if(!r||r.hist)continue;const it=a=>a.filter(i=>num(i.a)).map(i=>(i.n||"(no name)")+(i.cr?" (credit)":"")+" "+pN(num(i.a))).join(", "),bx=r=>BFOOD.map(([k,n])=>({n,a:((r.form||{}).f||{})[k],cr:1}));
+        if(r.totals.food||r.totals.foodBank||r.totals.other)ex.push([fmtD(x,{day:"numeric",month:"short"}),{content:it(r.form.food.concat(bx(r))),styles:{halign:"left"}},pN(r.totals.food+(r.totals.foodBank||0)),{content:it(r.form.other),styles:{halign:"left"}},pN(r.totals.other)])}
       if(ex.length){const y2=header(BRANCHES[b].name+" · "+mName,"Expense details · items written in the daily reports");
         tbl(y2,["Date","Food items","Food cost","Non-food items","Non-food"],ex,["Total",{content:"",styles:{}},pY(T.food),"",pY(T.other)],{columnStyles:{0:{halign:"left",cellWidth:18},1:{cellWidth:110},2:{cellWidth:22},3:{cellWidth:91},4:{cellWidth:22}}});}
     }
@@ -2039,7 +2059,8 @@ function entryErrors(t){const f=cur.form.f,hard=[],cash=[];
   // utility bills must be one line each (user, 2026-12-06): gas / electricity / water mixed in one line = BLOCK, also in this branch's earlier reports
   cur.form.food.concat(cur.form.other).forEach(r=>{const m=utilMix(r.n);if(m)hard.push(`खर्च "<b>${esc(r.n)}</b>" ${ny(num(r.a))} मा ${m} एउटै लाइनमा छ। ग्यास, बिजुली, पानी <b>छुट्टाछुट्टै लाइनमा</b> लेख्नुहोस् (हरेक बिलको आफ्नै लाइन)।`)});
   Object.keys(all).filter(d=>d<cur.date&&dayDiff(d,cur.date)<=45).sort().forEach(d=>{const F=all[d].form;if(!F)return;(F.food||[]).concat(F.other||[]).forEach(r=>{const m=utilMix(r.n);if(m)hard.push(`<b>${fmtD(d,{day:"numeric",month:"short"})}</b> को रिपोर्टमा "<b>${esc(r.n)}</b>" ${ny(num(r.a))} मा ${m} एउटै लाइनमा छ। पहिले त्यो दिनको रिपोर्ट खोलेर (मिति ${fmtD(d,{day:"numeric",month:"short"})} छान्नुहोस्) ${m} <b>छुट्टाछुट्टै लाइनमा</b> लेख्नुहोस्। त्यसपछि मात्र आजको रिपोर्ट पठाउन मिल्छ।`)})});
-cur.form.food.concat(cur.form.other).forEach(r=>{if(num(r.a)>=100000)cash.push(`खर्च "${esc(r.n||"—")}" ${ny(num(r.a))} धेरै ठूलो छ। <b>एउटा 0 बढी</b> भयो कि हेर्नुहोस्।`)});
+cur.form.food.concat(cur.form.other).forEach(r=>{if(num(r.a)>=(r.cr?500000:100000))cash.push(`खर्च "${esc(r.n||"—")}" ${ny(num(r.a))} धेरै ठूलो छ। <b>एउटा 0 बढी</b> भयो कि हेर्नुहोस्।`)});
+  cash.push(...credDup(all));
   return{hard,cash,money:money>0}}
 // Z number not consecutive (user, 2026-12-24): each branch may accept it ONE time (form.zOnce on that day's report); the next day continues from the accepted number. After that a jump needs a reason, as before.
 const Z_ONCE=["ishikari"]; // Ishikari only for now (user, 2026-12-24); other branches keep the old Z check
