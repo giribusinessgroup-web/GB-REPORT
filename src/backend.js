@@ -27,7 +27,8 @@ function q(coll, cons) {
   return {
     where: (f, op, v) => q(coll, [...cons, where(f, op, v)]),
     get: async () => wrapSnap(await getDocs(query(coll, ...cons))),
-    onSnapshot: (next, err) => onSnapshot(query(coll, ...cons), s => next(wrapSnap(s)), e => err && err({ code: e.code || "unavailable", message: e.message }))
+    // includeMetadataChanges: without it, a list that did not change since last time never reports "now live" and the loading note stays
+    onSnapshot: (next, err) => onSnapshot(query(coll, ...cons), { includeMetadataChanges: true }, s => next(wrapSnap(s)), e => err && err({ code: e.code || "unavailable", message: e.message }))
   };
 }
 // Same small API the app already uses: doc(path).set/get/delete, collection(name).where().get()/onSnapshot()
