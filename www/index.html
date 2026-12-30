@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3bK5Fl14OWbM7BM9L8Fxs8uQRq4npjmPbRl9e24rvJw=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UvnB6V7BEGirQgUHaywDNNMDe5gUZs23DOFPnMXRi3k=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -346,6 +346,14 @@ table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}ta
 .wbig{display:flex;align-items:center;gap:14px;padding:14px 16px}.wbig>b{font-size:34px;color:var(--brand)}.wbig span{font-size:15px;line-height:1.35}.wbig small{display:block;color:var(--muted);font-size:13px}.wtr,.wev{display:flex;gap:12px;padding:14px 16px}.wtr .wph{width:64px;height:64px}
 .wday{flex:none;align-self:flex-start;width:56px;border:1px solid var(--line);border-radius:9px;overflow:hidden;text-align:center;font-size:13px;font-weight:700}.wday span{display:block;background:var(--brand);color:#fff}.wday b{display:block;font-size:23px;line-height:1.4}
 .wst2{color:#A86F08;font-size:17px;font-weight:700}.wst2 i{font-style:normal;color:#DDD5CB}.wsc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 16px 14px}.wsc>*{display:block;min-width:0;overflow-wrap:anywhere;padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center;font-size:13.5px;color:var(--ink);text-decoration:none}.wsc b{display:block;font-size:23px;color:var(--brand)}.wsc small{color:var(--muted)}
+/* Current occupancy: 8 simple panels, 2 per row, Total last (user, 2026-12-30) */
+.lvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 16px}
+.lvp{padding:10px 8px 9px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center;font-variant-numeric:tabular-nums}.lvp h3{margin:0;font-size:16px;line-height:1.3;font-weight:800;text-transform:uppercase;color:var(--ink);white-space:nowrap}@media(max-width:379px){.lvp h3{font-size:14.5px}}.lvp b{display:block;margin:1px 0 0;font-size:34px;line-height:1.15;letter-spacing:-.5px}.lvp b i{font-style:normal;font-weight:600;color:var(--muted)}.lvp span{display:block;font-size:18px;font-weight:700}.lvp .cl{font-size:24px;line-height:39px;font-weight:600;letter-spacing:-.2px;color:var(--muted)}.lvp .no{color:var(--muted);font-weight:500}.lvp span.no{font-size:14px;line-height:25px}
+.lvw{display:block;width:100%;min-height:42px;margin-top:9px;padding:0 4px;border:1px solid rgba(0,0,0,.28);border-radius:9px;background:#fff;font:inherit;font-size:14px;font-weight:800;color:#16130F;white-space:nowrap;cursor:pointer}.lvw:disabled{opacity:1;cursor:default;font-weight:700}#vLive .lvp .lvw{color:#16130F}
+#vLive .lvp .sal{align-self:center;margin-top:3px;padding:3px 14px;border-radius:8px;background:#16130F;color:#fff;font-size:18px;line-height:1.4}
+/* colours by share of tables occupied (user, 2026-12-30): green 40%+, yellow 60%+, red 80%+, light blue under 40%; white = closed or no live data */
+#vLive{--lvq:#CFE6FA}.lvp.l{background:var(--lvq);border-color:var(--lvq)}.lvp.l b i{color:var(--ink)}.lvp.g{background:#0A8439;border-color:#0A8439}.lvp.y{background:#FFCC00;border-color:#FFCC00}.lvp.r{background:#E0202B;border-color:#E0202B}.lvp.g,.lvp.r,.lvp.g *,.lvp.r *{color:#fff}.lvp.y,.lvp.y *{color:#2B2000}.lvp.tot{box-shadow:0 0 0 3px var(--ink)}
+.lvk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:14px 16px 0;font-size:13px;color:var(--ink2)}.lvk span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--k);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 /* Notice Response: branch | notice | status */
 .wnr{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;gap:10px;align-items:start;padding:12px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.wnr.hd{border-top:0;padding-bottom:8px;font-size:12.5px;font-weight:600;color:var(--muted)}.wnr>b{overflow-wrap:anywhere}.wnr p{margin:0;overflow-wrap:anywhere;white-space:pre-line}.wnr small{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}.wnr .rp{margin-top:7px;padding:7px 10px;border-radius:8px;background:var(--fill);color:var(--ink2);font-size:14px}.wnr .st{text-align:center}.wnr .st i{display:block;padding:4px 2px;border-radius:6px;font-style:normal;font-size:13px;font-weight:700}.wnr h4{margin:0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.wnr p.sg,.wnr p.ms{margin-top:6px;font-size:13.5px;color:var(--ok)}.wnr p.ms{color:var(--bad)}.wnr .owd p{margin:0 0 8px;color:var(--ink2)}.wnr .n i{background:var(--fill);color:var(--ink2)}.wnr .r i{background:var(--bad-soft);color:var(--bad)}.wnr .a i{background:var(--warn-soft);color:var(--warn)}.wnr .g i{background:var(--ok-soft);color:var(--ok)}
 @media(max-width:374px){.wnr{grid-template-columns:84px minmax(0,1fr) 84px;gap:8px}.wnr>b{font-size:13.5px}.wv{grid-template-columns:92px minmax(0,1fr) auto}}
@@ -558,6 +566,12 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
     <div id="statBody"></div>
   </div>
 
+  <!-- CURRENT OCCUPANCY (owner only) -->
+  <div class="view hidden" id="vLive">
+    <div class="h1">Current occupancy</div><div class="sub" id="lvUpd">Only you can see this</div>
+    <div id="lvBody"></div>
+  </div>
+
   <!-- CUSTOMER TREND (owner only) -->
   <div class="view hidden" id="vTrend">
     <div class="h1">Owner View</div><div class="sub" id="trUpd">Only you can see this</div>
@@ -596,6 +610,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
     <button class="on" data-tab="Today"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3z"/><path d="M9 12l2 2 4-4"/></svg>Today</button>
     <button data-tab="History"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
     <button data-tab="Stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</button>
+    <button data-tab="Live" class="hidden"><svg viewBox="0 0 24 24"><path d="M3 9h18M6 9v10M18 9v10M9 5h6"/><path d="M9 14h6"/></svg>Occupancy</button>
     <button data-tab="Trend" class="hidden"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5 1.5 0 2.8.4 3.9 1.1M13 19l3-3 2 2 4-4.5M19 13.5h3v3"/></svg>Owner View</button>
     <button data-tab="Reports" class="hidden"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Reports</button>
     <button data-tab="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</button>
@@ -1295,7 +1310,7 @@ async function trOwnGet(){trOwnAt=Date.now();trOwnSt=trOwnSt==="on"?"on":"loadin
   trOwnSt=st;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}
 async function trQRget(){if(!isOwner()||!window.GB||!GB.readPrivate||Date.now()-trQRat<6e5)return;trQRat=Date.now();trOwnGet();owPhGet();if(trQRst!=="on")trQRst="loading";
   try{const d=await GB.readPrivate("mqr");if(!isOwner())return;trQRst="on";trQRload(d)}catch(e){if(!isOwner())return;trQRst=e&&e.code==="permission-denied"?"off":"err";trQRat=0;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}}
-function trWipe(){trQR=null;trOwn={};trOwnSt="off";trQRat=0;trQRst="off";trMsg={};trCamp=null;trMode="day";trOff=0;trWho="T";trView="ad";trSub="ov";owPer=owFam=owSp="week";owOff=0;owA=owZ="";owTyp="family";owCat=owSel=owEat=owGb=owNo="all";owNoN=40;$("trUpd").textContent="Only you can see this";trCharts.forEach(c=>c.destroy());trCharts=[];$("trBody").innerHTML="";$("trLab").textContent="";$("trCmp").textContent=""}
+function trWipe(){lvWipe();trQR=null;trOwn={};trOwnSt="off";trQRat=0;trQRst="off";trMsg={};trCamp=null;trMode="day";trOff=0;trWho="T";trView="ad";trSub="ov";owPer=owFam=owSp="week";owOff=0;owA=owZ="";owTyp="family";owCat=owSel=owEat=owGb=owNo="all";owNoN=40;$("trUpd").textContent="Only you can see this";trCharts.forEach(c=>c.destroy());trCharts=[];$("trBody").innerHTML="";$("trLab").textContent="";$("trCmp").textContent=""}
 const trNoQR=()=>trQRst==="loading"?"Loading QR orders…":trQRst==="err"?"QR orders could not be loaded. Open this tab again to retry.":trQRst==="on"?"No QR orders have arrived yet.":"The daily QR summary is not connected yet.";
 function trQRload(docs){const o={items:{},rows:[],visits:[],setc:[],menu:{}},nm=x=>String(x.n).replace(/ \(with meal\)$/,""),last={};for(const d of docs){const r=d;if(!r||!BRANCHES[r.branch]||!r.date||!Array.isArray(r.items))continue;if(r.sample)o.sample=true;
     o.visits.push([r.branch,r.date,num(r.visits),num(r.guests),num(r.kids)]);
@@ -1809,13 +1824,58 @@ function renderAccount(){renderLogins();
   cloudSyncAll();const B=BRANCHES[session.branch];$("accBranch").textContent=B.name;$("accId").textContent=session.id;$("accDep").textContent=B.dep?"On":"Off (owner-managed)"}
 if($("resetDemo"))$("resetDemo").onclick=()=>{if(isOwner()){Object.keys(BRANCHES).forEach(seedDemo);toast("Test data reloaded");return}seedDemo(session.branch);toast("Test data reloaded");openDate(bizDay())};
 
+/* ================= Current occupancy (owner only, user 2026-12-30) =================
+   mlive/now comes from the QR app. Memory only, wiped at sign-out, read again every minute while the page is open.
+   Sales = QR orders so far today (partial); once a branch sends its daily report, the real total is shown instead. */
+/* "Send warning" (user, 2026-12-30): one tap asks that branch's iPad to close tables whose guests have left. Writes mwarn/now={v:1,br:{branch:time}}; the QR app shows it and sends back br.{branch}.ack when staff press OK. */
+let lvW={},lvWs={};
+const lvHM=t=>t.toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"});
+function lvBtn(b){const x=lvD&&Object.hasOwn(lvD.br,b)?lvD.br[b]:null;if(!isObj(x))return"";
+  const at=lvW[b],ack=noTime(x.ack),st=lvWs[b];if(st==="busy")return'<button class="lvw" disabled>Sending…</button>';
+  if(at&&Date.now()-at<6e5)return`<button class="lvw" disabled>${ack&&ack>=at?"✓ Staff OK "+lvHM(ack):"✓ Sent "+lvHM(at)}</button>`; // can be sent again after 10 minutes
+  return`<button class="lvw" data-lvw="${b}">${st==="err"?"NOT SENT, TRY AGAIN":"SEND WARNING"}</button>`}
+async function lvSend(b){if(!isOwner()||!Object.hasOwn(BRANCHES,b)||lvWs[b]==="busy")return;lvWs[b]="busy";renderLive();const at=new Date();
+  try{await cdbReady;if(!cdb||!navigator.onLine)throw 0;await Promise.race([cdb.doc("mwarn/now").set({v:1,br:{...Object.fromEntries(Object.entries(lvW).map(([k,t])=>[k,t.toISOString()])),[b]:at.toISOString()}}),new Promise((_,no)=>setTimeout(no,1e4))]);if(!isOwner())return;lvW[b]=at;lvWs[b]=""}catch{if(!isOwner())return;lvWs[b]="err"}
+  if(lvOn())renderLive()}
+let lvD=null,lvSt="off",lvAt=0,lvTm=0;
+function lvWipe(){lvD=null;lvW={};lvWs={};lvSt="off";lvAt=0;clearInterval(lvTm);lvTm=0;$("lvBody").innerHTML="";$("lvUpd").textContent="Only you can see this"}
+/* Opening hours (diyo.jp, 2026-12-30; BATACHI from the user). [weekdays, Sat/Sun/holidays], Japan time. Closed = white panel. */
+const LVH=(()=>{const d=[[660,1260]];return{otaru:[d,d],teine:[d,d],ishikari:[d,d],kushiro:[d,d],batachi:[d,d],shinhassamu:[[[660,900],[1020,1260]],d],iwamizawa:[[[660,900],[1020,1290]],[[660,1290]]]}})();
+const LVHOL=["2027-01-01","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22","2027-04-29","2027-05-03","2027-05-04","2027-05-05","2027-07-19","2027-08-11","2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23"]; // national holidays; add 2028 in time
+const LVDAY={shinhassamu:["2026-12-31","2027-01-01"],iwamizawa:["2026-12-31","2027-01-01"]}; // days a branch is closed
+function lvShut(b,now){if(!Object.hasOwn(LVH,b))return false;const t=new Date(now.getTime()+324e5),day=t.toISOString().slice(0,10),m=t.getUTCHours()*60+t.getUTCMinutes(),w=t.getUTCDay();
+  return (LVDAY[b]||[]).includes(day)||!LVH[b][w===0||w===6||LVHOL.includes(day)?1:0].some(([x,y])=>m>=x&&m<y)}
+const LVOFF=["batachi"]; // shown as Closed on this page until its live numbers arrive (user, 2026-12-30)
+const lvOn=()=>isOwner()&&!$("vLive").classList.contains("hidden");
+async function lvGet(){if(!lvOn()||document.hidden||!window.GB||!GB.readPrivate||Date.now()-lvAt<2e4)return;lvAt=Date.now();if(!lvD)lvSt="loading";
+  try{const d=(await GB.readPrivate("mlive"))[0],j=d?JSON.parse(d.json):null;if(!isOwner())return;lvD=isObj(j)&&isObj(j.br)?{br:j.br,at:noTime(d.at)}:null;lvSt="on";try{for(const [b,v] of Object.entries(oO(((await GB.readPrivate("mwarn"))[0]||{}).br))){const t=noTime(v);if(t&&Object.hasOwn(BRANCHES,b)&&!(lvW[b]>t))lvW[b]=t}}catch{}}catch(e){if(!isOwner())return;lvSt=e&&e.code==="permission-denied"?"off":"err"}
+  if(lvOn())renderLive()}
+function lvRow(b){const day=bizDay(),r=OWN&&OWN[b]&&OWN[b][day],o={b,sales:null,rep:false,open:null,total:0,guests:0};
+  const x=lvD&&lvD.at&&iso(new Date(lvD.at-5*36e5))===day&&Object.hasOwn(lvD.br,b)?lvD.br[b]:null; // yesterday's numbers are never shown as today's
+  if(isObj(x)){o.open=oL(x.open).length||Array.isArray(x.open)?x.open.filter(Array.isArray).map(t=>({n:oS(t[0])||String(t[0]??""),g:Math.max(0,Number(t[1])||0),at:noTime(t[2])})):null;o.total=Math.max(Number(x.total)||0,o.open?o.open.length:0);o.names=Array.isArray(x.names)?x.names.map(String):null;if(Number.isFinite(x.sales))o.sales=x.sales;o.guests=o.open?o.open.reduce((s,t)=>s+t.g,0):0}
+  if(r&&r.submittedAt){const t=calcForm(r.form,b);o.sales=t.sales+(t.delIn?0:t.delivery);o.rep=true}
+  o.shut=!!lvShut(b,new Date())||(LVOFF.includes(b)&&!isObj(x))||(o.rep&&!(o.open&&o.open.length)); // closed: told by the QR app, or today's report is sent and no table is open (user, 2026-12-30: white when closed)
+  return o}
+const lvCol=(o,t)=>o===null||!t?"":o*100>=t*80?" r":o*100>=t*60?" y":o*100>=t*40?" g":" l";
+function lvPanel(n,open,total,sales,cls,shut,b){return `<section class="lvp${shut?"":lvCol(open,total)}${cls||""}"><h3>${esc(n)}</h3>${shut?'<b class="cl">Closed</b>':open===null?'<b class="no">–</b>':`<b>${open}<i>/${total}</i></b>`}${sales===null?(shut?"":`<span class="no">No live data</span>`):`<span class="sal">${yen(sales)}</span>`}${b&&!shut?lvBtn(b):""}</section>`}
+function renderLive(){if(!isOwner()){lvWipe();return}if(!lvTm)lvTm=setInterval(()=>{if(lvOn()&&!document.hidden){renderLive();lvGet()}},6e4);
+  if(!lvD){$("lvUpd").textContent="Only you can see this";$("lvBody").innerHTML=`<section class="tc"><div class="tnote" style="border:0">${lvSt==="loading"?"Loading…":lvSt==="err"?"Could not load. Trying again in a minute.":"Live tables are not connected yet."}</div></section>`;return}
+  const R=GROUPS.T.list.map(lvRow),S=R.filter(o=>o.sales!==null),T=R.filter(o=>o.open&&!o.shut),sum=(a,f)=>a.reduce((s,o)=>s+f(o),0),old=R.some(o=>!o.shut)&&(!lvD.at||Date.now()-lvD.at>9e5);
+  $("lvUpd").textContent="Occupied / total tables, sales till now"+(lvD.at?" · "+lvD.at.toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"}):"");
+  $("lvBody").innerHTML=(old?`<div class="demo">⚠ These numbers may be old.${lvD.at?` The last update came ${oWhen(lvD.at)}.`:""}</div>`:"")
+    +`<div class="lvg">${R.map(o=>lvPanel(SHORT[o.b],o.open?o.open.length:null,o.total,o.sales,"",o.shut,o.b)).join("")}${lvPanel("TOTAL",T.length?sum(T,o=>o.open.length):null,sum(T,o=>o.total),S.length?sum(S,o=>o.sales):null," tot",R.every(o=>o.shut||!o.open)&&R.some(o=>o.shut))}</div>
+    <div class="lvk"><span style="--k:var(--lvq)">Quiet</span><span style="--k:#0A8439">Normal 40%+</span><span style="--k:#FFCC00">Busier 60%+</span><span style="--k:#E0202B">Busy 80%+</span><span style="--k:#fff">Closed</span></div>
+    <p class="hint">Sales are QR orders only, until the branch sends its daily report.</p>`}
+$("lvBody").addEventListener("click",e=>{const b=e.target.closest("[data-lvw]");if(b)lvSend(b.dataset.lvw)});
+document.addEventListener("visibilitychange",()=>{if(lvOn()&&!document.hidden){renderLive();lvGet()}});
+
 /* ================= navigation ================= */
 const TITLES={Today:"Daily report",History:"History",Stats:"Analytics",Reports:"Reports",Account:"Account"};
-function tab(name){if(name==="Trend"&&!isOwner())return;
-  ["Today","History","Stats","Trend","Reports","Account"].forEach(n=>$("v"+n).classList.toggle("hidden",n!==name));
+function tab(name){if((name==="Trend"||name==="Live")&&!isOwner())return;
+  ["Today","History","Stats","Live","Trend","Reports","Account"].forEach(n=>$("v"+n).classList.toggle("hidden",n!==name));
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   
-  if(name==="History")renderHistory();if(name==="Reports")renderReports();if(name==="Stats")renderStats();if(name==="Trend")renderTrend();if(name==="Account")renderAccount();
+  if(name==="History")renderHistory();if(name==="Reports")renderReports();if(name==="Stats")renderStats();if(name==="Trend")renderTrend();if(name==="Live"){renderLive();lvGet()}if(name==="Account")renderAccount();
   $("v"+name).scrollTop=0;$("dateBox").classList.toggle("hidden",name!=="Today"||!session||isOwner());$("ownDate").classList.toggle("hidden",name!=="Stats"||!isOwner());
 }
 document.querySelectorAll(".view").forEach(v=>v.addEventListener("scroll",()=>$("appbar").classList.toggle("scrolled",v.scrollTop>4)));
@@ -1831,6 +1891,7 @@ async function ownerConnect(){await cdbReady;if(!isOwner())return;
       OWN=m;if(statAuto)statDay=null;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live";}liveNote();
       if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled],#repBody button[disabled]"))renderStats();
       if(isOwner()&&!$("vTrend").classList.contains("hidden"))renderTrend();
+      if(lvOn())renderLive();
       if(!$("vReports").classList.contains("hidden")&&!document.querySelector("#repBody button[disabled]"))renderReports();},
     e=>{clearTimeout(tm);ownState="off";liveNote()});
 }
@@ -1972,7 +2033,7 @@ async function pushLoginDoc(){await cdbReady;if(!cdb||!session||isOwner())return
 async function pushLogins(){try{const d=bizDay(),all=reports(),r=all[d];if(!r||!r.submittedAt||r.hist)return;if(mergeLogins(r.form,session.branch,d)){save(session.branch,all);await cloudPut(r)}}catch{}}
 function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
-  const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelector('.tabs [data-tab="Reports"]').classList.toggle("hidden",!own);document.querySelector('.tabs [data-tab="Trend"]').classList.toggle("hidden",!own);
+  const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelector('.tabs [data-tab="Reports"]').classList.toggle("hidden",!own);document.querySelectorAll('.tabs [data-tab="Trend"],.tabs [data-tab="Live"]').forEach(b=>b.classList.toggle("hidden",!own));
   $("vAccount").querySelector(".sub").textContent=own?"Owner":"Branch manager";
   if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();tab("Stats");liveNote();return}
   const B=BRANCHES[session.branch];$("abTitle").textContent=B.name;$("abSub").textContent="Branch manager · "+session.id;

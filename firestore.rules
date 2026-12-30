@@ -91,6 +91,28 @@ service cloud.firestore {
             && request.resource.data.json is string && request.resource.data.json.size() <= 300000;
       allow delete: if isOwner();
     }
+    // live tables for the owner's Current occupancy page (user, 2026-12-30): written by the QR app's own login, read by owner only
+    match /mlive/{id} {
+      allow read: if isOwner();
+      allow create, update: if signedIn() && ours() && loginId() == 'qrfeed'
+            && id == 'now'
+            && request.resource.data.keys().hasOnly(['v', 'at', 'json'])
+            && request.resource.data.keys().hasAll(['v', 'at', 'json'])
+            && request.resource.data.v is int
+            && request.resource.data.at is string && request.resource.data.at.size() <= 40
+            && request.resource.data.json is string && request.resource.data.json.size() <= 30000;
+      allow delete: if isOwner();
+    }
+    // the owner's SEND WARNING button: only the time of the tap per branch. The QR app reads it and shows the message on that iPad.
+    match /mwarn/{id} {
+      allow read: if isOwner() || (signedIn() && ours() && loginId() == 'qrfeed' && id == 'now');
+      allow create, update: if isOwner() && id == 'now'
+            && request.resource.data.keys().hasOnly(['v', 'br'])
+            && request.resource.data.v is int
+            && request.resource.data.br is map
+            && request.resource.data.br.keys().hasOnly(['otaru','teine','ishikari','kushiro','batachi','shinhassamu','iwamizawa','surya']);
+      allow delete: if isOwner();
+    }
     // shakai hoken staff details (user, 2026-12-24): a store iPad can only send a new form.
     // Only the owner can read, complete or delete one.
     match /staffforms/{id} {
