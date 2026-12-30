@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YKt3Lvsior5tltiCVDDCnrwPg0OCrCZmI+Dc1/ty4Qs=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wPBAH08HwCHqxz/0iknyvi5XnGo3EcByfG0qI5AX4ZE=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1146,17 +1146,19 @@ const line=(k,v,sub,strong)=>`<div class="row${strong?" sum":""}"><span class="k
 function autoFit(){document.querySelectorAll("#statBody .hero .big,#statBody .wd b,#statBody .wd small,#statBody .exs b,#statBody .hero .g b,#statBody .kpi .v").forEach(el=>{el.style.fontSize="";let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&f>10){f-=1;el.style.fontSize=f+"px"}})}
 addEventListener("resize",()=>autoFit());
 const EXOPEN=new Set();document.addEventListener("toggle",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.ex;if(k){e.target.open?EXOPEN.add(k):EXOPEN.delete(k)}},true);
-/* New and returning customers (user 2026-12-30), owner only. mowner/stats.cust = {branch:{"YYYY-MM-DD":{new,ret}}}: phones that ordered by QR, sent by the QR app each morning, from 27 Dec 2026.
-   Memory only, like all QR data. No numbers for the chosen days = no card. */
+/* New and returning customers (user 2026-12-30), owner only. mowner/stats.newret = {branch:{"YYYY-MM-DD":[new,returning]}}, sent by the QR app each morning from 08:40 up to yesterday, all days since 27 Dec 2026.
+   One phone counts once per branch and day, so several days are visits, not different people. Returning = it ordered on any earlier day, at any branch.
+   Memory only, like all QR data. No numbers for the chosen days = no card, but today (and yesterday until 11:00) says when they come. */
 function custCard(BL,days){if(!isOwner())return"";if(navigator.onLine&&window.GB&&GB.readPrivate&&trOwnSt!=="loading"&&Date.now()-trOwnAt>(trOwnSt==="err"?6e4:6e5))trOwnGet();
-  const C=oO(oO(trOwn.stats).cust),ok=v=>Number.isInteger(v)&&v>=0,seen=new Set(),R=[];
-  for(const b of BL){if(!Object.hasOwn(C,b))continue;const B=oO(C[b]);let n=0,r=0;for(const d of days){const x=Object.hasOwn(B,d)?oO(B[d]):{};if(ok(x.new)&&ok(x.ret)&&x.new+x.ret){n+=x.new;r+=x.ret;seen.add(d)}}if(n+r)R.push([b,n,r])}
-  if(!R.length)return"";
+  const C=oO(oO(trOwn.stats).newret),ok=v=>Number.isInteger(v)&&v>=0,seen=new Set(),R=[];
+  for(const b of BL){if(!Object.hasOwn(C,b))continue;const B=oO(C[b]);let n=0,r=0;for(const d of days){const x=Object.hasOwn(B,d)?oA(B[d]):[];if(ok(x[0])&&ok(x[1])&&x[0]+x[1]){n+=x[0];r+=x[1];seen.add(d)}}if(n+r)R.push([b,n,r])}
+  if(!R.length){const t=bizDay(),y=addDays(t,-1),h=new Date().getHours(),w=!BL.some(b=>Object.hasOwn(C,b))?"":days[0]===t?"Today’s numbers arrive tomorrow morning.":days[0]===y&&h<11?`Yesterday’s numbers arrive ${h<5?"in the":"this"} morning, after 8:40.`:"";
+    return w?sec("#2a6fc7","#EEF4FF","New &amp; returning customers","",`<div class="nrn" style="border-top:none;font-size:14px">${w}</div>`):""}
   const pc=(n,r)=>{let q=Math.round(r/(n+r)*100);if(r&&!q)q=1;if(n&&q===100)q=99;return[100-q,q]},bar=q=>`<div class="nrt" aria-hidden="true">${q[0]?`<i style="width:${q[0]}%"></i>`:"<i hidden></i>"}<i style="width:${q[1]}%"></i></div>`,
-    N=R.reduce((s,x)=>s+x[1],0),Q=R.reduce((s,x)=>s+x[2],0),T=pc(N,Q),cu=n=>nf(n)+(n===1?" customer":" customers"),sd=[...seen].sort(),a=sd[0],z=sd[sd.length-1];
-  return sec("#2a6fc7","#EEF4FF","New &amp; returning customers",cu(N+Q),`<div class="nrb"><div style="--k:#2a6fc7">New<b>${T[0]}%</b><small>${cu(N)}</small></div><div style="--k:#1E8E4E">Returning<b>${T[1]}%</b><small>${cu(Q)}</small></div></div><div class="nrw">${bar(T)}</div>`
+    N=R.reduce((s,x)=>s+x[1],0),Q=R.reduce((s,x)=>s+x[2],0),T=pc(N,Q),cu=(n,c)=>nf(n)+(c||"")+(n===1?" visit":" visits"),sd=[...seen].sort(),a=sd[0],z=sd[sd.length-1];
+  return sec("#2a6fc7","#EEF4FF","New &amp; returning customers",cu(N+Q," customer"),`<div class="nrb"><div style="--k:#2a6fc7">New<b>${T[0]}%</b><small>${cu(N)}</small></div><div style="--k:#1E8E4E">Returning<b>${T[1]}%</b><small>${cu(Q)}</small></div></div><div class="nrw">${bar(T)}</div>`
     +(BL.length>1?`<div class="nrr hd"><span></span><span></span><b>New</b><b>Returning</b></div>`+R.map(([b,n,r])=>{const q=pc(n,r);return `<div class="nrr"><span>${esc(SHORT[b])}</span>${bar(q)}<b>${q[0]}%</b><b>${q[1]}%</b></div>`}).join(""):"")
-    +`<div class="nrn">QR orders only, not all guests.${seen.size<days.length?` Numbers for ${a===z?fmtD(a):fmtD(a)+" – "+fmtD(z)}.`:""}</div>`)}
+    +`<div class="nrn">QR orders only, not all guests. Returning = ordered by QR before, since 27 Dec 2026.${seen.size<days.length?` Numbers for ${a===z?fmtD(a):fmtD(a)+" – "+fmtD(z)}.`:""}</div>`)}
 function renderStats(){
   const BL=statBranches(),AB=Object.fromEntries(BL.map(b=>[b,reportsFor(b)]));
   $("grpBar").classList.toggle("hidden",!isOwner());if(isOwner())fillGrpBranch();
