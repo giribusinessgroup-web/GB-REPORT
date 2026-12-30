@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q/EYvjg2gVdPHEBdwE4UqpsskeRWLFUU62Bl9qwO1x4=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-w8nc0Jmdr882b7WA0rzt6m6fL+tIkEat1IdHsIscbos=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1828,18 +1828,18 @@ if($("resetDemo"))$("resetDemo").onclick=()=>{if(isOwner()){Object.keys(BRANCHES
    mlive/now comes from the QR app. Memory only, wiped at sign-out, read again every minute while the page is open.
    Sales = QR orders so far today (partial); once a branch sends its daily report, the real total is shown instead. */
 /* "Send warning" (user, 2026-12-30): one tap asks that branch's iPad to close tables whose guests have left. Writes mwarn/now={v:1,br:{branch:time}}; the QR app shows it and sends back br.{branch}.ack when staff press OK. */
-let lvW={},lvWs={};
+let lvW={},lvWs={},lvSkew=0; // lvSkew = how far this phone's clock is ahead of the server (ms); the user's was 104 s fast, so staff's OK looked older than the tap (2026-12-30)
 const lvHM=t=>t.toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"});
 const LVWARN=true; // false hides SEND WARNING and stops sending. A warning goes out only on the owner's own tap (user, 2026-12-30)
 function lvBtn(b){if(!LVWARN)return"";const x=lvD&&Object.hasOwn(lvD.br,b)?lvD.br[b]:null;if(!isObj(x))return"";
-  const at=lvW[b],ack=noTime(x.ack),st=lvWs[b];if(st==="busy")return'<button class="lvw" disabled>Sending…</button>';
-  if(at&&Date.now()-at<6e5)return`<button class="lvw" disabled>${ack&&ack>=at?"✓ Staff OK "+lvHM(ack):"✓ Sent "+lvHM(at)}</button>`; // can be sent again after 10 minutes
+  const at=lvW[b]&&new Date(lvW[b]-lvSkew),ack=noTime(x.ack),st=lvWs[b];if(st==="busy")return'<button class="lvw" disabled>Sending…</button>';
+  if(at&&Date.now()-lvW[b]<6e5)return`<button class="lvw" disabled>${ack&&ack>=at?"✓ Staff OK "+lvHM(ack):"✓ Sent "+lvHM(at)}</button>`; // can be sent again after 10 minutes
   return`<button class="lvw" data-lvw="${b}">${st==="err"?"NOT SENT, TRY AGAIN":"SEND WARNING"}</button>`}
 async function lvSend(b){if(!LVWARN||!isOwner()||!Object.hasOwn(BRANCHES,b)||lvWs[b]==="busy")return;lvWs[b]="busy";renderLive();const at=new Date();
-  try{await cdbReady;if(!cdb||!navigator.onLine)throw 0;await Promise.race([cdb.doc("mwarn/now").set({v:1,br:{...Object.fromEntries(Object.entries(lvW).map(([k,t])=>[k,t.toISOString()])),[b]:at.toISOString()}}),new Promise((_,no)=>setTimeout(no,1e4))]);if(!isOwner())return;lvW[b]=at;lvWs[b]=""}catch{if(!isOwner())return;lvWs[b]="err"}
+  try{await cdbReady;if(!cdb||!navigator.onLine)throw 0;await Promise.race([cdb.doc("mwarn/now").set({v:1,br:{...Object.fromEntries(Object.entries(lvW).map(([k,t])=>[k,t.toISOString()])),[b]:at.toISOString()}}),new Promise((_,no)=>setTimeout(no,1e4))]);if(!isOwner())return;lvW[b]=at;lvWs[b]="";lvAt=0;lvGet()}catch{if(!isOwner())return;lvWs[b]="err"}
   if(lvOn())renderLive()}
 let lvD=null,lvSt="off",lvAt=0,lvTm=0;
-function lvWipe(){lvD=null;lvW={};lvWs={};lvSt="off";lvAt=0;clearInterval(lvTm);lvTm=0;$("lvBody").innerHTML="";$("lvUpd").textContent="Only you can see this"}
+function lvWipe(){lvD=null;lvW={};lvWs={};lvSkew=0;lvSt="off";lvAt=0;clearInterval(lvTm);lvTm=0;$("lvBody").innerHTML="";$("lvUpd").textContent="Only you can see this"}
 /* Opening hours (diyo.jp, 2026-12-30; BATACHI from the user). [weekdays, Sat/Sun/holidays], Japan time. Closed = white panel. */
 const LVH=(()=>{const d=[[660,1260]];return{otaru:[d,d],teine:[d,d],ishikari:[d,d],kushiro:[d,d],batachi:[d,d],shinhassamu:[[[660,900],[1020,1260]],d],iwamizawa:[[[660,900],[1020,1290]],[[660,1290]]]}})();
 const LVHOL=["2027-01-01","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22","2027-04-29","2027-05-03","2027-05-04","2027-05-05","2027-07-19","2027-08-11","2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23"]; // national holidays; add 2028 in time
@@ -1849,7 +1849,7 @@ function lvShut(b,now){if(!Object.hasOwn(LVH,b))return false;const t=new Date(no
 const LVOFF=["batachi"]; // shown as Closed on this page until its live numbers arrive (user, 2026-12-30)
 const lvOn=()=>isOwner()&&!$("vLive").classList.contains("hidden");
 async function lvGet(){if(!lvOn()||document.hidden||!window.GB||!GB.readPrivate||Date.now()-lvAt<2e4)return;lvAt=Date.now();if(!lvD)lvSt="loading";
-  try{const d=(await GB.readPrivate("mlive"))[0],j=d?JSON.parse(d.json):null;if(!isOwner())return;lvD=isObj(j)&&isObj(j.br)?{br:j.br,at:noTime(d.at)}:null;lvSt="on";try{for(const [b,v] of Object.entries(oO(((await GB.readPrivate("mwarn"))[0]||{}).br))){const t=noTime(v);if(t&&Object.hasOwn(BRANCHES,b)&&!(lvW[b]>t))lvW[b]=t}}catch{}}catch(e){if(!isOwner())return;lvSt=e&&e.code==="permission-denied"?"off":"err"}
+  try{const d=(await GB.readPrivate("mlive"))[0],j=d?JSON.parse(d.json):null;if(!isOwner())return;lvD=isObj(j)&&isObj(j.br)?{br:j.br,at:noTime(d.at)}:null;lvSt="on";try{const w=(await GB.readPrivate("mwarn"))[0]||{},sv=noTime(w.savedAt),last=Math.max(0,...Object.values(oO(w.br)).map(v=>+noTime(v)||0));if(!isOwner())return;if(sv&&last)lvSkew=last-sv;for(const [b,v] of Object.entries(oO(w.br))){const t=noTime(v);if(t&&Object.hasOwn(BRANCHES,b)&&!(lvW[b]>t))lvW[b]=t}}catch{}}catch(e){if(!isOwner())return;lvSt=e&&e.code==="permission-denied"?"off":"err"}
   if(lvOn())renderLive()}
 function lvRow(b){const day=bizDay(),r=OWN&&OWN[b]&&OWN[b][day],o={b,sales:null,rep:false,open:null,total:0,guests:0};
   const x=lvD&&lvD.at&&iso(new Date(lvD.at-5*36e5))===day&&Object.hasOwn(lvD.br,b)?lvD.br[b]:null; // yesterday's numbers are never shown as today's

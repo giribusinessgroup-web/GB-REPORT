@@ -15,7 +15,7 @@ export async function listPrivate(root, name, token) {
     const r = await fetch(`${root}/${name}?pageSize=300${page ? "&pageToken=" + encodeURIComponent(page) : ""}`, { cache: "no-store", headers: { Authorization: "Bearer " + token } });
     if (!r.ok) throw { code: r.status === 403 ? "permission-denied" : "unavailable" };
     const j = await r.json();
-    for (const d of j.documents || []) out.push(plain({ mapValue: { fields: d.fields } }));
+    for (const d of j.documents || []) out.push(Object.defineProperty(plain({ mapValue: { fields: d.fields } }), "savedAt", { value: d.updateTime || null })) /* server's own save time; hidden, so it is not part of the data */;
     page = j.nextPageToken || "";
   } while (page);
   return out;
