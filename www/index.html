@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PqQwxAsna35Mna882CRfiMYYwAMFqxQAWmNcaaTpu+0=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+xYbgmWgaNGaMN6YkHSUkqIr/3Rc2WQcGjWLCT/K+r4=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1830,7 +1830,7 @@ if($("resetDemo"))$("resetDemo").onclick=()=>{if(isOwner()){Object.keys(BRANCHES
 /* "Send warning" (user, 2026-12-30): one tap asks that branch's iPad to close tables whose guests have left. Writes mwarn/now={v:1,br:{branch:time}}; the QR app shows it and sends back br.{branch}.ack when staff press OK. */
 let lvW={},lvWs={};
 const lvHM=t=>t.toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"});
-const LVWARN=false; // SEND WARNING is switched off until the user asks for it (user, 2026-12-30)
+const LVWARN=true; // false hides SEND WARNING and stops sending. A warning goes out only on the owner's own tap (user, 2026-12-30)
 function lvBtn(b){if(!LVWARN)return"";const x=lvD&&Object.hasOwn(lvD.br,b)?lvD.br[b]:null;if(!isObj(x))return"";
   const at=lvW[b],ack=noTime(x.ack),st=lvWs[b];if(st==="busy")return'<button class="lvw" disabled>Sending…</button>';
   if(at&&Date.now()-at<6e5)return`<button class="lvw" disabled>${ack&&ack>=at?"✓ Staff OK "+lvHM(ack):"✓ Sent "+lvHM(at)}</button>`; // can be sent again after 10 minutes
