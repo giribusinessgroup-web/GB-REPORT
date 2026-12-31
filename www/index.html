@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-rR5jWp+7aEC64yjuMbn7k4jYWMOwnGifbbXyn+CAl2w=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-K4AyInC1sdHl6hmiE4VWFLx9lNNQHMArcYAQHN1+pYU=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -444,6 +444,26 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
 .tg8 .tg8d{display:block;text-align:right;margin:6px 0 0;font-size:15px;font-weight:800}.tg8 .tg8d b{font-size:17px}.tg8.behind .tg8d{color:#B42318}.tg8.ahead .tg8d{color:#1E7B3A}
 .sst .etm.no{color:#B42318}.sst .etm{font-style:normal;font-weight:700;color:#2a6fc7;white-space:nowrap}
 .hnote{display:none;margin:8px 12px 10px;padding:10px 12px;border:2px dashed #B7860B;border-radius:10px;background:#FFF8E6;color:#5C4200;font-size:15px;font-weight:700;line-height:1.5}.hnote small{display:block;font-size:12px;font-weight:600;color:#8A6A2A}#vToday.hc .hnote{display:block}.cnote{display:none;margin:6px 12px 4px;padding:10px 12px;border-radius:10px;font-size:16px;font-weight:800;line-height:1.45}.cnote.bad{display:block;border:2px solid #B42318;background:#FDECEA;color:#8A1A12}.cnote.ok{display:block;border:2px solid #1E7B3A;background:#EAF6EE;color:#14532d}.hcash{display:none !important}.zacc{display:block;width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:#1E7B3A;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+/* monthly report by branch (owner; user, 2026-12-31), in the place of the Occupancy tab, which has its own app now */
+#vMonth{--navy:#0B1B3D;--mink:#101B33;--mm:#5A647A;--ml:#E3E7EF;--mg:#0A9483;--mo:#E8A200;--mb:#1668F0;--mr:#F0504F;--mv:#8A3FD1;color:var(--mink);font-variant-numeric:tabular-nums}
+#vMonth button{font:inherit;color:inherit;cursor:pointer}
+.mpn{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none}.mpn::-webkit-scrollbar{display:none}.mpn button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #CBD2E0;background:#fff;font-weight:600!important;font-size:14px!important}.mpn button.on{background:var(--mg);border-color:var(--mg);color:#fff!important}
+.mpg{margin:0 16px;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.mpg>*{grid-column:1/-1;min-width:0}.mpg>.mph{grid-column:span 1}
+.mpt{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px}.mpt h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}.mpt small{display:block;font-size:13px;color:#C4CCE0;margin:3px 0 10px}.mpt span{font-weight:600;font-size:14px}.mpt>b{display:block;font-size:clamp(34px,10.4vw,46px);line-height:1.1;color:#FFC933;font-weight:700;letter-spacing:-.03em}.mpt p{margin:9px 0 0;padding-top:9px;border-top:1px solid #33446E;font-size:13px;color:#D5DBEA;display:flex;justify-content:space-between;gap:10px}.mpt p b{color:#fff;font-size:15px}
+.mpc{background:#fff;border:1px solid var(--ml);border-radius:12px;overflow:hidden}.mpc>h3{margin:0;padding:9px 14px;color:#fff;background:var(--k);font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mpc>h3 small{font-weight:500;font-size:13px}.mpb{padding:12px 14px 14px}
+.mpx{--d:#B3201F;--s:#FDE4E3}.mpx.n{--d:#5B1FA0;--s:#EFE3FB}.mpx b{display:block;font-size:clamp(19px,5.6vw,25px);font-weight:700;letter-spacing:-.03em;color:var(--d)}.mpx i{display:inline-block;font-style:normal;font-weight:700;font-size:17px;background:var(--s);color:var(--d);border-radius:8px;padding:3px 9px;margin-top:4px}.mpx small{display:block;font-size:13px;color:var(--mm);margin-top:5px}
+.mpb>svg{display:block;width:100%;max-width:220px;margin:0 auto 8px}
+.mpr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ml)}.mpr:before{content:"";width:13px;height:13px;border-radius:4px;background:var(--q);flex:none}.mpr span{flex:1}.mpr b{font-weight:700;white-space:nowrap}.mpr em{font-style:normal;color:var(--mm);width:42px;text-align:right;flex:none}
+.mps{display:flex;justify-content:space-between;align-items:center;background:#FFF3CF;border-radius:8px;padding:9px 12px;font-weight:700;margin-top:10px}.mps b{font-size:18px}
+.mpo{font-size:13px;color:var(--mm);margin:9px 0 0}
+.mpl{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-weight:600}.mpl u{display:block;height:20px;border-radius:0 5px 5px 0;background:var(--q);min-width:2px}
+.mpz{display:flex;gap:2px;height:32px;margin-bottom:4px;border-radius:6px;overflow:hidden}.mpz i{font-style:normal;background:var(--q);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}.mpz i.g{color:var(--mink)}
+.mpa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;height:146px;border-bottom:1px solid #9BA5B8}.mpa div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:700;font-size:13px;gap:4px}.mpa u{display:block;background:var(--q);border-radius:5px 5px 0 0;min-height:1px}.mpe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center;font-size:13px;padding-top:6px}
+.mpd{border-bottom:1px solid var(--ml)}.mpd summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}.mpd summary::-webkit-details-marker{display:none}.mpd summary span{flex:1}.mpd summary b{font-weight:700}.mpd summary:after{content:"";width:7px;height:7px;border:solid var(--mm);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none}.mpd[open] summary:after{transform:rotate(225deg) translate(-2px,-2px)}.mpd div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mm);padding:3px 17px 3px 10px}.mpd div:last-child{padding-bottom:10px}.mpd div span{overflow-wrap:anywhere;min-width:0}
+.mpw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}.mpw button{min-height:44px;border-radius:8px;border:1px solid #CBD2E0;background:#fff;font-weight:600!important;font-size:13px!important;padding:4px}.mpw button.on{background:var(--navy);border-color:var(--navy);color:#fff!important}
+.mpk{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ml);padding:10px 0}.mpk:last-of-type{border:0}.mpk .t{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:5px}.mpk .t small{font-weight:500;font-size:13px;color:var(--mm)}.mpk .mpz{height:24px;margin:0}.mpk .mpz i{font-size:12px}.mpk .cc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:13px}.mpk .cc u{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--q);margin-top:4px}.mpk .cc b{float:right}
+.mpq{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:600}.mpq span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--q);margin-right:6px}
+#vMonth .datebar .d{flex:1 1 0}.mpdf{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--brand);color:#fff!important;font-size:14px!important;font-weight:600!important}.mpdf:disabled{opacity:.65}
 </style>
 </head>
 <body>
@@ -605,6 +625,13 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
     <div id="lvBody"></div>
   </div>
 
+  <!-- MONTHLY REPORT BY BRANCH (owner only) -->
+  <div class="view hidden" id="vMonth">
+    <div class="h1">Monthly report</div><div class="sub">Only you can see this</div>
+    <div class="datebar"><label class="d"><span class="ml">Month</span><select id="mpMonth" aria-label="Month"></select></label><button class="mpdf" id="mpPdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg><span>Whole report PDF</span></button></div>
+    <div class="mpn" id="mpNav"></div><div class="mpg" id="mpBody"></div>
+  </div>
+
   <!-- CUSTOMER TREND (owner only) -->
   <div class="view hidden" id="vTrend">
     <div class="h1">Owner View</div><div class="sub" id="trUpd">Only you can see this</div>
@@ -615,16 +642,6 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
       <div class="tstep" id="trStep"><button id="trPrev" aria-label="Earlier">‹</button><div><b id="trLab"></b><small id="trCmp"></small></div><button id="trNext" aria-label="Later">›</button></div></div>
     <div class="wpn" id="trWhoBox"><h3><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></svg>Branch</h3><div class="datebar"><label class="d"><select id="trWho" aria-label="Branches"></select></label></div></div>
     <div id="trBody"></div>
-  </div>
-
-  <!-- REPORTS (owner) -->
-  <div class="view hidden" id="vReports">
-    <div class="h1">Reports</div><div class="sub">Monthly PDF for the accountant</div>
-    <div class="datebar"><label class="d"><span class="ml">Month</span><input type="month" id="repMonth"></label></div>
-    <div class="live hidden" id="liveRep"></div>
-    <div class="demo hidden" id="repDemo">Includes generated test data. Every PDF page will say so.</div>
-    <div id="repBody"></div>
-    <p class="hint">Each PDF has a daily table for every branch: lunch, dinner, eat-in, takeout, delivery, cashless, cash, food cost, non-food and deposits, then the expense items. Group PDFs start with a summary page.</p>
   </div>
 
   <!-- ACCOUNT -->
@@ -643,9 +660,8 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
     <button class="on" data-tab="Today"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3z"/><path d="M9 12l2 2 4-4"/></svg>Today</button>
     <button data-tab="History"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
     <button data-tab="Stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</button>
-    <button data-tab="Live" class="hidden"><svg viewBox="0 0 24 24"><path d="M3 9h18M6 9v10M18 9v10M9 5h6"/><path d="M9 14h6"/></svg>Occupancy</button>
+    <button data-tab="Month" class="hidden"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Report</button>
     <button data-tab="Trend" class="hidden"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5 1.5 0 2.8.4 3.9 1.1M13 19l3-3 2 2 4-4.5M19 13.5h3v3"/></svg>Owner View</button>
-    <button data-tab="Reports" class="hidden"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Reports</button>
     <button data-tab="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</button>
   </nav>
 
@@ -1393,7 +1409,7 @@ let trOwnAt=0;
 async function trOwnGet(){trOwnAt=Date.now();trOwnSt=trOwnSt==="on"?"on":"loading";let st="on";
   try{const o={};for(const d of await GB.readPrivate("mowner")){let j;try{j=JSON.parse(d.json)}catch{continue}if(isObj(j)){if(Array.isArray(j.days))o.voice={days:j.days,list:j.list,at:d.at};else if(Array.isArray(j.list))o.notices={list:j.list,at:d.at};else o[isObj(j.br)?"stats":"advice"]=j}}if(!isOwner())return;trOwn=o}catch(e){if(!isOwner())return;st=e&&e.code==="permission-denied"?"off":"err";trQRat=0}
   trOwnSt=st;if(!$("vTrend").classList.contains("hidden"))renderTrend(1);
-  if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled],#repBody button[disabled]"))renderStats()}
+  if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled]"))renderStats()}
 async function trQRget(){if(!isOwner()||!window.GB||!GB.readPrivate||Date.now()-trQRat<6e5)return;trQRat=Date.now();trOwnGet();owPhGet();if(trQRst!=="on")trQRst="loading";
   try{const d=await GB.readPrivate("mqr");if(!isOwner())return;trQRst="on";trQRload(d)}catch(e){if(!isOwner())return;trQRst=e&&e.code==="permission-denied"?"off":"err";trQRat=0;if(!$("vTrend").classList.contains("hidden"))renderTrend(1)}}
 function trWipe(){lvWipe();trQR=null;trOwn={};trOwnSt="off";trOwnAt=0;trQRat=0;trQRst="off";trMsg={};trCamp=null;trMode="day";trOff=0;trWho="T";trView="ad";trSub="ov";owPer=owFam=owSp="week";owOff=0;owA=owZ="";owTyp="family";owCat=owSel=owEat=owGb=owNo="all";owNoN=40;owGv="day";owGvB="all";owGvN=40;$("trUpd").textContent="Only you can see this";trCharts.forEach(c=>c.destroy());trCharts=[];$("trBody").innerHTML="";$("trLab").textContent="";$("trCmp").textContent=""}
@@ -1799,25 +1815,6 @@ $("trBody").addEventListener("click",e=>{const b=e.target.closest("[data-trmsg]"
 $("trPrev").onclick=()=>{trOff++;renderTrend()};$("trNext").onclick=()=>{if(trOff)trOff--;renderTrend()};
 
 /* Reports tab (owner): pick a month, then a branch, a group or all 8 */
-let repMonth="";
-function renderReports(){
-  const today=bizDay();if(!repMonth){const d=dObj(today.slice(0,8)+"01");d.setMonth(d.getMonth()-1);repMonth=iso(d).slice(0,7)}
-  const m=$("repMonth");m.value=repMonth;m.min=HIST_START.slice(0,7);m.max=today.slice(0,7);
-  const end=monthEnd(repMonth)>today?today:monthEnd(repMonth),start=repMonth+"-01";
-  const cnt=b=>{const a=reportsFor(b);let n=0;for(let x=start;x<=end;x=addDays(x,1))if(a[x])n++;return n};
-  const row=(key,title,sub)=>`<div class="row" style="cursor:pointer;min-height:58px" data-rep="${key}"><span class="k">${title}<small>${sub}</small></span><button class="btn" style="width:auto;padding:9px 14px;font-size:14px;border-radius:10px">${'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>'}<span>PDF</span></button></div>`;
-  const c=Object.fromEntries(GROUPS.T.full.map(b=>[b,cnt(b)])),mon=trSpan(start,end),inM=g=>GROUPS[g].full.filter(b=>c[b]||!shutNow(b)),all=inM("T");
-  let h=`<div class="card sec" style="--c:#A8232A;--ct:#FBEDED"><div class="card-h"><h3>Whole company</h3><span class="aside">${fmtM(repMonth)}</span></div>`+row("T",`All ${all.length} branches`,`Summary page + every branch · ${all.reduce((s,b)=>s+c[b],0)} reports`)+`</div>`;
-  for(const g of ["B","A"])h+=`<div class="card sec" style="--c:${g==="B"?"#B7860B":"#0F8B7E"};--ct:${g==="B"?"#FCF5E3":"#E6F5F3"}"><div class="card-h"><h3>${GROUPS[g].name}</h3></div>`+row(g,`All ${inM(g).length} ${g==="B"?"AEON/OBC":"Non AEON"} branches`,`Summary page + each branch`)+inM(g).map(b=>row("b:"+b,BRANCHES[b].name,`${c[b]} of ${Math.max(c[b],openDays(b,mon))} daily reports${shutNow(b)?" · "+shutTxt(b):""}`)).join("")+`</div>`;
-  $("repBody").innerHTML=h;
-  $("repDemo").classList.toggle("hidden",!all.some(b=>{const a=reportsFor(b);return Object.keys(a).some(x=>x>=start&&x<=end&&a[x].demo)}));
-}
-$("repMonth").addEventListener("change",e=>{if(e.target.value){repMonth=e.target.value;renderReports()}});
-$("repBody").addEventListener("click",async e=>{const r=e.target.closest("[data-rep]");if(!r||r.querySelector("button").disabled)return;const k=r.dataset.rep;
-  if(k.startsWith("b:")){grpB=k.slice(2);grp=BRANCHES[grpB].dep?"B":"A"}else{grp=k;grpB=""}
-  range="custom";mFrom=mTo=repMonth;document.querySelectorAll("#range button").forEach(x=>x.classList.toggle("on",x.dataset.r==="custom"));
-  renderStats(); // builds the same figures the Analytics screen shows, for this month
-  await makeMonthPdf(r.querySelector("button"));});
 $("grpSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;grp=b.dataset.g;grpB="";renderStats()});
 $("grpBranch").addEventListener("change",e=>{grpB=e.target.value;renderStats()});
 $("mFrom").addEventListener("change",e=>{mFrom=e.target.value;mTo=$("mTo").value;renderStats()});$("mTo").addEventListener("change",e=>{mTo=e.target.value;mFrom=$("mFrom").value;renderStats()});
@@ -2028,21 +2025,104 @@ async function lvmGet(){try{const w=(await GB.readPrivate("mmsg"))[0]||{},sv=noT
   if(sv&&last)lvMSkew=last-sv}catch{}}
 document.addEventListener("visibilitychange",()=>{if(lvOn()&&!document.hidden){renderLive();lvGet()}});
 
+/* ================= monthly report by branch (owner; user, 2026-12-31) =================
+   Total sales = lunch + dinner + delivery of the Non AEON branches (at AEON/OBC it is inside the register sales, so it is never counted twice).
+   Cost % = of exact sales, like the rest of the app. Names of costs are typed freely by managers, so they are grouped by the word they contain. */
+let mpM="",mpShown="",mpB="all",mpV="cost";const mpOpen=new Set();
+const MPF=[["Towani",/^tow/i],["Ambika",/^ambika/i],["A.A.G",/^a\W*a?\W*g+\b|^aag|^a\.g\.g/i],["Milk",/^mil/i],["Vegetables, onion",/^v[ae]g|^kanda|^onion/i],["Chicken, meat, eggs",/chick|chiken|mutton|meet|meat|sikanik|shikanik|ondo|egg/i],["S Foods",/^s\.?\s?food/i],["AEON",/^(aeon|aoen|eon)/i],["Gamu super",/^gam/i],["Rice",/^rice/i],["Aisu",/^aisu/i],["Drinks, beer",/^drink|beer|sake/i]],
+  MPO=[["Shops, supplies",/matit?el/i],["Utilities",/gas|elec|\bpower|water|bijuli|suido|ガス|電気|水道|ग्यास|बिजुली|पानी/i],["Packaging",/pack|pak|takeoutstyle|container/i],["Charcoal (Sumi)",/^sumi/i],["Shops, supplies",/aeon|^eon|daiso|cando|ser?ia|setia|hyper|full|viva|tsuruha|gamu|^ks|cainz|yamada|nikahoka|coop|food farm/i],["Post, phone, copy",/n\W*t\W*t|post|letter|copy|yamato|mtrch/i],["Travel, fuel",/nexco|en[oe]+s|^j\W*r|taxi|bus|hotel/i]];
+const mpPc=(a,b)=>(b?a/b*100:0).toFixed(1)+"%",mpPcs=a=>{const s=a.reduce((x,y)=>x+y,0);if(!s)return a.map(()=>0);const e=a.map(v=>v/s*100),f=e.map(Math.floor),k=100-f.reduce((x,y)=>x+y,0);e.map((v,i)=>[v-f[i],i]).sort((x,y)=>y[0]-x[0]).slice(0,Math.max(0,k)).forEach(([,i])=>f[i]++);return f}; // whole percents that add up to 100
+function mpSum(list,m){const o={n:0,lunch:0,dinner:0,eat:0,take:0,din:0,dout:0,food:0,other:0,cash:0,off:0,exact:0,cl:{},del:{},F:{},O:{}},add=(k,L,r)=>{const a=num(r.a);if(!a)return;const n=String(r.n||"").trim()||"No name",c=(L===MPO&&r.u?["Utilities"]:L.find(([,x])=>x.test(n))||["Other"])[0],g=o[k][c]??={a:0,i:new Map()};g.a+=a;g.i.set(n,(g.i.get(n)||0)+a)};
+  for(const b of list){const all=reportsFor(b);for(const d in all){if(d.slice(0,7)!==m)continue;const r=all[d],t=r.totals,f=r.form;if(r.hist)continue;
+    o.n++;o.lunch+=t.lunch;o.dinner+=t.dinner;o.eat+=t.eatin;o.take+=t.takeout;o.din+=t.delInAmt;o.dout+=t.delivery-t.delInAmt;o.food+=t.food+t.foodBank;o.other+=t.other+t.otherBank;o.cash+=t.cash;o.off+=t.type-t.sales;o.exact+=exS(r);
+    CASHLESS.forEach(([k])=>o.cl[k]=(o.cl[k]||0)+t.cl[k]);DELIVERY.forEach(([k])=>o.del[k]=(o.del[k]||0)+t.del[k]);
+    f.food.forEach(x=>add("F",MPF,x));BFOOD.forEach(([k,n])=>add("F",MPF,{n:n+" (paid from bank)",a:f.f[k]}));f.other.forEach(x=>add("O",MPO,x));(BNONF[b]||[]).forEach(([k,n])=>add("O",MPO,{n:n+" (paid from bank)",a:f.f[k]}))}}
+  o.delv=o.din+o.dout;o.total=o.lunch+o.dinner+o.dout;return o}
+function mpGr(G){const srt=L=>L.sort((x,y)=>y[1]-x[1]),L=srt(Object.keys(G).filter(c=>c!=="Other").map(c=>[c,G[c].a,srt([...G[c].i])])),rest=L.splice(6),I=rest.map(([c,a])=>[c,a]).concat(G.Other?srt([...G.Other.i]):[]);if(I.length)L.push(["Other",I.reduce((s,x)=>s+x[1],0),I]);return L} // the six biggest groups, the rest under Other
+const mpList=(G,k)=>mpGr(G).map(([c,a,i])=>`<details class="mpd" data-mpd="${k+c}"${mpOpen.has(k+c)?" open":""}><summary><span>${esc(c)}</span><b>${yen(a)}</b></summary>${i.map(([n,x])=>`<div><span>${esc(n)}</span>${yen(x)}</div>`).join("")}</details>`).join("")||'<p class="mpo">Nothing entered.</p>';
+function renderMonth(){if(!isOwner()||OCC)return;const T=GROUPS.T.full,td=bizDay(),now=td.slice(0,7),ms=[...new Set(T.flatMap(b=>Object.values(reportsFor(b)).filter(r=>!r.hist).map(r=>r.date.slice(0,7))))].filter(m=>m<=now).sort().reverse();
+  if(!ms.includes(mpM))mpM="";const m=mpM||ms[0]||now;mpShown=m;$("mpMonth").innerHTML=(ms.length?ms:[now]).map(x=>`<option value="${x}"${x===m?" selected":""}>${dObj(x+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</option>`).join("");
+  const S=Object.fromEntries(T.map(b=>[b,mpSum([b],m)])),nav=T.filter(b=>!shutNow(b)||(S[b].n&&!Object.hasOwn(CLOSED,b)));if(mpB!=="all"&&!nav.includes(mpB))mpB="all";
+  const all=mpB==="all",o=all?mpSum(T,m):S[mpB],end=m===now?td:monthEnd(m),days=[];for(let d=m+"-01";d<=end;d=addDays(d,1))days.push(d);
+  const G="--q:var(--mg)",A="--q:var(--mo)",B="--q:var(--mb)",R="--q:var(--mr)",V="--q:var(--mv)";
+  $("mpNav").innerHTML=["all",...nav].map(b=>`<button data-mpb="${b}" class="${b===mpB?"on":""}" aria-pressed="${b===mpB}">${b==="all"?"Company total":esc(SHORT[b])}</button>`).join("");
+  const card=(k,t,s,b,c="")=>`<section class="mpc ${c}" style="--k:var(--${k})"><h3>${t}${s?`<small>${s}</small>`:""}</h3><div class="mpb">${b}</div></section>`,sum=v=>`<div class="mps">Total<b>${yen(v)}</b></div>`,
+    strip=(v,q)=>{const p=mpPcs(v);return `<div class="mpz">${v.map((x,i)=>x>0?`<i class="${q[i]===A?"g":""}" style="${q[i]};flex:${x} 0 0">${p[i]>=5?p[i]+"%":""}</i>`:"").join("")}</div>`},row=(n,v,q,p)=>`<div class="mpr" style="${q}"><span>${n}</span><b>${yen(v)}</b><em>${p}</em></div>`;
+  const ty=[o.eat,o.take,o.delv],tq=[G,A,B],tp=mpPcs(ty),pay=[o.cash,o.cl.credit||0,o.cl.paypay||0,(o.cl.qr||0)+(o.cl.emoney||0)],pp=mpPcs(pay),pq=[G,B,A,V],mt=Math.max(o.lunch,o.dinner,o.dout,1),pl=[["uber",G],["demaecan",B],["rocket",R]].map(([k,q])=>[DELIVERY.find(x=>x[0]===k)[1],o.del[k]||0,q]),pm=Math.max(...pl.map(x=>x[1]),1);
+  const donut=()=>{let a=-Math.PI/2,g="";const s=ty.reduce((x,y)=>x+Math.max(0,y),0),P=(r,t)=>`${(100+r*Math.cos(t)).toFixed(2)} ${(100+r*Math.sin(t)).toFixed(2)}`;if(!s)return"";
+    ty.forEach((x,i)=>{if(x<=0)return;const e=a+Math.min(x/s,.9999)*Math.PI*2,L=e-a>Math.PI?1:0,c=(a+e)/2;g+=`<path d="M${P(96,a)}A96 96 0 ${L} 1 ${P(96,e)}L${P(58,e)}A58 58 0 ${L} 0 ${P(58,a)}Z" style="${tq[i]};fill:var(--q)" stroke="#fff" stroke-width="2"/>`;if(tp[i]>=6){const [X,Y]=P(77,c).split(" ");g+=`<text x="${X}" y="${+Y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${tq[i]===A?"#101B33":"#fff"}">${tp[i]}%</text>`}a=e});
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="Share of eat-in, takeout and delivery">${g}<text x="100" y="95" text-anchor="middle" font-size="13" fill="#5A647A">Total</text><text x="100" y="113" text-anchor="middle" font-size="16" font-weight="700" fill="#101B33">${yen(o.total)}</text></svg>`};
+  const compare=()=>{const L=T.filter(b=>S[b].n).sort((x,y)=>S[y].total-S[x].total),mx=Math.max(.0001,...L.flatMap(b=>S[b].exact?[S[b].food/S[b].exact,S[b].other/S[b].exact]:[0])),w=(v,x)=>x.exact?v/x.exact/mx*100:0;
+    const lg={cost:"",type:[["Eat-in",G],["Takeout",A],["Delivery",B]],time:[["Lunch",B],["Dinner",R]]}[mpV];
+    return card("navy","Branches side by side","",`<div class="mpw">${[["cost","Costs"],["type","Order type"],["time","Lunch, dinner"]].map(([k,l])=>`<button data-mpv="${k}" class="${mpV===k?"on":""}" aria-pressed="${mpV===k}">${l}</button>`).join("")}</div>${lg?`<div class="mpq">${lg.map(([n,q])=>`<span style="${q}">${n}</span>`).join("")}</div>`:""}${L.map(b=>{const x=S[b],go=nav.includes(b),t=`<div class="t"><span>${esc(SHORT[b])}${shut(b,end)?` <small>closed from ${fmtD(CLOSED[b].from)}</small>`:""}</span><span>${yen(x.total)}</span></div>`+(mpV==="cost"?`<div class="cc"><div>Food <b>${mpPc(x.food,x.exact)}</b><u style="${R};width:${w(x.food,x)}%"></u></div><div>Non-food <b>${mpPc(x.other,x.exact)}</b><u style="${V};width:${w(x.other,x)}%"></u></div></div>`:mpV==="type"?strip([x.eat,x.take,x.delv],tq):strip([x.lunch,x.dinner],[B,R]));return go?`<button class="mpk" data-mpb="${b}">${t}</button>`:`<div class="mpk">${t}</div>`}).join("")}`)};
+  const bar=(n,v,q)=>`<div class="mpl"><span>${n}</span><u style="${q};width:${Math.max(0,v)/mt*100}%"></u><span>${yen(v)}</span></div>`,want=(all?T:[mpB]).reduce((s,b)=>s+openDays(b,days),0),outB=GROUPS.A.full.filter(b=>S[b].dout).map(b=>SHORT[b]).join(" and ");
+  const head=`<div class="mpt"><h2>${all?"Company total":esc(BRANCHES[mpB].name)}</h2><small>1–${fmtD(end)} · ${o.n} of ${want} daily reports received</small><span>Total sales</span><b>${yen(o.total)}</b><p><span>Exact sales (delivery less 35%)</span><b>${yen(Math.round(o.exact))}</b></p></div>`;
+  $("mpPdf").classList.toggle("hidden",!T.some(b=>S[b].n));
+  $("mpBody").innerHTML=!o.n?head+`<p class="mpo">${ownState==="live"?"No reports in this month yet.":"Loading the reports…"}</p>`:head
+    +card("mr","Food cost","",`<b>${yen(o.food)}</b><i>${mpPc(o.food,o.exact)}</i><small>of exact sales</small>`,"mph mpx")+card("mv","Non-food cost","",`<b>${yen(o.other)}</b><i>${mpPc(o.other,o.exact)}</i><small>of exact sales</small>`,"mph mpx n")
+    +(all?compare():"")
+    +card("mg","Eat-in, takeout, delivery","",donut()+["Eat-in","Takeout","Delivery"].map((n,i)=>row(n,ty[i],tq[i],tp[i]+"%")).join("")+(o.off?row("Entries that do not match",-o.off,"--q:#9BA5B8",""):"")+sum(o.total))
+    +card("navy","Lunch and dinner","",bar("Lunch",o.lunch,B)+bar("Dinner",o.dinner,R)+(o.dout?bar("Delivery",o.dout,G):"")+sum(o.total)+(all?(o.dout?`<p class="mpo">Delivery here is from ${outB}, recorded separately. At the other branches it is already inside lunch and dinner.</p>`:""):o.din?`<p class="mpo">Lunch and dinner include ${yen(o.din)} of delivery. The register does not split it.</p>`:o.dout?`<p class="mpo">Delivery is recorded separately at this branch, so lunch and dinner are eat-in and takeout only.</p>`:""))
+    +card("mg","Payments","without delivery",strip(pay,pq)+["Cash","Credit card","PayPay","QR, e-money"].map((n,i)=>row(n,pay[i],pq[i],pp[i]+"%")).join("")+sum(o.total-o.delv))
+    +card("mb","Delivery apps","full amount",`<div class="mpa">${pl.map(([,v,q])=>`<div>${yen(v)}<u style="${q};height:${v/pm*116}px"></u></div>`).join("")}</div><div class="mpe">${pl.map(([n])=>`<span>${n}</span>`).join("")}</div>`+sum(o.delv))
+    +card("mr","Food cost details","tap to open",mpList(o.F,"F")+sum(o.food))+card("mv","Non-food cost details","tap to open",mpList(o.O,"O")+sum(o.other));
+}
+function mpNavTo(){const n=$("mpNav"),a=n.querySelector(".on");if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}
+$("mpMonth").addEventListener("change",e=>{mpM=e.target.value;renderMonth();mpNavTo()});
+$("vMonth").addEventListener("click",e=>{const v=e.target.closest("[data-mpv]"),b=e.target.closest("[data-mpb]"),s=$("mpNav").scrollLeft;if(v){mpV=v.dataset.mpv;renderMonth();$("mpNav").scrollLeft=s}else if(b){mpB=b.dataset.mpb;mpOpen.clear();renderMonth();mpNavTo();$("vMonth").scrollTop=0}});
+document.addEventListener("toggle",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.mpd;if(k){e.target.open?mpOpen.add(k):mpOpen.delete(k)}},true);
+
+$("mpPdf").addEventListener("click",()=>makeWholePdf($("mpPdf")));
+/* The whole report as one A4 PDF: company page, all branches in tables, then one page per branch (user, 2026-12-31). Same numbers as the screen: both come from mpSum(). Typed names are left out, the PDF font has Latin letters only. */
+async function makeWholePdf(btn){if(!isOwner()||btn.disabled)return;const sp=btn.querySelector("span"),old=sp.textContent;btn.disabled=true;sp.textContent="Preparing…";
+  try{const J=await pdfLibs();if(!J||!J.API.autoTable)throw 0;const logo=await logoData();if(!isOwner())return;
+    const m=mpShown,td=bizDay(),end=m===td.slice(0,7)?td:monthEnd(m),days=[];for(let d=m+"-01";d<=end;d=addDays(d,1))days.push(d);
+    const T=GROUPS.T.full,S=Object.fromEntries(T.map(b=>[b,mpSum([b],m)])),L=T.filter(b=>S[b].n),want=L_=>L_.reduce((s,b)=>s+openDays(b,days),0),mName=dObj(m+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"}),span=`1–${fmtD(end)}`;
+    const doc=new J({orientation:"portrait",unit:"mm",format:"a4",compress:true}),X0=12,W=186,NV=[11,27,61],INK=[16,27,51],MU=[90,100,122],LN=[214,220,231],GR=[10,148,131],GO=[232,162,0],BL=[22,104,240],RD=[240,80,79],VI=[138,63,209],SU=[255,243,207],WH=[255,255,255];let first=true;
+    const tx=(s,x,y,z,c,w,al)=>{doc.setFont("helvetica",w?"bold":"normal");doc.setFontSize(z);doc.setTextColor(...c);doc.text(String(s),x,y,al?{align:al}:undefined)},box=(x,y,w,h,c,r=2)=>{doc.setFillColor(...c);doc.roundedRect(x,y,w,h,r,r,"F")},ln=(x,y,w)=>{doc.setDrawColor(...LN);doc.setLineWidth(.2);doc.line(x,y,x+w,y)};
+    const page=()=>{if(!first)doc.addPage();first=false;doc.setFillColor(...NV);doc.rect(0,0,210,19,"F");if(logo){box(X0,3.5,14.5,12,WH,1.5);doc.addImage(logo,"PNG",X0+1,4.4,12.5,10.2,"gblogo","FAST")}tx("Monthly Branch Report",X0+18,11.6,15,WH,1);tx(mName,X0+W,9,11,WH,1,"right");tx(span,X0+W,14,9,[196,204,224],0,"right")};
+    const card=(x,y,w,h,c,t,s)=>{doc.setFillColor(...WH);doc.setDrawColor(...LN);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,2,2,"FD");box(x,y,w,7.4,c);doc.setFillColor(...c);doc.rect(x,y+4,w,3.4,"F");tx(t,x+4,y+5.1,10,WH,1);if(s)tx(s,x+w-4,y+5,8,WH,0,"right")},sum=(x,y,w,v)=>{box(x+3,y,w-6,7.4,SU,1.5);tx("Total",x+6,y+5.1,10,INK,1);tx(pY(v),x+w-6,y+5.2,11.5,INK,1,"right")};
+    const report=(o,title,sub)=>{page();tx(title,X0,28.5,18,INK,1);tx(sub,X0+W,28.3,9,MU,0,"right");
+      let y=32.5;box(X0,y,W,21,NV);tx("Total sales",X0+6,y+8,11,WH,1);tx("Exact sales (delivery less 35%)",X0+6,y+15.5,9,[196,204,224]);tx(pY(o.exact),X0+62,y+15.5,10,WH,1);tx(pY(o.total),X0+W-6,y+14.6,30,[255,201,51],1,"right");
+      y=56.5;const h2=(W-4)/2,X2=X0+h2+4;[[X0,RD,"Food cost",o.food,[179,32,31],[253,228,227]],[X2,VI,"Non-food cost",o.other,[91,31,160],[239,227,251]]].forEach(([x,c,t,v,d,l])=>{card(x,y,h2,20,c,t,"of exact sales");tx(pY(v),x+4,y+15.8,18,d,1);box(x+h2-25,y+9.8,21,8,l,1.5);tx(mpPc(v,o.exact),x+h2-14.5,y+15.5,12.5,d,1,"center")});
+      y=79.5;card(X0,y,W,57,GR,"Eat-in, takeout, delivery");const ty=[o.eat,o.take,o.delv],tc=[GR,GO,BL],tp=mpPcs(ty),st=ty.reduce((s,v)=>s+Math.max(0,v),0),cx=X0+33,cy=y+32.2;let a=-Math.PI/2;
+      if(st)ty.forEach((v,i)=>{if(v<=0)return;const e=a+v/st*Math.PI*2,n=Math.max(2,Math.ceil((e-a)*24)),P=[];for(let k=0;k<=n;k++){const t=a+(e-a)*k/n;P.push([cx+22*Math.cos(t),cy+22*Math.sin(t)])}for(let k=n;k>=0;k--){const t=a+(e-a)*k/n;P.push([cx+13*Math.cos(t),cy+13*Math.sin(t)])}
+        doc.setFillColor(...tc[i]);doc.setDrawColor(...WH);doc.setLineWidth(.5);doc.lines(P.slice(1).map((q,k)=>[q[0]-P[k][0],q[1]-P[k][1]]),P[0][0],P[0][1],[1,1],"FD",true);if(tp[i]>=6){const t=(a+e)/2;tx(tp[i]+"%",cx+17.5*Math.cos(t),cy+17.5*Math.sin(t)+1.2,8.5,i===1?INK:WH,1,"center")}a=e});
+      tx("Total",cx,cy-1.2,8,MU,0,"center");tx(pY(o.total),cx,cy+3.4,9.5,INK,1,"center");
+      const rows=(x,y,w,R,C,g,P)=>R.forEach(([n,v],i)=>{const q=y+i*g;if(C){doc.setFillColor(...C[i]);doc.roundedRect(x,q-2.9,3.4,3.4,.8,.8,"F")}tx(n,x+(C?6:0),q,g>8?11:9.5,INK);tx(pY(v),x+w-(P?14:0),q,g>8?11:9.5,INK,1,"right");if(P)tx(P[i]+"%",x+w,q,g>8?10.5:9,MU,0,"right");ln(x,q+g*.32,w)});
+      const R3=[["Eat-in",o.eat],["Takeout",o.take],["Delivery",o.delv]];if(o.off)R3.push(["Entries that do not match",-o.off]);rows(X0+70,y+15.5,W-76,R3,[...tc,MU],o.off?8.2:9.6,o.off?null:tp);sum(X0+67,y+46.6,W-70,o.total);
+      y=139.5;const LD=[["Lunch",o.lunch,BL],["Dinner",o.dinner,RD]];if(o.dout)LD.push(["Delivery",o.dout,GR]);const mx=Math.max(...LD.map(x=>x[1]),1);card(X0,y,W,31,NV,"Lunch and dinner",o.din?(o.dout?"Delivery inside lunch and dinner, except where separate":`includes ${pY(o.din)} of delivery`):o.dout?"delivery recorded separately":"");
+      LD.forEach(([n,v,c],i)=>{const g=LD.length>2?6.9:9.2,q=y+(LD.length>2?13.4:15.4)+i*g;tx(n,X0+4,q,10,INK,1);box(X0+24,q-3.7,Math.max(.6,(W-62)*Math.max(0,v)/mx),4.8,c,.8);tx(pY(v),X0+W-4,q,10.5,INK,1,"right")});
+      y=173.5;card(X0,y,h2,51,GR,"Payments","without delivery");const pay=[o.cash,o.cl.credit||0,o.cl.paypay||0,(o.cl.qr||0)+(o.cl.emoney||0)],pc=[GR,BL,GO,VI],pp=mpPcs(pay),ps=pay.reduce((s,v)=>s+Math.max(0,v),0)||1;let x=X0+4;pay.forEach((v,i)=>{const w=(h2-8)*Math.max(0,v)/ps;if(!w)return;doc.setFillColor(...pc[i]);doc.rect(x,y+10,Math.max(.2,w-.4),5.6,"F");if(pp[i]>=9)tx(pp[i]+"%",x+w/2,y+14,8,i===2?INK:WH,1,"center");x+=w});
+      rows(X0+4,y+21,h2-8,[["Cash",pay[0]],["Credit card",pay[1]],["PayPay",pay[2]],["QR, e-money",pay[3]]],pc,5.8,pp);sum(X0,y+41.6,h2,o.total-o.delv);
+      card(X2,y,h2,51,BL,"Delivery apps","full amount");const pl=[["uber",GR],["demaecan",BL],["rocket",RD]].map(([k,c])=>[DELIVERY.find(q=>q[0]===k)[1],o.del[k]||0,c]),pm=Math.max(...pl.map(q=>q[1]),1);pl.forEach(([n,v,c],i)=>{const w=(h2-16)/3,q=X2+4+i*(w+4),h=19*v/pm;doc.setFillColor(...c);doc.rect(q,y+34.5-h,w,Math.max(.2,h),"F");tx(pY(v),q+w/2,y+33.2-h,8.5,INK,1,"center");tx(n,q+w/2,y+38.8,8.5,INK,0,"center")});ln(X2+4,y+34.5,h2-8);sum(X2,y+41.6,h2,o.delv);
+      y=227.5;[[X0,RD,"Food cost details",o.F,o.food],[X2,VI,"Non-food cost details",o.O,o.other]].forEach(([x,c,t,G,v])=>{card(x,y,h2,58,c,t);const R=mpGr(G);if(R.length)rows(x+4,y+12.3,h2-8,R,null,5.45);else tx("Nothing entered.",x+4,y+13,9.5,MU);sum(x,y+48.6,h2,v)})};
+    const all=mpSum(T,m);report(all,"Company total",`${all.n} of ${want(T)} daily reports`);
+    page();tx("Branches side by side",X0,28.5,18,INK,1);let y=33;const by=[...L].sort((p,q)=>S[q].total-S[p].total),pc=(v,o)=>mpPc(v,o),tb=(t,c,H,f)=>{const F=o=>f(o);tx(t,X0,y+4,12,INK,1);doc.autoTable({startY:y+6.5,head:[["Branch",...H]],body:by.map(b=>[BRANCHES[b].name+(shut(b,end)?` (closed from ${fmtD(CLOSED[b].from)})`:""),...F(S[b])]),foot:[["Company total",...F(all)]],showFoot:"lastPage",theme:"grid",margin:{left:X0,right:X0},styles:{font:"helvetica",fontSize:8.8,cellPadding:1.35,lineColor:LN,lineWidth:.15,textColor:INK,halign:"right",valign:"middle"},headStyles:{fillColor:c,textColor:WH,fontStyle:"bold",halign:"right"},footStyles:{fillColor:SU,textColor:INK,fontStyle:"bold"},columnStyles:{0:{halign:"left",cellWidth:54}},didParseCell:d=>{if(d.column.index===0)d.cell.styles.halign="left"}});y=doc.lastAutoTable.finalY+7};
+    const vp=(v,s)=>`${pN(v)} (${s?Math.round(v/s*100):0}%)`;
+    tb("Sales and costs",NV,["Total sales","Exact sales","Food cost","%","Non-food","%"],o=>[pN(o.total),pN(o.exact),pN(o.food),pc(o.food,o.exact),pN(o.other),pc(o.other,o.exact)]);
+    tb("Eat-in, takeout, delivery",GR,["Eat-in","Takeout","Delivery","Total sales"],o=>[...[o.eat,o.take,o.delv].map(v=>vp(v,o.eat+o.take+o.delv)),pN(o.total)]);
+    tb("Lunch and dinner",BL,["Lunch","Dinner","Separate delivery","Total sales"],o=>[pN(o.lunch),pN(o.dinner),pN(o.dout),pN(o.total)]);
+    for(const b of L)report(S[b],BRANCHES[b].name,`${S[b].n} of ${want([b])} daily reports${shut(b,end)?" · closed from "+fmtD(CLOSED[b].from):""}`);
+    const n=doc.getNumberOfPages(),now=new Date(),gen=now.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");for(let i=1;i<=n;i++){doc.setPage(i);tx(`Giri Business Group LLC · Generated ${gen} · JPY, as entered in the daily reports · Cost % is of exact sales`,X0,291.5,7.5,MU);tx(`Page ${i} of ${n}`,X0+W,291.5,7.5,MU,0,"right")}
+    const f=`GB_Monthly-Report_${m}.pdf`,blob=doc.output("blob");pdfSheet(blob,new File([blob],f,{type:"application/pdf"}),f,n);
+  }catch(e){console.error(e);toast("Could not create the PDF. Check the connection and try again.")}finally{btn.disabled=false;sp.textContent=old}}
+
 /* ================= navigation ================= */
-const TITLES={Today:"Daily report",History:"History",Stats:"Analytics",Reports:"Reports",Account:"Account"};
-function tab(name){if(OCC){if(!isOwner())return;name="Live"}if((name==="Trend"||name==="Live")&&!isOwner())return;
-  ["Today","History","Stats","Live","Trend","Reports","Account"].forEach(n=>$("v"+n).classList.toggle("hidden",n!==name));
+const TITLES={Today:"Daily report",History:"History",Stats:"Analytics",Account:"Account"};
+function tab(name){if(OCC){if(!isOwner())return;name="Live"}if(name==="Live"&&!OCC)name="Stats";if((name==="Trend"||name==="Month")&&!isOwner())return; // Occupancy lives in its own app (user, 2026-12-31)
+  ["Today","History","Stats","Live","Month","Trend","Account"].forEach(n=>$("v"+n).classList.toggle("hidden",n!==name));
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   
   if(isOwner()&&!OCC)try{sessionStorage.setItem("gb_tab",name)}catch{} // a reload opens the same page again
-  if(name==="History")renderHistory();if(name==="Reports")renderReports();if(name==="Stats")renderStats();if(name==="Trend")renderTrend();if(name==="Live"){renderLive();lvGet()}if(name==="Account")renderAccount();
+  if(name==="History")renderHistory();if(name==="Stats")renderStats();if(name==="Trend")renderTrend();if(name==="Month"){renderMonth();mpNavTo()}if(name==="Live"){renderLive();lvGet()}if(name==="Account")renderAccount();
   $("v"+name).scrollTop=0;$("dateBox").classList.toggle("hidden",name!=="Today"||!session||isOwner());$("ownDate").classList.toggle("hidden",name!=="Stats"||!isOwner());
 }
 /* Owner: pull down at the top = read the numbers again and stay on this page (user, 2026-12-30). Managers keep the phone's own way, so a half-filled report is never touched. */
 let ptrBusy=false;
-async function ownRefresh(){if(ptrBusy||!isOwner())return;ptrBusy=true;const el=$("ptr"),on=document.querySelector(".tabs button.on"),name=on?on.dataset.tab:"Stats";el.className="ptr back go";el.style.opacity=1;el.style.transform="translateY(14px)";
+async function ownRefresh(){if(ptrBusy||!isOwner())return;ptrBusy=true;const el=$("ptr"),on=document.querySelector(".tabs button.on"),name=OCC?"Live":on?on.dataset.tab:"Stats";el.className="ptr back go";el.style.opacity=1;el.style.transform="translateY(14px)";
   const wait=ms=>new Promise(ok=>setTimeout(ok,ms));
-  try{if(navigator.onLine){const job=name==="Live"?(lvAt=0,lvGet()):name==="Trend"?(trQRat=0,trQRget()):name==="Reports"?renderReports():name==="Account"?renderAccount():(trOwnAt=0,renderStats());await Promise.all([wait(500),Promise.race([job,wait(12e3)])])}
+  try{if(navigator.onLine){const job=name==="Live"?(lvAt=0,lvGet()):name==="Trend"?(trQRat=0,trQRget()):name==="Month"?renderMonth():name==="Account"?renderAccount():(trOwnAt=0,renderStats());await Promise.all([wait(500),Promise.race([job,wait(12e3)])])}
     if(isOwner())toast(navigator.onLine?"Refreshed ✓":"No internet. Showing the last numbers.")}
   catch{if(isOwner())toast("Could not refresh. Try again.")}
   finally{ptrBusy=false;el.className="ptr back";el.style.opacity=0;el.style.transform=""}
@@ -2064,10 +2144,10 @@ async function ownerConnect(){await cdbReady;if(!isOwner())return;
   try{cdb.collection("mlogins").onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{const r=d.data();if(isObj(r)&&Object.hasOwn(BRANCHES,r.branch)&&isDay(r.date))(m[r.branch]??={})[r.date]=Array.isArray(r.logins)?r.logins:[]});OWNLG=m;if(!$("vStats").classList.contains("hidden"))renderStats()},()=>{})}catch{}
   ownUnsub=cdb.collection("mreports").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const r=safeRep(d.data());if(r)(m[r.branch]??={})[r.date]=r});
       OWN=m;if(statAuto)statDay=null;if(!snap.metadata.fromCache){clearTimeout(tm);ownState="live";}liveNote();
-      if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled],#repBody button[disabled]"))renderStats();
+      if(!$("vStats").classList.contains("hidden")&&!document.querySelector("#pdfBtn[disabled]"))renderStats();
       if(isOwner()&&!$("vTrend").classList.contains("hidden"))renderTrend();
       if(lvOn())renderLive();
-      if(!$("vReports").classList.contains("hidden")&&!document.querySelector("#repBody button[disabled]"))renderReports();},
+      if(isOwner()&&!$("vMonth").classList.contains("hidden"))renderMonth();},
     e=>{clearTimeout(tm);ownState="off";liveNote()});
 }
 function liveNote(){const n=OWN?Object.values(OWN).reduce((s,o)=>s+Object.keys(o).length,0):0,t=ownState==="live"?`Live · ${n} report${n===1?"":"s"} online from all branches`:ownState==="loading"?"Loading reports from all branches…":ownState==="slow"?"Still loading online reports. Figures may be incomplete.":"Online reports unavailable. Showing reports saved on this device only.";
@@ -2215,9 +2295,9 @@ async function pushLoginDoc(){await cdbReady;if(!cdb||!session||isOwner())return
 async function pushLogins(){try{const d=bizDay(),all=reports(),r=all[d];if(!r||!r.submittedAt||r.hist)return;if(mergeLogins(r.form,session.branch,d)){save(session.branch,all);await cloudPut(r)}}catch{}}
 function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
-  const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelector('.tabs [data-tab="Reports"]').classList.toggle("hidden",!own);document.querySelectorAll('.tabs [data-tab="Trend"],.tabs [data-tab="Live"]').forEach(b=>b.classList.toggle("hidden",!own));
+  const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelectorAll('.tabs [data-tab="Trend"],.tabs [data-tab="Month"]').forEach(b=>b.classList.toggle("hidden",!own));
   $("vAccount").querySelector(".sub").textContent=own?"Owner":"Branch manager";
-  if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();document.documentElement.classList.add("own");if(!OCC)try{localStorage.setItem("gb_own_phone","1");$("mf").href="manifest-owner.webmanifest"}catch{}let last="";try{last=sessionStorage.getItem("gb_tab")}catch{}tab(["Live","Trend","Reports","Account"].includes(last)?last:"Stats");liveNote();return}
+  if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();document.documentElement.classList.add("own");if(!OCC)try{localStorage.setItem("gb_own_phone","1");$("mf").href="manifest-owner.webmanifest"}catch{}let last="";try{last=sessionStorage.getItem("gb_tab")}catch{}tab(["Month","Trend","Account"].includes(last)?last:"Stats");liveNote();return}
   const B=BRANCHES[session.branch];$("abTitle").textContent=B.name;$("abSub").textContent="Branch manager · "+session.id;
   noteLogin();tab("Today");openDate(bizDay());showDayNote(()=>showWarn(()=>{if(!cur.submittedAt)askDate()}));cloudPull().then(()=>{$("warnBg").classList.contains("open")&&etNote()}).then(cloudSyncAll).then(pushLogins);pushLoginDoc();
 }
