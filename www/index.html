@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fl+ZAuaYGbUOIdySBaBf7oYTlv02YlCaF5g1ErhEwcY=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DXLS64XeoI20HK1otldY0BW4ocA8VSEfg93IUrBnwVg=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -1972,7 +1972,7 @@ function renderLive(){if(!isOwner()){lvWipe();return}if(!lvTm)lvTm=setInterval((
     <p class="hint">Tap a branch to send it a message. Sales are QR orders only, until the branch sends its daily report.</p>`;lvmDraw()}
 $("lvBody").addEventListener("click",e=>{const b=e.target.closest("[data-lvw]");if(b)return lvSend(b.dataset.lvw);const m=!e.target.closest("button")&&e.target.closest("[data-lvm]");if(m)lvmOpen(m.dataset.lvm)});
 /* Picture messages to one branch's iPad (user, 2026-12-31). Tap a picture, then SEND: a message reaches real staff, so one wrong tap must not send it.
-   mmsg/now={v:1,br:{branch:{key:time}}}; the QR app shows the message and sends back br.{branch}.acks.{key} when staff press OK, .shown.{key} when an iPad displayed it; .shown may be missing. Every iPad of the branch shows the message, one press closes it on all. The words staff read are in the QR app. */
+   mmsg/now={v:1,br:{branch:{key:time}}}; the QR app shows the message and sends back br.{branch}.acks.{key} when staff press OK, .shown.{key} when an iPad displayed it, .waiting / .dropped.{key} (time of the tap) while it can still be shown / when it never was; these may be missing. Every iPad of the branch shows the message, one press closes it on all. The words staff read are in the QR app. */
 const LVM={call:"CALL OWNER",phone:"RESTAURANT PHONE IS NOT RINGING",store:"CLEAN STORE ROOM",japanese:"LEARN JAPANESE",quiet:"DO NOT TALK LOUDLY",entry:"OUTSIDE ENTRY RULE ALWAYS FOLLOW",tandoor:"CLEAN TANDOOR",sink:"CLEAN SINK",hours:"SEND ARUBAITO TOTAL WORKING HOURS TO OWNER",slow:"ORDER IS SLOW",stoves:"CURRYWALA USE 3 STOVES",mobile:"NO MOBILE PHONES",dempyo:"ALWAYS GIVE DEMPYO TO CUSTOMERS AFTER FOOD IS SERVED",curry:"CUSTOMERS ARE NOT EATING CURRY PROPERLY, WHY?",chat:"NO CHATTING IN THE KITCHEN, PUT THE DEMPYO IN ITS PLACE",dishes:"DO NOT LEAVE THE DISHES UNTIL 3, EMPTY THE SINK",duty:"NO CHATTING ON DUTY, CLEAN OR LEARN JAPANESE",menu:"MENUS ARE DIRTY, WIPE THEM ALL WITH ALCOHOL",board:"DUST ON THE OUTSIDE MENU BOARD, WIPE IT",taste:"CURRY IS NOT TASTY, WHY?",snow:"CLEAR THE SNOW FROM THE PARKING AND ROOF",naan:"NAAN SHAPE AND COLOUR ARE NOT GOOD, WHY?",kitchen:"KITCHEN VOICES CAN BE HEARD OUTSIDE, PLEASE TALK QUIETLY IN THE KITCHEN",door:"CLEAN AND OIL THE ENTRANCE DOOR RAIL"};
 const LVMB={kitchen:["iwamizawa"],door:["iwamizawa"]},lvmFor=(b,k)=>!Object.hasOwn(LVMB,k)||LVMB[k].includes(b); // messages for some branches only
 let lvM={},lvMs={},lvMSkew=0,lvmB="",lvmK=""; // times sent, state per button, this phone's clock error, open branch, picture waiting for SEND
@@ -1983,9 +1983,15 @@ function lvmShut(){if(lvmShown())$("sheetBg").classList.remove("open");$("sheet"
 function lvmWipe(){lvmShut();lvM={};lvMs={};lvMSkew=0}
 function lvmOpen(b){if(!isOwner()||!lvmCan(b))return;lvmB=b;lvmK="";$("sheetBg").classList.add("open");lvmDraw(1);$("sheet").scrollTop=0}
 function lvmSay(b,k){const at=(lvM[b]||{})[k],st=lvMs[b+k];if(st==="busy")return{off:1,t:"Sending…"};if(st==="err")return{t:"Not sent, try again",er:1};if(!at)return{t:""};
-  const age=Date.now()-at,srv=new Date(at-lvMSkew),x=lvD&&lvD.br[b],ack=isObj(x)?noTime(oO(x.acks)[k]):null,sh=isObj(x)?noTime(oO(x.shown)[k]):null,ok=ack&&ack>=srv,on=sh&&sh>=srv;
-  if(age<=36e5&&!ok&&!on&&isObj(x)&&(x.pad||x.shown)&&lvD.at&&lvD.at-srv>=96e4)return{t:"✕ Not shown on iPad",er:1}; // iPad off for 15 minutes: the QR app drops the message. Said only when the live numbers are newer than that
-  return age>36e5?{t:""}:{off:age<6e4,t:ok?"✓ Staff OK "+lvHM(ack):on?"✓ Shown on iPad "+lvHM(sh):"✓ Sent "+lvHM(srv)}}
+  const age=Date.now()-at,now=Date.now()-lvMSkew,srv=new Date(at-lvMSkew),x=oO(lvD&&lvD.br[b]),t=(f)=>noTime(oO(x[f])[k]),same=f=>{const v=t(f);return!!v&&Math.abs(v-at)<2e3},off=age<6e4,ack=t("acks"),sh=t("shown"),D=+(lvD&&lvD.at)||0;
+  if(ack&&ack>=srv)return now-ack>36e5?{t:""}:{off,t:"✓ Staff OK "+lvHM(ack)};
+  if(sh&&sh>=srv)return now-sh>36e5?{t:""}:{off,t:"✓ Shown on iPad "+lvHM(sh)};
+  const bad={t:"✕ Not shown on iPad",er:1},wait=same("waiting"); // waiting / dropped carry the time of the tap, so an older tap never counts for this one
+  if(same("dropped"))return age>108e5?{t:""}:bad;
+  if(wait&&now-D<9e5)return{off,t:"Waiting for iPad"};
+  if(age>36e5)return{t:""};
+  if(!wait&&x.shown&&D-srv>=96e4)return bad; // no iPad for 15 minutes; said only when the live numbers are newer than that
+  return{off,t:"✓ Sent "+lvHM(srv)}}
 function lvmDraw(first){if(!first&&!lvmShown())return;const el=$("sheet"),b=lvmB,n=esc(SHORT[b]);el.classList.add("mg");
   const head=`<div class="grab"></div><div class="mgh"><h3>${n}</h3><button data-close aria-label="Close">×</button></div>`;
   if(lvmK){if(first||!el.querySelector(".mgc"))el.innerHTML=head+`<div class="mgc"><img src="msg-${lvmK}.webp" alt="${LVM[lvmK]}" ${lvmSize(lvmK)}><p>Send this to all ${n} iPads?</p><div class="btns"><button class="btn sec" data-mgx>Cancel</button><button class="btn" data-mgs>SEND</button></div></div>`;return}
