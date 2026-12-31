@@ -1,7 +1,7 @@
 // GB Report App backend: Firebase sign-in + Firestore, exposed as window.GB.
 // Login IDs (otaru, teine, ..., owner) become emails at LOGIN_DOMAIN, so nobody needs a real email address.
 import { initializeApp, deleteApp } from "firebase/app";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, setPersistence, browserLocalPersistence } from "firebase/auth";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, updatePassword, setPersistence, browserLocalPersistence } from "firebase/auth";
 import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, onSnapshot, terminate, clearIndexedDbPersistence } from "firebase/firestore";
 import { firebaseConfig, LOGIN_DOMAIN } from "./firebase-config.js";
 import { listPrivate } from "./private-read.js";
@@ -61,6 +61,15 @@ window.GB = {
     const tmp = initializeApp(firebaseConfig, "add-" + Date.now());
     try { const a = getAuth(tmp); await createUserWithEmailAndPassword(a, emailFor(id), pw); await signOut(a); }
     finally { await deleteApp(tmp); }
+  },
+  // Change the password of any login whose present password is known (user's security check, 2026-12-31). Runs on a second app
+  // instance, so the owner stays signed in. Firebase then signs that login out on every other phone within an hour.
+  async changePassword(id, oldPw, newPw) {
+    const tmp = initializeApp(firebaseConfig, "pw-" + Date.now());
+    try { const a = getAuth(tmp); const c = await signInWithEmailAndPassword(a, emailFor(id), oldPw); await updatePassword(c.user, newPw); await signOut(a); }
+    finally { await deleteApp(tmp); }
+    // this phone's own sign-in also ended with the change: sign in again with the new password
+    if (auth.currentUser && idOf(auth.currentUser.email) === id) await signInWithEmailAndPassword(auth, emailFor(id), newPw).catch(() => { throw { code: "changed-sign-in-again" }; });
   }
 };
 window.dispatchEvent(new Event("gb-ready"));
