@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-i6wU2KfIFWd0XBwrgjXJxPKAoU6y4B6sk1Rf0eHMO1M=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-X0M/Uv53OqopW6uBivIZhlFeyied8kG7BM8dQIXN9G8=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -2076,7 +2076,7 @@ function renderMonth(){if(!session||OCC)return;const own=isOwner(),T=own?GROUPS.
   if(!ms.includes(mpM))mpM="";const m=mpM||ms[0]||now;mpShown=m;$("mpMonth").innerHTML=(ms.length?ms:[now]).map(x=>`<option value="${x}"${x===m?" selected":""}>${dObj(x+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</option>`).join("");
   const S=Object.fromEntries(T.map(b=>[b,mpSum([b],m)])),nav=T.filter(b=>!shutNow(b)||(S[b].n&&!Object.hasOwn(CLOSED,b)));if(!own)mpB=session.branch;else if(mpB!=="all"&&!nav.includes(mpB))mpB="all";
   $("mpSub").textContent=own?"Only you can see this":BRANCHES[session.branch].name+" only";$("mpNav").classList.toggle("hidden",!own);
-  const P=own?null:mgPeriod(mpB);$("mpH").textContent=own?"Monthly report":"Report";$("mpMonth").closest(".datebar").classList.toggle("hidden",!own);$("mgPer").classList.toggle("hidden",own);if(P&&!($("mgPer").contains(document.activeElement)&&document.activeElement.tagName==="SELECT"))$("mgPer").innerHTML=mgBar(P);
+  const P=own?null:mgPeriod(mpB);$("mpH").textContent=own||P.r==="month"||P.r==="two"?"Monthly report":"Report";$("mpMonth").closest(".datebar").classList.toggle("hidden",!own);$("mgPer").classList.toggle("hidden",own);if(P&&!($("mgPer").contains(document.activeElement)&&document.activeElement.tagName==="SELECT"))$("mgPer").innerHTML=mgBar(P);
   const all=mpB==="all",o=P?mpSum([mpB],P):all?mpSum(T,m):S[mpB],end=P?P.z:m===now?td:monthEnd(m),days=[],DW=P&&(P.r==="day"||P.r==="week"),cs=DW?mpSum([mpB],{a:P.z.slice(0,8)+"01",z:P.z}):o,csL=DW?" · "+mgSpan(P.z.slice(0,8)+"01",P.z):"",tap=DW?mgSpan(P.from,P.z):"tap to open"; // food and non-food % are judged on the month so far, also on Day and Week (user, 2026-12-06)
 for(let d=m+"-01";d<=end;d=addDays(d,1))days.push(d);
   const G="--q:var(--mg)",A="--q:var(--mo)",B="--q:var(--mb)",R="--q:var(--mr)",V="--q:var(--mv)";
@@ -2096,13 +2096,13 @@ for(let d=m+"-01";d<=end;d=addDays(d,1))days.push(d);
   $("mpPdf").classList.toggle("hidden",!own||!T.some(b=>S[b].n));
   $("mpBody").innerHTML=!o.n?head+`<p class="mpo">${!own||ownState==="live"?"No reports in this "+(P?"period":"month")+" yet."+(P&&P.back?" Tap ‹ to see earlier reports.":""):"Loading the reports…"}</p>`:head
     +card("mr","Food cost","",`<b>${yen(cs.food)}</b><i>${mpPc(cs.food,cs.exact)}</i><small>of exact sales${csL}</small>`,"mph mpx")+card("mv","Non-food cost","",`<b>${yen(cs.other)}</b><i>${mpPc(cs.other,cs.exact)}</i><small>of exact sales${csL}</small>`,"mph mpx n")
-    +card("mg","Exact sales","",`<b>${yen(Math.round(o.exact))}</b><small>delivery less 35%</small>`,own?"mph mpx e":"mpx e")+(!own?"":card("mb","Contribution","",`<b>${(all?100:SH[mpB]).toFixed(1)}%</b><small>of company exact sales</small>`,"mph mpx p"))
-    +(all?shares()+compare():"")+(P&&P.ok?card("navy",P.r==="two"?"Month to month":"Change","",mgTable(o,P)):"")
+    +card("mg","Exact sales","",`<b>${yen(Math.round(o.exact))}</b><small>delivery less 35%</small>`,"mph mpx e")+(!own?card("mb","Total sales","",`<b>${yen(o.total)}</b><small>full delivery</small>`,"mph mpx p"):card("mb","Contribution","",`<b>${(all?100:SH[mpB]).toFixed(1)}%</b><small>of company exact sales</small>`,"mph mpx p"))
+    +(all?shares()+compare():"")+(P&&P.ok&&P.r==="two"?card("navy","Month to month","",mgTable(o,P)):"")
     +card("mg","Eat-in, takeout, delivery","",donut()+["Eat-in","Takeout","Delivery"].map((n,i)=>row(n,ty[i],tq[i],tp[i]+"%")).join("")+(o.off?row("Entries that do not match",-o.off,"--q:#9BA5B8",""):"")+sum(o.total))
     +card("navy","Lunch and dinner","",bar("Lunch",o.lunch,B)+bar("Dinner",o.dinner,R)+(o.dout?bar("Delivery",o.dout,G):"")+sum(o.total)+(all?(o.dout?`<p class="mpo">Delivery here is from ${outB}, recorded separately. At the other branches it is already inside lunch and dinner.</p>`:""):o.din?`<p class="mpo">Lunch and dinner include ${yen(o.din)} of delivery. The register does not split it.</p>`:o.dout?`<p class="mpo">Delivery is recorded separately at this branch, so lunch and dinner are eat-in and takeout only.</p>`:""))
     +card("mg","Payments","without delivery",strip(pay,pq)+["Cash","Credit card","PayPay","QR, e-money"].map((n,i)=>row(n,pay[i],pq[i],pp[i]+"%")).join("")+sum(o.total-o.delv))
     +card("mb","Delivery apps","full amount",`<div class="mpa">${pl.map(([,v,q])=>`<div>${yen(v)}<u style="${q};height:${v/pm*116}px"></u></div>`).join("")}</div><div class="mpe">${pl.map(([n])=>`<span>${n}</span>`).join("")}</div>`+sum(o.delv))
-    +card("mr","Food cost details",tap,mpList(o.F,"F")+sum(o.food))+card("mv","Non-food cost details",tap,mpList(o.O,"O")+sum(o.other));
+    +card("mr","Food cost details",tap,mpList(o.F,"F")+sum(o.food))+card("mv","Non-food cost details",tap,mpList(o.O,"O")+sum(o.other))+(P&&P.ok&&P.r!=="two"?card("navy","Change","",mgTable(o,P)):"");
 }
 function mpNavTo(){const n=$("mpNav"),a=n.querySelector(".on");if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}
 $("mpMonth").addEventListener("change",e=>{mpM=e.target.value;renderMonth();mpNavTo()});
