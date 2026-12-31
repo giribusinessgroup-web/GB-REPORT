@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-K4AyInC1sdHl6hmiE4VWFLx9lNNQHMArcYAQHN1+pYU=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-IgiX4IJoqJQhDzN8k4clr54rgcwhHh2Aiq32/Mw6Qew=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -444,7 +444,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
 .tg8 .tg8d{display:block;text-align:right;margin:6px 0 0;font-size:15px;font-weight:800}.tg8 .tg8d b{font-size:17px}.tg8.behind .tg8d{color:#B42318}.tg8.ahead .tg8d{color:#1E7B3A}
 .sst .etm.no{color:#B42318}.sst .etm{font-style:normal;font-weight:700;color:#2a6fc7;white-space:nowrap}
 .hnote{display:none;margin:8px 12px 10px;padding:10px 12px;border:2px dashed #B7860B;border-radius:10px;background:#FFF8E6;color:#5C4200;font-size:15px;font-weight:700;line-height:1.5}.hnote small{display:block;font-size:12px;font-weight:600;color:#8A6A2A}#vToday.hc .hnote{display:block}.cnote{display:none;margin:6px 12px 4px;padding:10px 12px;border-radius:10px;font-size:16px;font-weight:800;line-height:1.45}.cnote.bad{display:block;border:2px solid #B42318;background:#FDECEA;color:#8A1A12}.cnote.ok{display:block;border:2px solid #1E7B3A;background:#EAF6EE;color:#14532d}.hcash{display:none !important}.zacc{display:block;width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:#1E7B3A;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-/* monthly report by branch (owner; user, 2026-12-31), in the place of the Occupancy tab, which has its own app now */
+/* monthly report by branch (owner; user, 2026-12-31) */
 #vMonth{--navy:#0B1B3D;--mink:#101B33;--mm:#5A647A;--ml:#E3E7EF;--mg:#0A9483;--mo:#E8A200;--mb:#1668F0;--mr:#F0504F;--mv:#8A3FD1;color:var(--mink);font-variant-numeric:tabular-nums}
 #vMonth button{font:inherit;color:inherit;cursor:pointer}
 .mpn{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none}.mpn::-webkit-scrollbar{display:none}.mpn button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #CBD2E0;background:#fff;font-weight:600!important;font-size:14px!important}.mpn button.on{background:var(--mg);border-color:var(--mg);color:#fff!important}
@@ -660,6 +660,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
     <button class="on" data-tab="Today"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3z"/><path d="M9 12l2 2 4-4"/></svg>Today</button>
     <button data-tab="History"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
     <button data-tab="Stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</button>
+    <button data-tab="Live" class="hidden"><svg viewBox="0 0 24 24"><path d="M3 9h18M6 9v10M18 9v10M9 5h6"/><path d="M9 14h6"/></svg>Occupancy</button>
     <button data-tab="Month" class="hidden"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Report</button>
     <button data-tab="Trend" class="hidden"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5 1.5 0 2.8.4 3.9 1.1M13 19l3-3 2 2 4-4.5M19 13.5h3v3"/></svg>Owner View</button>
     <button data-tab="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</button>
@@ -2110,7 +2111,7 @@ async function makeWholePdf(btn){if(!isOwner()||btn.disabled)return;const sp=btn
 
 /* ================= navigation ================= */
 const TITLES={Today:"Daily report",History:"History",Stats:"Analytics",Account:"Account"};
-function tab(name){if(OCC){if(!isOwner())return;name="Live"}if(name==="Live"&&!OCC)name="Stats";if((name==="Trend"||name==="Month")&&!isOwner())return; // Occupancy lives in its own app (user, 2026-12-31)
+function tab(name){if(OCC){if(!isOwner())return;name="Live"}if((name==="Trend"||name==="Live"||name==="Month")&&!isOwner())return;
   ["Today","History","Stats","Live","Month","Trend","Account"].forEach(n=>$("v"+n).classList.toggle("hidden",n!==name));
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   
@@ -2295,9 +2296,9 @@ async function pushLoginDoc(){await cdbReady;if(!cdb||!session||isOwner())return
 async function pushLogins(){try{const d=bizDay(),all=reports(),r=all[d];if(!r||!r.submittedAt||r.hist)return;if(mergeLogins(r.form,session.branch,d)){save(session.branch,all);await cloudPut(r)}}catch{}}
 function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
-  const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelectorAll('.tabs [data-tab="Trend"],.tabs [data-tab="Month"]').forEach(b=>b.classList.toggle("hidden",!own));
+  const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelectorAll('.tabs [data-tab="Trend"],.tabs [data-tab="Live"],.tabs [data-tab="Month"]').forEach(b=>b.classList.toggle("hidden",!own));
   $("vAccount").querySelector(".sub").textContent=own?"Owner":"Branch manager";
-  if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();document.documentElement.classList.add("own");if(!OCC)try{localStorage.setItem("gb_own_phone","1");$("mf").href="manifest-owner.webmanifest"}catch{}let last="";try{last=sessionStorage.getItem("gb_tab")}catch{}tab(["Month","Trend","Account"].includes(last)?last:"Stats");liveNote();return}
+  if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();document.documentElement.classList.add("own");if(!OCC)try{localStorage.setItem("gb_own_phone","1");$("mf").href="manifest-owner.webmanifest"}catch{}let last="";try{last=sessionStorage.getItem("gb_tab")}catch{}tab(["Live","Month","Trend","Account"].includes(last)?last:"Stats");liveNote();return}
   const B=BRANCHES[session.branch];$("abTitle").textContent=B.name;$("abSub").textContent="Branch manager · "+session.id;
   noteLogin();tab("Today");openDate(bizDay());showDayNote(()=>showWarn(()=>{if(!cur.submittedAt)askDate()}));cloudPull().then(()=>{$("warnBg").classList.contains("open")&&etNote()}).then(cloudSyncAll).then(pushLogins);pushLoginDoc();
 }
