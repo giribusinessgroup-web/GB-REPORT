@@ -72,10 +72,11 @@ service cloud.firestore {
     }
     // owner pages from the QR app (user, 2026-12-26): advice, events and reviews in one document, guest habits and speed in the other.
     // Written by the QR app's own login, read by owner only. The content travels as one JSON text.
+    // guestvoice (user, 2026-12-31): guest messages and "It was delicious" hearts by branch, same limits.
     match /mowner/{id} {
       allow read: if isOwner();
       allow create, update: if signedIn() && ours() && loginId() == 'qrfeed'
-            && id in ['advice', 'stats']
+            && id in ['advice', 'stats', 'guestvoice']
             && request.resource.data.keys().hasOnly(['v', 'at', 'json'])
             && request.resource.data.keys().hasAll(['v', 'at', 'json'])
             && request.resource.data.v is int
