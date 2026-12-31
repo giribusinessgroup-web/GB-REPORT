@@ -114,6 +114,24 @@ service cloud.firestore {
             && request.resource.data.br.keys().hasOnly(['otaru','teine','ishikari','kushiro','batachi','shinhassamu','iwamizawa','surya']);
       allow delete: if isOwner();
     }
+    // 12 picture messages from the owner to one branch's iPad (user, 2026-12-31): only the time of the last tap per branch and message.
+    // The QR app reads it and shows the message on that iPad.
+    function goodMsgs(br, b) {
+      return !(b in br) || (br[b] is map && br[b].keys().hasOnly(['call','phone','store','japanese','quiet','entry','tandoor','sink','hours','slow','stoves','mobile']));
+    }
+    match /mmsg/{id} {
+      allow read: if isOwner() || (signedIn() && ours() && loginId() == 'qrfeed' && id == 'now');
+      allow create, update: if isOwner() && id == 'now'
+            && request.resource.data.keys().hasOnly(['v', 'br'])
+            && request.resource.data.v is int
+            && request.resource.data.br is map
+            && request.resource.data.br.keys().hasOnly(['otaru','teine','ishikari','kushiro','batachi','shinhassamu','iwamizawa'])
+            && goodMsgs(request.resource.data.br, 'otaru') && goodMsgs(request.resource.data.br, 'teine')
+            && goodMsgs(request.resource.data.br, 'ishikari') && goodMsgs(request.resource.data.br, 'kushiro')
+            && goodMsgs(request.resource.data.br, 'batachi') && goodMsgs(request.resource.data.br, 'shinhassamu')
+            && goodMsgs(request.resource.data.br, 'iwamizawa');
+      allow delete: if isOwner();
+    }
     // shakai hoken staff details (user, 2026-12-24): a store iPad can only send a new form.
     // Only the owner can read, complete or delete one.
     match /staffforms/{id} {

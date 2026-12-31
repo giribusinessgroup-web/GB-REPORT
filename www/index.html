@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3cKu5xUdhtdJsOY6Dm5vK69ccq5k7RmUMhfEI9DDFuM=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1XCwDWT10bRHJDR9hfXALiW4dWD5vADXXonOB/D2okA=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -376,6 +376,10 @@ table.t.tt3 th,table.t.tt3 td{padding:9px 12px}table.t.tt3 .gr{font-size:13px}ta
 #vLive .lvp .sal{align-self:center;margin-top:3px;padding:3px 14px;border-radius:8px;background:#16130F;color:#fff;font-size:18px;line-height:1.4}
 /* colours by share of tables occupied (user, 2026-12-30): green 30%+, yellow 50%+, red 70%+, light blue under 30%; white = closed or no live data */
 #vLive{--lvq:#CFE6FA}.lvp.l{background:var(--lvq);border-color:var(--lvq)}.lvp.l b i{color:var(--ink)}.lvp.g{background:#0A8439;border-color:#0A8439}.lvp.y{background:#FFCC00;border-color:#FFCC00}.lvp.r{background:#E0202B;border-color:#E0202B}.lvp.g,.lvp.r,.lvp.g *,.lvp.r *{color:#fff}.lvp.y,.lvp.y *{color:#2B2000}.lvp.sh{background:repeating-linear-gradient(135deg,rgba(22,19,15,.4) 0 1.5px,transparent 1.5px 11px),#fff;border-color:#B9B3A8}.lvp.sh h3,.lvp.sh .cl{align-self:center;padding:0 9px;border-radius:7px;background:#fff}.lvp.sh .cl{margin-top:4px;color:#4A443C}.lvp.bk{border-color:#B9B3A8}.lvp.bk .cl{color:#4A443C;font-weight:800;letter-spacing:.5px}#vLive .lvp.tot{background:#0B2A5B;border-color:#0B2A5B}#vLive .lvp.tot h3,#vLive .lvp.tot b,#vLive .lvp.tot .cl{background:none;color:#fff}#vLive .lvp.tot b i{color:#BFD4F5}#vLive .lvp.tot .no{color:#BFD4F5}#vLive .lvp.tot .sal{background:#fff;color:#0B2A5B}
+/* 12 picture messages per branch (user, 2026-12-31) */
+.lvp[data-lvm]{cursor:pointer}.lvp[data-lvm]:active{filter:brightness(.94)}.sheet.mg{max-height:94%}.mgh{display:flex;align-items:center;justify-content:space-between;margin:0 16px 10px}.sheet .mgh h3{margin:0;font-size:22px;font-weight:800;text-transform:uppercase}.mgh button{width:44px;height:44px;border:0;border-radius:50%;background:var(--fill);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.mgg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 12px;align-items:start}.mgb{display:block;width:100%;padding:0;border:0;background:none;font:inherit;cursor:pointer}.mgb img,.mgc img{display:block;width:100%;aspect-ratio:340/372;border:3px solid #0B1B3A;border-radius:12px;background:#FEF9E6}.mgb span{display:block;margin-top:3px;font-size:13px;font-weight:700;line-height:1.25;color:#0A6B30}.mgb .er{color:#B3141E}.mgb:disabled{cursor:default}.mgb:disabled img{opacity:.45}
+.mgc{text-align:center;margin:0 16px}.mgc img{width:min(250px,64%);margin:0 auto}.mgc p{margin:14px 0 0;font-size:20px;font-weight:700;line-height:1.35}.mgc .btns{margin:16px 0 0}.mgc .btn{min-height:56px;font-size:18px;font-weight:800}
 .lvk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:14px 16px 0;font-size:13px;color:var(--ink2)}.lvk span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--k);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.lvk .sh:before{background:repeating-linear-gradient(135deg,rgba(22,19,15,.4) 0 1px,transparent 1px 4px),#fff}
 /* Notice Response: branch | notice | status */
 .wnr{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;gap:10px;align-items:start;padding:12px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.wnr.hd{border-top:0;padding-bottom:8px;font-size:12.5px;font-weight:600;color:var(--muted)}.wnr>b{overflow-wrap:anywhere}.wnr p{margin:0;overflow-wrap:anywhere;white-space:pre-line}.wnr small{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}.wnr .rp{margin-top:7px;padding:7px 10px;border-radius:8px;background:var(--fill);color:var(--ink2);font-size:14px}.wnr .st{text-align:center}.wnr .st i{display:block;padding:4px 2px;border-radius:6px;font-style:normal;font-size:13px;font-weight:700}.wnr h4{margin:0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.wnr p.sg,.wnr p.ms{margin-top:6px;font-size:13.5px;color:var(--ok)}.wnr p.ms{color:var(--bad)}.wnr .owd p{margin:0 0 8px;color:var(--ink2)}.wnr .n i{background:var(--fill);color:var(--ink2)}.wnr .r i{background:var(--bad-soft);color:var(--bad)}.wnr .a i{background:var(--warn-soft);color:var(--warn)}.wnr .g i{background:var(--ok-soft);color:var(--ok)}
@@ -1934,7 +1938,7 @@ async function lvSend(b){if(!LVWARN||!isOwner()||!Object.hasOwn(BRANCHES,b)||lvW
   try{await cdbReady;if(!cdb||!navigator.onLine)throw 0;await Promise.race([cdb.doc("mwarn/now").set({v:1,br:{...Object.fromEntries(Object.entries(lvW).map(([k,t])=>[k,t.toISOString()])),[b]:at.toISOString()}}),new Promise((_,no)=>setTimeout(no,1e4))]);if(!isOwner())return;lvW[b]=at;lvWs[b]="";lvAt=0;lvGet();setTimeout(()=>{if(lvOn())renderLive()},60500)}catch{if(!isOwner())return;lvWs[b]="err"}
   if(lvOn())renderLive()}
 let lvD=null,lvSt="off",lvAt=0,lvTm=0;
-function lvWipe(){lvD=null;lvW={};lvWs={};lvSkew=0;lvSt="off";lvAt=0;clearInterval(lvTm);lvTm=0;$("lvBody").innerHTML="";$("lvUpd").textContent="Only you can see this"}
+function lvWipe(){lvmWipe();lvD=null;lvW={};lvWs={};lvSkew=0;lvSt="off";lvAt=0;clearInterval(lvTm);lvTm=0;$("lvBody").innerHTML="";$("lvUpd").textContent="Only you can see this"}
 /* Opening and closing time, minutes after midnight, Japan time (diyo.jp; BATACHI from the user). No guests shows 0/total, never Closed (user, 2026-12-30). */
 const LVH={otaru:[660,1290],teine:[660,1290],ishikari:[660,1290],kushiro:[660,1290],batachi:[660,1290],shinhassamu:[660,1290],iwamizawa:[660,1320]}; // end = when the register closes, guests stay longer than the door time (user, 2026-12-30: 21:30, Iwamizawa 22:00)
 const LVSPEC={}; // other hours for one day, like {"2027-01-05":{iwamizawa:[660,1260]}}
@@ -1947,7 +1951,7 @@ function lvBreak(b,now){if(!Object.hasOwn(LVBR,b)||lvShut(b,now))return false;co
 const LVOFF=["batachi"]; // shown as Closed on this page until its live numbers arrive (user, 2026-12-30)
 const lvOn=()=>isOwner()&&!$("vLive").classList.contains("hidden");
 async function lvGet(){if(!lvOn()||document.hidden||!window.GB||!GB.readPrivate||Date.now()-lvAt<2e4)return;lvAt=Date.now();if(!lvD)lvSt="loading";
-  try{const d=(await GB.readPrivate("mlive"))[0],j=d?JSON.parse(d.json):null;if(!isOwner())return;lvD=isObj(j)&&isObj(j.br)?{br:j.br,at:noTime(d.at)}:null;lvSt="on";try{const w=(await GB.readPrivate("mwarn"))[0]||{},sv=noTime(w.savedAt),last=Math.max(0,...Object.values(oO(w.br)).map(v=>+noTime(v)||0));if(!isOwner())return;if(sv&&last)lvSkew=last-sv;for(const [b,v] of Object.entries(oO(w.br))){const t=noTime(v);if(t&&Object.hasOwn(BRANCHES,b)&&!(lvW[b]>t))lvW[b]=t}}catch{}}catch(e){if(!isOwner())return;lvSt=e&&e.code==="permission-denied"?"off":"err"}
+  try{const d=(await GB.readPrivate("mlive"))[0],j=d?JSON.parse(d.json):null;if(!isOwner())return;lvD=isObj(j)&&isObj(j.br)?{br:j.br,at:noTime(d.at)}:null;lvSt="on";try{const w=(await GB.readPrivate("mwarn"))[0]||{},sv=noTime(w.savedAt),last=Math.max(0,...Object.values(oO(w.br)).map(v=>+noTime(v)||0));if(!isOwner())return;if(sv&&last)lvSkew=last-sv;for(const [b,v] of Object.entries(oO(w.br))){const t=noTime(v);if(t&&Object.hasOwn(BRANCHES,b)&&!(lvW[b]>t))lvW[b]=t}}catch{}await lvmGet()}catch(e){if(!isOwner())return;lvSt=e&&e.code==="permission-denied"?"off":"err"}
   if(lvOn())renderLive()}
 function lvRow(b){const day=bizDay(),r=OWN&&OWN[b]&&OWN[b][day],o={b,sales:null,rep:false,open:null,total:0,guests:0};
   const x=lvD&&lvD.at&&iso(new Date(lvD.at-5*36e5))===day&&Object.hasOwn(lvD.br,b)?lvD.br[b]:null; // yesterday's numbers are never shown as today's
@@ -1957,7 +1961,7 @@ function lvRow(b){const day=bizDay(),r=OWN&&OWN[b]&&OWN[b][day],o={b,sales:null,
   o.brk=!o.shut&&lvBreak(b,new Date()); // guests who came before 15:00 may still sit; their sales keep counting
   return o}
 const lvCol=(o,t)=>o===null||!t?"":o*100>=t*70?" r":o*100>=t*50?" y":o*100>=t*30?" g":" l";
-function lvPanel(n,open,total,sales,cls,shut,b){return `<section class="lvp${shut?shut==="BREAK"?" bk":" sh":lvCol(open,total)}${cls||""}"><h3>${esc(n)}</h3>${shut?`<b class="cl">${shut}</b>`:open===null?'<b class="no">–</b>':`<b>${open}<i>/${total}</i></b>`}${sales===null?(shut?"":`<span class="no">No live data</span>`):`<span class="sal">${yen(sales)}</span>`}${b&&!shut?lvBtn(b):""}</section>`}
+function lvPanel(n,open,total,sales,cls,shut,b){return `<section class="lvp${shut?shut==="BREAK"?" bk":" sh":lvCol(open,total)}${cls||""}"${b&&!shut&&lvmCan(b)?` data-lvm="${b}"`:""}><h3>${esc(n)}</h3>${shut?`<b class="cl">${shut}</b>`:open===null?'<b class="no">–</b>':`<b>${open}<i>/${total}</i></b>`}${sales===null?(shut?"":`<span class="no">No live data</span>`):`<span class="sal">${yen(sales)}</span>`}${b&&!shut?lvBtn(b):""}</section>`}
 function renderLive(){if(!isOwner()){lvWipe();return}if(!lvTm)lvTm=setInterval(()=>{if(lvOn()&&!document.hidden){renderLive();lvGet()}},6e4);
   if(!lvD){$("lvUpd").textContent="Only you can see this";$("lvBody").innerHTML=`<section class="tc"><div class="tnote" style="border:0">${lvSt==="loading"?"Loading…":lvSt==="err"?"Could not load. Trying again in a minute.":"Live tables are not connected yet."}</div></section>`;return}
   const R=GROUPS.T.list.map(lvRow),S=R.filter(o=>o.sales!==null),T=R.filter(o=>o.open&&!o.shut&&!o.brk),sum=(a,f)=>a.reduce((s,o)=>s+f(o),0),old=R.some(o=>!o.shut)&&(!lvD.at||Date.now()-lvD.at>9e5);
@@ -1965,8 +1969,35 @@ function renderLive(){if(!isOwner()){lvWipe();return}if(!lvTm)lvTm=setInterval((
   $("lvBody").innerHTML=(old?`<div class="demo">⚠ These numbers may be old.${lvD.at?` The last update came ${oWhen(lvD.at)}.`:""}</div>`:"")
     +`<div class="lvg">${R.map(o=>lvPanel(SHORT[o.b],o.open?o.open.length:null,o.total,o.sales,"",o.shut?"Closed":o.brk?"BREAK":"",o.b)).join("")}${lvPanel("TOTAL",T.length?sum(T,o=>o.open.length):null,sum(T,o=>o.total),S.length?sum(S,o=>o.sales):null," tot",R.every(o=>o.shut)?"Closed":"")}</div>
     <div class="lvk"><span style="--k:var(--lvq)">Quiet</span><span style="--k:#0A8439">Normal 30%+</span><span style="--k:#FFCC00">Busy 50%+</span><span style="--k:#E0202B">Extremely busy 70%+</span><span class="sh" style="--k:#fff">Closed</span></div>
-    <p class="hint">Sales are QR orders only, until the branch sends its daily report.</p>`}
-$("lvBody").addEventListener("click",e=>{const b=e.target.closest("[data-lvw]");if(b)lvSend(b.dataset.lvw)});
+    <p class="hint">Tap a branch to send it a message. Sales are QR orders only, until the branch sends its daily report.</p>`;lvmDraw()}
+$("lvBody").addEventListener("click",e=>{const b=e.target.closest("[data-lvw]");if(b)return lvSend(b.dataset.lvw);const m=!e.target.closest("button")&&e.target.closest("[data-lvm]");if(m)lvmOpen(m.dataset.lvm)});
+/* 12 messages to one branch's iPad (user, 2026-12-31). Tap a picture, then SEND: a message reaches real staff, so one wrong tap must not send it.
+   mmsg/now={v:1,br:{branch:{key:time}}}; the QR app shows the message and sends back br.{branch}.acks.{key} when staff press OK. The words staff read are in the QR app. */
+const LVM={call:"CALL OWNER",phone:"RESTAURANT PHONE IS NOT RINGING",store:"CLEAN STORE ROOM",japanese:"LEARN JAPANESE",quiet:"DO NOT TALK LOUDLY",entry:"OUTSIDE ENTRY RULE ALWAYS FOLLOW",tandoor:"CLEAN TANDOOR",sink:"CLEAN SINK",hours:"SEND ARUBAITO TOTAL WORKING HOURS TO OWNER",slow:"ORDER IS SLOW",stoves:"CURRYWALA USE 3 STOVES",mobile:"NO MOBILE PHONES"};
+let lvM={},lvMs={},lvMSkew=0,lvmB="",lvmK=""; // times sent, state per button, this phone's clock error, open branch, picture waiting for SEND
+const lvmCan=b=>LVWARN&&isObj(lvD&&Object.hasOwn(lvD.br,b)?lvD.br[b]:null);
+const lvmShown=()=>!!lvmB&&$("sheetBg").classList.contains("open")&&!!$("sheet").querySelector(".mgh");
+function lvmShut(){if(lvmShown())$("sheetBg").classList.remove("open");$("sheet").classList.remove("mg");if($("sheet").querySelector(".mgh"))$("sheet").innerHTML="";lvmB=lvmK=""}
+function lvmWipe(){lvmShut();lvM={};lvMs={};lvMSkew=0}
+function lvmOpen(b){if(!isOwner()||!lvmCan(b))return;lvmB=b;lvmK="";$("sheetBg").classList.add("open");lvmDraw(1);$("sheet").scrollTop=0}
+function lvmSay(b,k){const at=(lvM[b]||{})[k],st=lvMs[b+k];if(st==="busy")return{off:1,t:"Sending…"};if(st==="err")return{t:"Not sent, try again",er:1};if(!at)return{t:""};
+  const age=Date.now()-at,srv=new Date(at-lvMSkew),x=lvD&&lvD.br[b],ack=isObj(x)?noTime(oO(x.acks)[k]):null;return age>36e5?{t:""}:{off:age<6e4,t:ack&&ack>=srv?"✓ Staff OK "+lvHM(ack):"✓ Sent "+lvHM(srv)}}
+function lvmDraw(first){if(!first&&!lvmShown())return;const el=$("sheet"),b=lvmB,n=esc(SHORT[b]);el.classList.add("mg");
+  const head=`<div class="grab"></div><div class="mgh"><h3>${n}</h3><button data-close aria-label="Close">×</button></div>`;
+  if(lvmK){if(first||!el.querySelector(".mgc"))el.innerHTML=head+`<div class="mgc"><img src="msg-${lvmK}.webp" alt="${LVM[lvmK]}"><p>Send this to the ${n} iPad?</p><div class="btns"><button class="btn sec" data-mgx>Cancel</button><button class="btn" data-mgs>SEND</button></div></div>`;return}
+  el.innerHTML=head+`<div class="mgg">${Object.keys(LVM).map(k=>{const q=lvmSay(b,k);return`<button class="mgb" data-mgk="${k}"${q.off?" disabled":""}><img src="msg-${k}.webp" alt="${LVM[k]}">${q.t?`<span${q.er?' class="er"':""}>${q.t}</span>`:""}</button>`}).join("")}</div>`}
+$("sheet").addEventListener("click",e=>{if(!lvmShown()||!isOwner())return;const k=e.target.closest("[data-mgk]");
+  if(k&&!k.disabled){lvmK=k.dataset.mgk;lvmDraw(1);$("sheet").scrollTop=0}else if(e.target.closest("[data-mgx]")){lvmK="";lvmDraw(1)}else if(e.target.closest("[data-mgs]")&&lvmK){const m=lvmK;lvmK="";lvmSend(lvmB,m)}});
+$("sheetBg").addEventListener("click",()=>setTimeout(()=>{if(lvmB&&!$("sheetBg").classList.contains("open"))lvmShut()}));
+async function lvmSend(b,k){if(!isOwner()||!Object.hasOwn(LVM,k)||!lvmCan(b)||lvMs[b+k]==="busy")return;const o=lvRow(b);if(o.shut||o.brk){lvmShut();return toast("Not sent. "+SHORT[b]+(o.brk?" is on break.":" is closed."),4e3)}
+  lvMs[b+k]="busy";lvmDraw();const at=new Date();let ok=false;
+  try{await cdbReady;if(!cdb||!navigator.onLine)throw 0;const br={};for(const x in lvM)br[x]=Object.fromEntries(Object.entries(lvM[x]).filter(([,t])=>at-t<864e5).map(([q,t])=>[q,t.toISOString()]));(br[b]??={})[k]=at.toISOString();(lvM[b]??={})[k]=at;
+    await Promise.race([cdb.doc("mmsg/now").set({v:1,br}),new Promise((_,no)=>setTimeout(no,1e4))]);ok=true}catch{}
+  if(!isOwner())return;lvMs[b+k]=ok?"":"err";if(ok){lvAt=0;lvGet();setTimeout(()=>{if(lvOn())renderLive()},60500)}else if(lvM[b])delete lvM[b][k];
+  if(!lvmShown()||lvmB!==b)toast((ok?"Sent to ":"Not sent to ")+SHORT[b],3e3);lvmDraw()}
+async function lvmGet(){try{const w=(await GB.readPrivate("mmsg"))[0]||{},sv=noTime(w.savedAt),B=oO(w.br);if(!isOwner())return;let last=0;
+  for(const b in B)if(Object.hasOwn(BRANCHES,b))for(const [k,v] of Object.entries(oO(B[b]))){const t=noTime(v);if(!t||!Object.hasOwn(LVM,k))continue;last=Math.max(last,+t);if(!((lvM[b]||{})[k]>t))(lvM[b]??={})[k]=t}
+  if(sv&&last)lvMSkew=last-sv}catch{}}
 document.addEventListener("visibilitychange",()=>{if(lvOn()&&!document.hidden){renderLive();lvGet()}});
 
 /* ================= navigation ================= */
