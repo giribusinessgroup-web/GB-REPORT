@@ -1,0 +1,30 @@
+{
+  "name": "Occupancy",
+  "short_name": "Occupancy",
+  "description": "Live tables and sales of every branch",
+  "start_url": "./occupancy.html",
+  "scope": "./occupancy",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F4EF",
+  "theme_color": "#F7F4EF",
+  "icons": [
+    {
+      "src": "icons/occupancy-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/occupancy-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/occupancy-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./occupancy"
+}

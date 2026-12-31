@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O6nrlv1hKoAGJuQQ+QnfJaeCy1pzO4uf22SaM3pNhfA=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-Qg/oGhOQBw6yUzkCoWlgpY7zKQA3RvQplF8ItZdNqys=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" id="mf" href="manifest.webmanifest">
+<script>try{if(!document.documentElement.dataset.only&&localStorage.getItem("gb_own_phone")==="1")document.getElementById("mf").href="manifest-owner.webmanifest"}catch(e){}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
@@ -278,6 +279,8 @@ table.t th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spa
 .toast{position:absolute;left:50%;top:calc(var(--top) + 10px);transform:translate(-50%,-10px);background:rgba(22,19,15,.92);color:#fff;padding:9px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;z-index:95;white-space:normal;width:max-content;max-width:calc(100% - 32px);text-align:center;line-height:1.35}
 .ptr{position:absolute;left:50%;top:calc(var(--top) + 54px);width:38px;height:38px;margin-left:-19px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2);display:grid;place-items:center;z-index:75;opacity:0;pointer-events:none;transform:translateY(-46px)}.ptr i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--brand)}.ptr.back{transition:transform .2s,opacity .2s}.ptr.go i{animation:ptr .7s linear infinite}@keyframes ptr{to{transform:rotate(1turn)}}
 html.own,html.own body,html.own .view{overscroll-behavior-y:contain}
+/* occupancy.html: only the Current occupancy page (user, 2026-12-31) */
+#occAll{display:none}html[data-only] #tabs{display:none}html[data-only] .view{padding-bottom:calc(28px + env(safe-area-inset-bottom))}html[data-only].own #occAll{display:block;flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .kbar{position:absolute;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(250,249,247,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 .kbar.on{display:flex}
@@ -464,7 +467,7 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
   </div>
 
   <!-- APP BAR -->
-  <div class="appbar" id="appbar"><img src="logo.png" alt=""><div class="tt"><b id="abTitle">Today</b><span id="abSub">—</span></div><span id="abBadge"></span><button class="dbox own hidden" id="ownDate"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="dt"><small id="ownCap">Viewing</small><b id="ownTxt"></b></span></button><button class="dbox need" id="dateBox"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="dt"><small id="dateCap">Choose report date</small><b id="dateTxt"></b></span></button></div>
+  <div class="appbar" id="appbar"><img src="logo.png" alt=""><div class="tt"><b id="abTitle">Today</b><span id="abSub">—</span></div><span id="abBadge"></span><button id="occAll">GB Report ›</button><button class="dbox own hidden" id="ownDate"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="dt"><small id="ownCap">Viewing</small><b id="ownTxt"></b></span></button><button class="dbox need" id="dateBox"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="dt"><small id="dateCap">Choose report date</small><b id="dateTxt"></b></span></button></div>
 
   <!-- TODAY -->
   <div class="view" id="vToday">
@@ -678,6 +681,8 @@ for(const g of Object.values(GROUPS)){g.full=g.list;Object.defineProperty(g,"lis
 const brOpen=x=>{const t=String(x&&x.br||"").trim().toLowerCase();return !Object.keys(CLOSED).some(b=>shutNow(b)&&[b,SHORT[b],BRANCHES[b].name].some(n=>n.toLowerCase()===t))}; // false for advice about a closed branch
 const CHIP={surya:"ZENIBAKO",teine:"TEINE",ishikari:"ISHIKARI",kushiro:"KUSHIRO",batachi:"BATACHI",iwamizawa:"IWAMI",otaru:"OTARU",shinhassamu:"HASSAMU"};
 const SHORT={otaru:"Otaru",teine:"Teine",ishikari:"Ishikari",kushiro:"Kushiro",batachi:"BATACHI",shinhassamu:"Shin-Hassamu",iwamizawa:"DIYO Iwamizawa",surya:"SURYA"};
+/* occupancy.html is a copy of this page made by scripts/occupancy.mjs with data-only="occ": the owner's Current occupancy page alone, opened from its own home screen icon (user, 2026-12-31). Same sign-in. */
+const OCC=document.documentElement.dataset.only==="occ",HOME="./";
 const isOwner=()=>!!(session&&session.role==="owner");
 const CASHLESS=[["paypay","PayPay"],["credit","Credit card"],["qr","QR code"],["emoney","E-money"]];
 const DELIVERY=[["demaecan","Demaecan"],["uber","Uber Eats"],["rocket","Rocket Now"]];
@@ -864,6 +869,7 @@ async function login(id,pw){
   id=String(id).trim().toLowerCase();
   if(!window.GB||!GB.configured)throw new Error("The app is not connected to the online database yet.");
   if(!ACCOUNTS[id])throw new Error("Login ID or password is incorrect");
+  if(OCC&&id!=="owner")throw new Error("This page is for the owner only.");
   try{sessionStorage.setItem("gb_s",id)}catch{}
   try{await GB.signIn(id,pw)}catch(e){const c=e&&e.code||"";throw new Error(/network/.test(c)?"No internet connection. Try again.":/too-many/.test(c)?"Too many tries. Wait a few minutes.":"Login ID or password is incorrect")}
   return true; // onAuth below opens the app
@@ -2024,11 +2030,11 @@ document.addEventListener("visibilitychange",()=>{if(lvOn()&&!document.hidden){r
 
 /* ================= navigation ================= */
 const TITLES={Today:"Daily report",History:"History",Stats:"Analytics",Reports:"Reports",Account:"Account"};
-function tab(name){if((name==="Trend"||name==="Live")&&!isOwner())return;
+function tab(name){if(OCC){if(!isOwner())return;name="Live"}if((name==="Trend"||name==="Live")&&!isOwner())return;
   ["Today","History","Stats","Live","Trend","Reports","Account"].forEach(n=>$("v"+n).classList.toggle("hidden",n!==name));
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   
-  if(isOwner())try{sessionStorage.setItem("gb_tab",name)}catch{} // a reload opens the same page again
+  if(isOwner()&&!OCC)try{sessionStorage.setItem("gb_tab",name)}catch{} // a reload opens the same page again
   if(name==="History")renderHistory();if(name==="Reports")renderReports();if(name==="Stats")renderStats();if(name==="Trend")renderTrend();if(name==="Live"){renderLive();lvGet()}if(name==="Account")renderAccount();
   $("v"+name).scrollTop=0;$("dateBox").classList.toggle("hidden",name!=="Today"||!session||isOwner());$("ownDate").classList.toggle("hidden",name!=="Stats"||!isOwner());
 }
@@ -2211,7 +2217,7 @@ function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
   const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelector('.tabs [data-tab="Reports"]').classList.toggle("hidden",!own);document.querySelectorAll('.tabs [data-tab="Trend"],.tabs [data-tab="Live"]').forEach(b=>b.classList.toggle("hidden",!own));
   $("vAccount").querySelector(".sub").textContent=own?"Owner":"Branch manager";
-  if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();document.documentElement.classList.add("own");let last="";try{last=sessionStorage.getItem("gb_tab")}catch{}tab(["Live","Trend","Reports","Account"].includes(last)?last:"Stats");liveNote();return}
+  if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();document.documentElement.classList.add("own");if(!OCC)try{localStorage.setItem("gb_own_phone","1");$("mf").href="manifest-owner.webmanifest"}catch{}let last="";try{last=sessionStorage.getItem("gb_tab")}catch{}tab(["Live","Trend","Reports","Account"].includes(last)?last:"Stats");liveNote();return}
   const B=BRANCHES[session.branch];$("abTitle").textContent=B.name;$("abSub").textContent="Branch manager · "+session.id;
   noteLogin();tab("Today");openDate(bizDay());showDayNote(()=>showWarn(()=>{if(!cur.submittedAt)askDate()}));cloudPull().then(()=>{$("warnBg").classList.contains("open")&&etNote()}).then(cloudSyncAll).then(pushLogins);pushLoginDoc();
 }
@@ -2225,9 +2231,11 @@ function toast(m,ms){const t=$("toast");t.textContent=m;t.classList.add("show");
 /* ================= start ================= */
 try{if(localStorage.getItem("gbm_live_v1")!=="1"){Object.keys(localStorage).filter(k=>k.startsWith("gbm_reports_v1_")||k===SKEY).forEach(k=>localStorage.removeItem(k));localStorage.setItem("gbm_live_v1","1")}}catch{}
 buildStatic();$("appbar").classList.add("hidden");
+if(OCC){$("occAll").onclick=()=>location.assign(HOME);const l=$("login");l.querySelector("h1").textContent="Current occupancy";l.querySelector(".s").textContent="Owner sign-in. You stay signed in on this phone.";l.querySelector(".demo-acc").classList.add("hidden");l.querySelector(".foot").textContent="Giri Business Group";$("lid").value="owner"}
 // sign-in state comes from Firebase: stays signed in on this phone until Sign out
 (async()=>{await cdbReady;if(!window.GB||!GB.configured){$("lerr").textContent="Setup not finished: the app is not connected to the online database yet.";return}
   GB.onAuth(u=>{
+    if(OCC&&u&&u.id!=="owner"){location.replace(HOME);return} // a manager goes to the normal app; nothing of this page is shown
     // managers sign in every time the app is opened again (sign-in lasts only while the app stays open)
     if(u&&u.id&&u.id!=="owner"){let ok=false;try{ok=sessionStorage.getItem("gb_s")===u.id}catch{}if(!ok){GB.signOut().catch(()=>{});if(session)logout();return}}
     if(u&&u.id&&ACCOUNTS[u.id]){if(!session||session.id!==u.id)startSession(u.id)}else if(session){logout()}})})();
