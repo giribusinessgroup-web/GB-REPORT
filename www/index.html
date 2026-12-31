@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-iv2fS761CBahlNIdnsJiuBf33sY/RFaGQ/lbAVQwNvQ=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-CcBd8cOsjURIqgrqS8UlIxUhUTpy5VkG0zeQ0GSv/2E=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -2199,17 +2199,18 @@ function etNote(){const el=$("warnEt"),r=reports()[addDays(bizDay(),-1)],m=r&&r.
 const dayNoteImg=d=>addDays(d,2).slice(0,7)!==d.slice(0,7)?"notice-month-end.webp":"";
 // Extra picture for one branch, right after the month-end picture on the same days: Shin-Hassamu gas bill, paid by the company bank (user, 2026-12-31)
 const BR_NOTE=[{b:"shinhassamu",img:"notice-gas-shinhassamu.webp",alt:"DIYO SHIN-HASSAMU: ग्यासको पैसा कम्पनीको खाताबाट काटिन्छ। त्यो रकम अनलाइन एपको रिपोर्टमा AMOUNT लेख्ने ठाउँमा लेख्नुहोस्।"}];
-function dayNotes(){if(msgOff())return[];const d=bizDay(),m=dayNoteImg(d);return m?[{img:m},...BR_NOTE.filter(x=>session&&x.b===session.branch)]:[]}
+function dayNotes(){const d=bizDay(),m=dayNoteImg(d);return m?[{img:m},...BR_NOTE.filter(x=>!msgOff()&&session&&x.b===session.branch)]:[]}
 function showDayNote(next){const L=dayNotes(),bg=$("dayBg"),im=$("dayImg"),alt0=im.dataset.alt||(im.dataset.alt=im.alt);
   const step=()=>{const n=L.shift();if(!n){bg.classList.remove("open");return next()}im.alt=n.alt||alt0;im.src=n.img;bg.querySelector(".warn").scrollTop=0;bg.classList.add("open")};$("dayOk").onclick=step;step()}
-// From 1 January 2027 the opening messages are gone: entry-time note, red wrong-data notice and month-end pictures. The money question and the choice of date stay (user, 2026-12-31).
+// From 1 January 2027 the opening messages are gone: entry-time note, red wrong-data notice and the gas picture. The month-end bill picture, the money question and the choice of date stay (user, 2026-12-31).
 const MSG_OFF="2027-01-01",msgOff=()=>bizDay()>=MSG_OFF;
 // The money question is not asked on this one day; it comes back by itself the next day (user, 2026-12-31: "dont ask question tomorrow ask day after tomorrow").
 const NO_ASK="2027-01-01",notAsked=r=>{const t=Date.parse(r.submittedAt||"")-Date.parse(NO_ASK+"T05:00:00+09:00");return t>=0&&t<864e5};
 // Message about the new Report page: only on that business day, until the manager has opened the report once. The cards inside are the branch's own December numbers; on a new phone they appear when the reports have arrived.
-const NR_DAY="2027-01-01",NR_MONTH="2026-12",nrKey=()=>"gb_nr_"+session.branch;
+const NR_DAY="2027-01-01",NR_MONTH="2026-12",NR_ALSO={shinhassamu:"2027-01-02",iwamizawa:"2027-01-02"}, /* closed on 1 January: also on their first day back (user, 2026-12-31) */
+  nrKey=()=>"gb_nr_"+session.branch;
 function nrDraw(){mgR="last";mgD="";renderMonth();const c=[...$("mpBody").children].slice(0,3),ok=c.length===3&&mpSum([session.branch],NR_MONTH).n>0;$("nrShot").classList.toggle("hidden",!ok);$("nrShot").innerHTML=ok?`<div class="mpg">${c.map(x=>x.outerHTML).join("")}</div>`:""}
-function showNewReport(next){let seen="";try{seen=localStorage.getItem(nrKey())}catch{}if(!session||bizDay()!==NR_DAY||seen)return next();const bg=$("nrBg");nrDraw();
+function showNewReport(next){let seen="";try{seen=localStorage.getItem(nrKey())}catch{}if(!session||bizDay()!==NR_DAY&&bizDay()!==NR_ALSO[session.branch]||seen)return next();const bg=$("nrBg");nrDraw();
   $("nrOk").onclick=()=>{try{localStorage.setItem(nrKey(),"1")}catch{}bg.classList.remove("open");tab("Month");mgR="last";renderMonth()};$("nrLater").onclick=()=>{bg.classList.remove("open");next()};bg.classList.add("open");bg.querySelector(".warn").scrollTop=0}
 // Red "always write the report correctly" warning before all other popups: only that branch, only on that business day, one time per phone (user, 2026-12-31: "just tomorrow 1 time")
 const BR_WARN={batachi:"2027-01-01"};
