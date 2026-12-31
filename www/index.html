@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-rsV2HVYt6FBUbRjzpeTxWnu2cbm2COn/6ixEXknFBi0=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-RBl9Q3Ad4MHUmXqSYNbRdA5o+ZGwYxqy5vs6baO1UI0=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -2179,9 +2179,9 @@ const BR_NOTE=[{b:"shinhassamu",img:"notice-gas-shinhassamu.webp",alt:"DIYO SHIN
 function dayNotes(){const d=bizDay(),m=dayNoteImg(d);return m?[{img:m},...BR_NOTE.filter(x=>session&&x.b===session.branch)]:[]}
 function showDayNote(next){const L=dayNotes(),bg=$("dayBg"),im=$("dayImg"),alt0=im.dataset.alt||(im.dataset.alt=im.alt);
   const step=()=>{const n=L.shift();if(!n){bg.classList.remove("open");return next()}im.alt=n.alt||alt0;im.src=n.img;bg.querySelector(".warn").scrollTop=0;bg.classList.add("open")};$("dayOk").onclick=step;step()}
-// Red "always write the report correctly" warning: every sign-in, only for the branches in BR_WARN, before all other popups (user, 2026-12-31)
-const BR_WARN=["batachi"];
-function showBrWarn(next){const bg=$("brwBg");if(!session||!BR_WARN.includes(session.branch))return next();$("brwOk").onclick=()=>{bg.classList.remove("open");next()};bg.classList.add("open");bg.querySelector(".warn").scrollTop=0}
+// Red "always write the report correctly" warning before all other popups: only that branch, only on that business day, one time per phone (user, 2026-12-31: "just tomorrow 1 time")
+const BR_WARN={batachi:"2027-01-01"};
+function showBrWarn(next){const bg=$("brwBg");const d=session&&BR_WARN[session.branch],k=d&&`gb_brw_${session.branch}_${d}`;let seen="";try{seen=k&&localStorage.getItem(k)}catch{}if(!d||bizDay()!==d||seen)return next();$("brwOk").onclick=()=>{try{localStorage.setItem(k,"1")}catch{}bg.classList.remove("open");next()};bg.classList.add("open");bg.querySelector(".warn").scrollTop=0}
 function showWarn(next){const bg=$("warnBg"),dp=!!(BRANCHES[session&&session.branch]||{}).dep;$("warnErr").classList.toggle("hidden",(window.__noticeDay||bizDay())<"2026-12-05"); // submit-check notice from 5 Dec (user, 2026-12-04)
   etNote();$("warnDep").classList.add("hidden");$("newP").classList.add("hidden"); // both notices removed (user, 2026-12-04); the boxes stay
   $("cntNameBox").classList.add("hidden");$("cntStop").classList.add("hidden");{const w=dp?"रेजी र ब्यागको":"रेजीको";$("cntQ").textContent=`आज ${w} पैसा गनियो?`;$("cntWhat").textContent=w;$("cntAgr").textContent=`${w} पैसा गनेको छु। नगनेको खण्डमा कमी भएको पैसा तिर्न तयार छु।`} // AEON asks REJI + bag; no counter name, manager accepts to pay any shortage (user, 2026-12-08)
