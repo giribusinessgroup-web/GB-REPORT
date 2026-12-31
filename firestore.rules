@@ -114,10 +114,10 @@ service cloud.firestore {
             && request.resource.data.br.keys().hasOnly(['otaru','teine','ishikari','kushiro','batachi','shinhassamu','iwamizawa','surya']);
       allow delete: if isOwner();
     }
-    // 12 picture messages from the owner to one branch's iPad (user, 2026-12-31): only the time of the last tap per branch and message.
-    // The QR app reads it and shows the message on that iPad.
+    // picture messages from the owner to one branch's iPad (user, 2026-12-31): only the time of the last tap per branch and message.
+    // The QR app reads it and shows the message on that iPad. New messages can be added without changing these rules.
     function goodMsgs(br, b) {
-      return !(b in br) || (br[b] is map && br[b].keys().hasOnly(['call','phone','store','japanese','quiet','entry','tandoor','sink','hours','slow','stoves','mobile']));
+      return !(b in br) || (br[b] is map && br[b].size() <= 60);
     }
     match /mmsg/{id} {
       allow read: if isOwner() || (signedIn() && ours() && loginId() == 'qrfeed' && id == 'now');
