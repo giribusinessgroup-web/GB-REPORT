@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-x/cGBA3dWr0TsAqoEspY2JtsKNuIJP0nxRyRjQIyEA4=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yTfIkEqFPMEEyOGkO55aa1Vsl0wA3Xdund6ujC0fd+A=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -1983,7 +1983,9 @@ function lvmShut(){if(lvmShown())$("sheetBg").classList.remove("open");$("sheet"
 function lvmWipe(){lvmShut();lvM={};lvMs={};lvMSkew=0}
 function lvmOpen(b){if(!isOwner()||!lvmCan(b))return;lvmB=b;lvmK="";$("sheetBg").classList.add("open");lvmDraw(1);$("sheet").scrollTop=0}
 function lvmSay(b,k){const at=(lvM[b]||{})[k],st=lvMs[b+k];if(st==="busy")return{off:1,t:"Sending…"};if(st==="err")return{t:"Not sent, try again",er:1};if(!at)return{t:""};
-  const age=Date.now()-at,srv=new Date(at-lvMSkew),x=lvD&&lvD.br[b],ack=isObj(x)?noTime(oO(x.acks)[k]):null,sh=isObj(x)?noTime(oO(x.shown)[k]):null;return age>36e5?{t:""}:{off:age<6e4,t:ack&&ack>=srv?"✓ Staff OK "+lvHM(ack):sh&&sh>=srv?"✓ Shown on iPad "+lvHM(sh):"✓ Sent "+lvHM(srv)}}
+  const age=Date.now()-at,srv=new Date(at-lvMSkew),x=lvD&&lvD.br[b],ack=isObj(x)?noTime(oO(x.acks)[k]):null,sh=isObj(x)?noTime(oO(x.shown)[k]):null,ok=ack&&ack>=srv,on=sh&&sh>=srv;
+  if(age<=36e5&&!ok&&!on&&isObj(x)&&(x.pad||x.shown)&&lvD.at&&lvD.at-srv>=96e4)return{t:"✕ Not shown on iPad",er:1}; // iPad off for 15 minutes: the QR app drops the message. Said only when the live numbers are newer than that
+  return age>36e5?{t:""}:{off:age<6e4,t:ok?"✓ Staff OK "+lvHM(ack):on?"✓ Shown on iPad "+lvHM(sh):"✓ Sent "+lvHM(srv)}}
 function lvmDraw(first){if(!first&&!lvmShown())return;const el=$("sheet"),b=lvmB,n=esc(SHORT[b]);el.classList.add("mg");
   const head=`<div class="grab"></div><div class="mgh"><h3>${n}</h3><button data-close aria-label="Close">×</button></div>`;
   if(lvmK){if(first||!el.querySelector(".mgc"))el.innerHTML=head+`<div class="mgc"><img src="msg-${lvmK}.webp" alt="${LVM[lvmK]}" ${lvmSize(lvmK)}><p>Send this to the ${n} iPad?</p><div class="btns"><button class="btn sec" data-mgx>Cancel</button><button class="btn" data-mgs>SEND</button></div></div>`;return}
