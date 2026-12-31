@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-RBl9Q3Ad4MHUmXqSYNbRdA5o+ZGwYxqy5vs6baO1UI0=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-xZWKg/sMFG+/KPCmwXLxYFCjwh7H8Ehk5D6fBbUtFEQ=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -629,9 +629,9 @@ details.exbox>summary.exbh{min-height:40px}details.exbox .chev{width:24px;height
     <div id="lvBody"></div>
   </div>
 
-  <!-- MONTHLY REPORT BY BRANCH (owner only) -->
+  <!-- MONTHLY REPORT: owner = company and every branch, manager = own branch only -->
   <div class="view hidden" id="vMonth">
-    <div class="h1">Monthly report</div><div class="sub">Only you can see this</div>
+    <div class="h1">Monthly report</div><div class="sub" id="mpSub">Only you can see this</div>
     <div class="datebar"><label class="d"><span class="ml">Month</span><select id="mpMonth" aria-label="Month"></select></label><button class="mpdf" id="mpPdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg><span>Whole report PDF</span></button></div>
     <div class="mpn" id="mpNav"></div><div class="mpg" id="mpBody"></div>
   </div>
@@ -896,7 +896,7 @@ async function login(id,pw){
   try{await GB.signIn(id,pw)}catch(e){const c=e&&e.code||"";throw new Error(/network/.test(c)?"No internet connection. Try again.":/too-many/.test(c)?"Too many tries. Wait a few minutes.":"Login ID or password is incorrect")}
   return true; // onAuth below opens the app
 }
-function logout(){for(const k in DRAFT)delete DRAFT[k];trWipe();tgtShown=false;const was=session;session=null;if(was&&window.GB&&GB.configured)GB.signOut().catch(()=>{});if(ownUnsub){ownUnsub();ownUnsub=null}OWN=null;ownState="idle";session=null;statDay=null;grp="T";grpB="";try{localStorage.removeItem(SKEY);sessionStorage.removeItem("gb_s");sessionStorage.removeItem("gb_tab");sessionStorage.removeItem("gb_lvm")}catch{};document.documentElement.classList.remove("own");$("lpw").value="";$("login").classList.remove("hidden");$("tabs").classList.add("hidden");$("appbar").classList.add("hidden");$("lpw").value=""}
+function logout(){mpB="all";mpM="";mpOpen.clear();["mpBody","mpNav"].forEach(i=>$(i).innerHTML="");for(const k in DRAFT)delete DRAFT[k];trWipe();tgtShown=false;const was=session;session=null;if(was&&window.GB&&GB.configured)GB.signOut().catch(()=>{});if(ownUnsub){ownUnsub();ownUnsub=null}OWN=null;ownState="idle";session=null;statDay=null;grp="T";grpB="";try{localStorage.removeItem(SKEY);sessionStorage.removeItem("gb_s");sessionStorage.removeItem("gb_tab");sessionStorage.removeItem("gb_lvm")}catch{};document.documentElement.classList.remove("own");$("lpw").value="";$("login").classList.remove("hidden");$("tabs").classList.add("hidden");$("appbar").classList.add("hidden");$("lpw").value=""}
 $("lgo").onclick=async()=>{const b=$("lgo");$("lerr").textContent="";b.disabled=true;b.textContent="Signing in…";try{await login($("lid").value,$("lpw").value)}catch(e){$("lerr").textContent=e.message}finally{b.disabled=false;b.textContent="Sign in"}};
 $("lpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
 $("lshow").onclick=()=>{const p=$("lpw");p.type=p.type==="password"?"text":"password";$("lshow").textContent=p.type==="password"?"Show":"Hide"};
@@ -2047,12 +2047,14 @@ function mpSum(list,m){const o={n:0,lunch:0,dinner:0,eat:0,take:0,din:0,dout:0,f
 const mpShares=(L,S,by="exact")=>{const s=L.reduce((x,b)=>x+S[b][by],0);if(!s)return Object.fromEntries(L.map(b=>[b,0]));const e=L.map(b=>S[b][by]/s*1000),f=e.map(Math.floor),k=1000-f.reduce((x,y)=>x+y,0);e.map((v,i)=>[v-f[i],i]).sort((x,y)=>y[0]-x[0]).slice(0,k).forEach(([,i])=>f[i]++);return Object.fromEntries(L.map((b,i)=>[b,f[i]/10]))}; // branch / company, in %; by = exact (default) or total sales with full delivery
 function mpGr(G){const srt=L=>L.sort((x,y)=>y[1]-x[1]),L=srt(Object.keys(G).filter(c=>c!=="Other").map(c=>[c,G[c].a,srt([...G[c].i])])),rest=L.splice(6),I=rest.map(([c,a])=>[c,a]).concat(G.Other?srt([...G.Other.i]):[]);if(I.length)L.push(["Other",I.reduce((s,x)=>s+x[1],0),I]);return L} // the six biggest groups, the rest under Other
 const mpList=(G,k)=>mpGr(G).map(([c,a,i])=>`<details class="mpd" data-mpd="${k+c}"${mpOpen.has(k+c)?" open":""}><summary><span>${esc(c)}</span><b>${yen(a)}</b></summary>${i.map(([n,x])=>`<div><span>${esc(n)}</span>${yen(x)}</div>`).join("")}</details>`).join("")||'<p class="mpo">Nothing entered.</p>';
-function renderMonth(){if(!isOwner()||OCC)return;const T=GROUPS.T.full,td=bizDay(),now=td.slice(0,7),ms=[...new Set(T.flatMap(b=>Object.values(reportsFor(b)).filter(r=>!r.hist).map(r=>r.date.slice(0,7))))].filter(m=>m<=now).sort().reverse();
+// Managers get the same page for their own branch only (user, 2026-12-31): no company total, no branch list, no Contribution, no whole-report PDF.
+function renderMonth(){if(!session||OCC)return;const own=isOwner(),T=own?GROUPS.T.full:[session.branch],td=bizDay(),now=td.slice(0,7),ms=[...new Set(T.flatMap(b=>Object.values(reportsFor(b)).filter(r=>!r.hist).map(r=>r.date.slice(0,7))))].filter(m=>m<=now).sort().reverse();
   if(!ms.includes(mpM))mpM="";const m=mpM||ms[0]||now;mpShown=m;$("mpMonth").innerHTML=(ms.length?ms:[now]).map(x=>`<option value="${x}"${x===m?" selected":""}>${dObj(x+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</option>`).join("");
-  const S=Object.fromEntries(T.map(b=>[b,mpSum([b],m)])),nav=T.filter(b=>!shutNow(b)||(S[b].n&&!Object.hasOwn(CLOSED,b)));if(mpB!=="all"&&!nav.includes(mpB))mpB="all";
+  const S=Object.fromEntries(T.map(b=>[b,mpSum([b],m)])),nav=T.filter(b=>!shutNow(b)||(S[b].n&&!Object.hasOwn(CLOSED,b)));if(!own)mpB=session.branch;else if(mpB!=="all"&&!nav.includes(mpB))mpB="all";
+  $("mpSub").textContent=own?"Only you can see this":BRANCHES[session.branch].name+" only";$("mpNav").classList.toggle("hidden",!own);
   const all=mpB==="all",o=all?mpSum(T,m):S[mpB],end=m===now?td:monthEnd(m),days=[];for(let d=m+"-01";d<=end;d=addDays(d,1))days.push(d);
   const G="--q:var(--mg)",A="--q:var(--mo)",B="--q:var(--mb)",R="--q:var(--mr)",V="--q:var(--mv)";
-  $("mpNav").innerHTML=["all",...nav].map(b=>`<button data-mpb="${b}" class="${b===mpB?"on":""}" aria-pressed="${b===mpB}">${b==="all"?"Company total":esc(SHORT[b])}</button>`).join("");
+  $("mpNav").innerHTML=!own?"":["all",...nav].map(b=>`<button data-mpb="${b}" class="${b===mpB?"on":""}" aria-pressed="${b===mpB}">${b==="all"?"Company total":esc(SHORT[b])}</button>`).join("");
   const card=(k,t,s,b,c="")=>`<section class="mpc ${c}" style="--k:var(--${k})"><h3>${t}${s?`<small>${s}</small>`:""}</h3><div class="mpb">${b}</div></section>`,sum=v=>`<div class="mps">Total<b>${yen(v)}</b></div>`,
     strip=(v,q)=>{const p=mpPcs(v);return `<div class="mpz">${v.map((x,i)=>x>0?`<i class="${q[i]===A?"g":""}" style="${q[i]};flex:${x} 0 0">${p[i]>=5?p[i]+"%":""}</i>`:"").join("")}</div>`},row=(n,v,q,p)=>`<div class="mpr" style="${q}"><span>${n}</span><b>${yen(v)}</b><em>${p}</em></div>`;
   const ty=[o.eat,o.take,o.delv],tq=[G,A,B],tp=mpPcs(ty),pay=[o.cash,o.cl.credit||0,o.cl.paypay||0,(o.cl.qr||0)+(o.cl.emoney||0)],pp=mpPcs(pay),pq=[G,B,A,V],mt=Math.max(o.lunch,o.dinner,o.dout,1),pl=[["uber",G],["demaecan",B],["rocket",R]].map(([k,q])=>[DELIVERY.find(x=>x[0]===k)[1],o.del[k]||0,q]),pm=Math.max(...pl.map(x=>x[1]),1);
@@ -2063,12 +2065,12 @@ function renderMonth(){if(!isOwner()||OCC)return;const T=GROUPS.T.full,td=bizDay
     const lg={cost:"",type:[["Eat-in",G],["Takeout",A],["Delivery",B]],time:[["Lunch",B],["Dinner",R]]}[mpV];
     return card("navy","Branches side by side","",`<div class="mpw">${[["cost","Costs"],["type","Order type"],["time","Lunch, dinner"]].map(([k,l])=>`<button data-mpv="${k}" class="${mpV===k?"on":""}" aria-pressed="${mpV===k}">${l}</button>`).join("")}</div>${lg?`<div class="mpq">${lg.map(([n,q])=>`<span style="${q}">${n}</span>`).join("")}</div>`:""}${L.map(b=>{const x=S[b],go=nav.includes(b),t=`<div class="t"><span>${esc(SHORT[b])}${shut(b,end)?` <small>closed from ${fmtD(CLOSED[b].from)}</small>`:""}</span><span>${yen(x.total)}</span></div>`+(mpV==="cost"?`<div class="cc"><div>Food <b>${mpPc(x.food,x.exact)}</b><u style="${R};width:${w(x.food,x)}%"></u></div><div>Non-food <b>${mpPc(x.other,x.exact)}</b><u style="${V};width:${w(x.other,x)}%"></u></div></div>`:mpV==="type"?strip([x.eat,x.take,x.delv],tq):strip([x.lunch,x.dinner],[B,R]));return go?`<button class="mpk" data-mpb="${b}">${t}</button>`:`<div class="mpk">${t}</div>`}).join("")}`)};
   const SH=mpShares(T,S),shares=()=>{const H=mpC==="exact"?SH:mpShares(T,S,"total"),L=T.filter(b=>S[b].n).sort((x,y)=>S[y][mpC]-S[x][mpC]),mx=Math.max(.1,...L.map(b=>H[b]));return card(mpC==="exact"?"mg":"mb","Contribution by branch","",`<div class="mpw two">${[["total","Total sales"],["exact","Exact sales"]].map(([k,l])=>`<button data-mpc="${k}" class="${mpC===k?"on":""}" aria-pressed="${mpC===k}">${l}</button>`).join("")}</div>`+L.map(b=>`<div class="mpk"><div class="t"><span>${esc(SHORT[b])}${shut(b,end)?` <small>closed from ${fmtD(CLOSED[b].from)}</small>`:""}</span><span><small>${yen(Math.round(S[b][mpC]))}</small> &nbsp;${H[b].toFixed(1)}%</span></div><div class="cs"><u style="${mpC==="exact"?G:B};width:${H[b]/mx*100}%"></u></div></div>`).join("")+`<div class="mps">Total<b>${yen(Math.round(o[mpC]))}</b></div><p class="mpo">${mpC==="total"?"Total sales include full delivery.":"Exact sales = delivery less 35%."}</p>`)}; // one view at a time, like the target card
-  const bar=(n,v,q)=>`<div class="mpl"><span>${n}</span><u style="${q};width:${Math.max(0,v)/mt*100}%"></u><span>${yen(v)}</span></div>`,want=(all?T:[mpB]).reduce((s,b)=>s+openDays(b,days),0),outB=GROUPS.A.full.filter(b=>S[b].dout).map(b=>SHORT[b]).join(" and ");
+  const bar=(n,v,q)=>`<div class="mpl"><span>${n}</span><u style="${q};width:${Math.max(0,v)/mt*100}%"></u><span>${yen(v)}</span></div>`,want=(all?T:[mpB]).reduce((s,b)=>s+openDays(b,days),0),outB=GROUPS.A.full.filter(b=>S[b]&&S[b].dout).map(b=>SHORT[b]).join(" and ");
   const head=`<div class="mpt"><h2>${all?"Company total":esc(BRANCHES[mpB].name)}</h2><small>1–${fmtD(end)} · ${o.n} of ${want} daily reports received</small><span>Total sales</span><b>${yen(o.total)}</b><p><span>Exact sales (delivery less 35%)</span><b>${yen(Math.round(o.exact))}</b></p></div>`;
-  $("mpPdf").classList.toggle("hidden",!T.some(b=>S[b].n));
-  $("mpBody").innerHTML=!o.n?head+`<p class="mpo">${ownState==="live"?"No reports in this month yet.":"Loading the reports…"}</p>`:head
+  $("mpPdf").classList.toggle("hidden",!own||!T.some(b=>S[b].n));
+  $("mpBody").innerHTML=!o.n?head+`<p class="mpo">${!own||ownState==="live"?"No reports in this month yet.":"Loading the reports…"}</p>`:head
     +card("mr","Food cost","",`<b>${yen(o.food)}</b><i>${mpPc(o.food,o.exact)}</i><small>of exact sales</small>`,"mph mpx")+card("mv","Non-food cost","",`<b>${yen(o.other)}</b><i>${mpPc(o.other,o.exact)}</i><small>of exact sales</small>`,"mph mpx n")
-    +card("mg","Exact sales","",`<b>${yen(Math.round(o.exact))}</b><small>delivery less 35%</small>`,"mph mpx e")+card("mb","Contribution","",`<b>${(all?100:SH[mpB]).toFixed(1)}%</b><small>of company exact sales</small>`,"mph mpx p")
+    +card("mg","Exact sales","",`<b>${yen(Math.round(o.exact))}</b><small>delivery less 35%</small>`,own?"mph mpx e":"mpx e")+(!own?"":card("mb","Contribution","",`<b>${(all?100:SH[mpB]).toFixed(1)}%</b><small>of company exact sales</small>`,"mph mpx p"))
     +(all?shares()+compare():"")
     +card("mg","Eat-in, takeout, delivery","",donut()+["Eat-in","Takeout","Delivery"].map((n,i)=>row(n,ty[i],tq[i],tp[i]+"%")).join("")+(o.off?row("Entries that do not match",-o.off,"--q:#9BA5B8",""):"")+sum(o.total))
     +card("navy","Lunch and dinner","",bar("Lunch",o.lunch,B)+bar("Dinner",o.dinner,R)+(o.dout?bar("Delivery",o.dout,G):"")+sum(o.total)+(all?(o.dout?`<p class="mpo">Delivery here is from ${outB}, recorded separately. At the other branches it is already inside lunch and dinner.</p>`:""):o.din?`<p class="mpo">Lunch and dinner include ${yen(o.din)} of delivery. The register does not split it.</p>`:o.dout?`<p class="mpo">Delivery is recorded separately at this branch, so lunch and dinner are eat-in and takeout only.</p>`:""))
@@ -2118,7 +2120,7 @@ async function makeWholePdf(btn){if(!isOwner()||btn.disabled)return;const sp=btn
 
 /* ================= navigation ================= */
 const TITLES={Today:"Daily report",History:"History",Stats:"Analytics",Account:"Account"};
-function tab(name){if(OCC){if(!isOwner())return;name="Live"}if((name==="Trend"||name==="Live"||name==="Month")&&!isOwner())return;
+function tab(name){if(OCC){if(!isOwner())return;name="Live"}if((name==="Trend"||name==="Live")&&!isOwner())return;
   ["Today","History","Stats","Live","Month","Trend","Account"].forEach(n=>$("v"+n).classList.toggle("hidden",n!==name));
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   
@@ -2164,7 +2166,7 @@ function liveNote(){const n=OWN?Object.values(OWN).reduce((s,o)=>s+Object.keys(o
 async function cloudPull(){await cdbReady;if(!cdb||!session||isOwner())return;const b=session.branch;
   try{const snap=await cdb.collection("mreports").where("branch","==",b).get();const a=load(b);let n=0;
     snap.docs.forEach(d=>{const r=safeRep(d.data());if(!r||r.branch!==b)return;const l=a[r.date];if(!l||(r.submittedAt||"")>(l.submittedAt||"")){a[r.date]={...r,syncedAt:r.submittedAt};n++}});
-    if(n){save(b,a);if(!$("vToday").classList.contains("hidden")&&cur&&!cur.dirty)openDate(cur.date);if(!$("vHistory").classList.contains("hidden"))renderHistory()}}catch{}}
+    if(n){save(b,a);if(!$("vToday").classList.contains("hidden")&&cur&&!cur.dirty)openDate(cur.date);if(!$("vHistory").classList.contains("hidden"))renderHistory();if(!$("vMonth").classList.contains("hidden"))renderMonth()}}catch{}}
 async function cloudSyncAll(){await cdbReady;if(!cdb||!session||isOwner())return;const all=reports();let n=0;
   for(const r of Object.values(all)){if(r.demo)continue;if(r.syncedAt===r.submittedAt)continue;if(await cloudPut(r)){r.syncedAt=r.submittedAt;n++}}
   if(n){const a=reports();for(const k in all)if(a[k]&&all[k].syncedAt)a[k].syncedAt=all[k].syncedAt;save(session.branch,a);if(cur&&!$("vToday").classList.contains("hidden"))render()}
@@ -2306,7 +2308,7 @@ async function pushLoginDoc(){await cdbReady;if(!cdb||!session||isOwner())return
 async function pushLogins(){try{const d=bizDay(),all=reports(),r=all[d];if(!r||!r.submittedAt||r.hist)return;if(mergeLogins(r.form,session.branch,d)){save(session.branch,all);await cloudPut(r)}}catch{}}
 function enterApp(){
   $("login").classList.add("hidden");$("tabs").classList.remove("hidden");$("appbar").classList.remove("hidden");
-  const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelectorAll('.tabs [data-tab="Trend"],.tabs [data-tab="Live"],.tabs [data-tab="Month"]').forEach(b=>b.classList.toggle("hidden",!own));
+  const own=isOwner();document.querySelectorAll('.tabs [data-tab="Today"],.tabs [data-tab="History"]').forEach(b=>b.classList.toggle("hidden",own));document.querySelectorAll('.tabs [data-tab="Trend"],.tabs [data-tab="Live"]').forEach(b=>b.classList.toggle("hidden",!own));document.querySelector('.tabs [data-tab="Month"]').classList.remove("hidden");
   $("vAccount").querySelector(".sub").textContent=own?"Owner":"Branch manager";
   if(own){$("abTitle").textContent="GB Group";$("abSub").textContent="Owner · all branches";statDay=null;statAuto=true;if(!ownUnsub)ownerConnect();document.documentElement.classList.add("own");if(!OCC)try{localStorage.setItem("gb_own_phone","1");$("mf").href="manifest-owner.webmanifest"}catch{}let last="";try{last=sessionStorage.getItem("gb_tab")}catch{}tab(["Live","Month","Trend","Account"].includes(last)?last:"Stats");liveNote();return}
   const B=BRANCHES[session.branch];$("abTitle").textContent=B.name;$("abSub").textContent="Branch manager · "+session.id;
