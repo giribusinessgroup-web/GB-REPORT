@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-Vh80tF6RaSG8Zxmb7ceHmTWEdcdGk5NEtZ3LG2H1yK8=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-FKcQhj950m0ZZc4u/oXGGNAHnCziD0EU5CEInVGt3g8=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -755,15 +755,17 @@ const load=b=>{try{return JSON.parse(localStorage.getItem(DKEY(b))||"{}")}catch{
 const save=(b,o)=>{const c={};for(const k in o)if(!o[k].hist)c[k]=o[k];try{localStorage.setItem(DKEY(b),JSON.stringify(c));return true}catch{return false}}; // generated history is never stored
 // totals are always recalculated from the form, so a rule change applies to old reports too
 let OWN=null,ownUnsub=null,ownState="idle";const ownTot=new WeakMap();
-function ownerFor(b){const o={},src=OWN[b]||{};for(const d in src){const r=src[d];let t=ownTot.get(r);if(!t){t=calcForm(r.form,b);ownTot.set(r,t)}o[d]={...r,totals:t}}return o}
-const reportsFor=b=>{if(isOwner()&&OWN)return ownerFor(b);const a=Object.assign({},histFor(b),load(b));for(const k in a){if(!a[k].hist)a[k].totals=calcForm(a[k].form,b);a[k].branch=a[k].branch||b}return a};
+function ownerFor(b){const o={},src=OWN[b]||{};for(const d in src){const r=src[d];let t=ownTot.get(r);if(!t){t=calcForm(r.form,b,d);ownTot.set(r,t)}o[d]={...r,totals:t}}return o}
+const reportsFor=b=>{if(isOwner()&&OWN)return ownerFor(b);const a=Object.assign({},histFor(b),load(b));for(const k in a){if(!a[k].hist)a[k].totals=calcForm(a[k].form,b,k);a[k].branch=a[k].branch||b}return a};
 const reports=()=>reportsFor(session.branch);
 
 /* ================= calculations (single source of truth) ================= */
 // non-food paid from company bank, only at these branches (user, 2026-12-07: Shin-Hassamu gas)
 const BNONF={shinhassamu:[["bnGas","Gas"]]};
 const BFOOD=[["bfRice","Rice"],["bfTowani","Towani"],["bfAisu","Aisu"],["bfDrinks","Drinks"]];
-function calcForm(f,branch){
+// One-day exception (user, 2027-01-01): at Otaru a customer minus left takeout up to ¥100 below delivery. Only this branch and day; every other report keeps the check.
+const TO_LESS={"otaru_2027-01-01":100};
+function calcForm(f,branch,date){
   const F=k=>num(f.f[k]),t={},BR=BRANCHES[branch||(session&&session.branch)]||{};
   t.delIn=BR.delIn!==false; // false: delivery is NOT rung into the register, so it is added on top
   t.lunch=F("lunch");t.dinner=F("dinner");t.regSales=t.lunch+t.dinner;
@@ -774,7 +776,7 @@ function calcForm(f,branch){
   t.del={};DELIVERY.forEach(([k])=>t.del[k]=num((f.del[k]||{}).d));
   t.delivery=Object.values(t.del).reduce((a,b)=>a+b,0);
   t.takeout=t.delIn?t.takeoutIn-t.delivery:t.takeoutIn; // AEON/OBC: register takeout includes delivery (user, 2026-12-02)
-  t.type=t.eatin+t.takeout+(t.delIn?t.delivery:0);t.typeOk=t.type===t.regSales&&t.takeout>=0; // = eat-in + takeout (incl. delivery)
+  t.type=t.eatin+t.takeout+(t.delIn?t.delivery:0);t.toOk=t.takeout>=-(TO_LESS[(branch||(session&&session.branch))+"_"+date]||0);t.typeOk=t.type===t.regSales&&t.toOk; // = eat-in + takeout (incl. delivery)
   t.sales=t.regSales;t.delInAmt=t.delIn?t.delivery:0; // delivery is never added; at delIn:false branches it is record only
   t.food=f.food.reduce((s,r)=>s+num(r.a),0);t.foodBank=BFOOD.reduce((s,[k])=>s+F(k),0);t.otherBank=(BNONF[branch||(session&&session.branch)]||[]).reduce((s,[k])=>s+F(k),0); // paid from company bank: ONLY for month food cost, never in cash checks (user, 2026-12-06)
   t.other=f.other.reduce((s,r)=>s+num(r.a),0);
@@ -964,7 +966,7 @@ function render(){
   bankAuto();
   tgLine();
   {const a0=reports();if(dep()){const pv=prevBag(a0,cur.date);if(pv&&!cur.submittedAt||pv&&cur.editing)cur.form.f.bagPrev=String(a0[pv].totals.bagCount!=null?a0[pv].totals.bagCount:a0[pv].totals.storeExtra);}}
-  const t=calcForm(cur.form),all=reports(),d=dep();
+  const t=calcForm(cur.form,"",cur.date),all=reports(),d=dep();
   const tillY=monthBefore(all,cur.date,"sales"),delM=monthBefore(all,cur.date,"delivery")+t.delivery;
   $("salesE").textContent=yen(t.sales);$("delNote").classList.toggle("hidden",t.delIn);$("typeTotal").textContent=yen(t.type);$("typeDelRow").classList.add("hidden");$("toNote").classList.toggle("hidden",!t.delIn);$("typeDel").textContent=yen(t.delivery);
   $("clTotal").textContent=yen(t.cashless);$("clCount").textContent=t.clCount;
@@ -986,11 +988,11 @@ function render(){
     $("hExp").textContent=yen(t.counted===null?R.expected:t.counted);$("rB").textContent=t.counted===null?"—":yen(t.counted);$("regHdr").textContent="";
     const ld=Object.keys(all).filter(x=>x<cur.date&&all[x].totals.bankDeposit).sort().pop();$("lastDep").textContent=ld?`${yen(all[ld].totals.bankDeposit)} · ${dObj(ld).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} (${Math.round((dObj(cur.date)-dObj(ld))/864e5)} days ago)`:"None yet";}
   $("cashCard").classList.toggle("hidden",!d);$("fundCard").classList.toggle("hidden",!d);let sn=0;document.querySelectorAll("#vToday .card.sec").forEach(c=>{const b=c.querySelector(".sn");if(c.classList.contains("hidden")||b.querySelector("svg"))return;b.textContent=++sn});
-  $("typeFlag").innerHTML=(t.type||t.regSales)?`<span class="badge ${t.typeOk?"ok":"bad"}">${t.typeOk?I.check+"Matches":I.alert+(t.takeout<0?"Takeout < delivery":"Off "+yen(t.type-t.regSales))}</span>`:"";
+  $("typeFlag").innerHTML=(t.type||t.regSales)?`<span class="badge ${t.typeOk?"ok":"bad"}">${t.typeOk?I.check+"Matches":I.alert+(!t.toOk?"Takeout < delivery":"Off "+yen(t.type-t.regSales))}</span>`:"";
   const C=[];
   {const bn=badNums(cur.form);if(bn.length)C.push({s:"bad",t:"Numbers only · no spaces or letters",d:"Fix: "+bn.join(", ").replace(/&quot;/g,'"')})}
   {const m=reqMissing(cur.form);if(t.sales&&m.length)C.push({s:"bad",t:"Fill every box · 0 if none",d:"Put 0 if none · missing: "+m.join(", ")})}
-  C.push(t.sales?{s:t.typeOk?"ok":"bad",t:"Eat-in + takeout = total sales",d:t.typeOk?yen(t.regSales):t.takeout<0?"Takeout must include delivery":`${yen(t.eatin+t.takeoutIn)} vs ${yen(t.regSales)}`}:{s:"neutral",t:"Enter today's sales",d:"Lunch and dinner"});
+  C.push(t.sales?{s:t.typeOk?"ok":"bad",t:"Eat-in + takeout = total sales",d:t.typeOk?yen(t.regSales):!t.toOk?"Takeout must include delivery":`${yen(t.eatin+t.takeoutIn)} vs ${yen(t.regSales)}`}:{s:"neutral",t:"Enter today's sales",d:"Lunch and dinner"});
   if(d)C.push(!t.deposit&&!t.sales?{s:"neutral",t:"Cash deposit",d:"Enter the AEON deposit"}:{s:t.gap===0?"ok":"bad",t:t.gap===0?"Deposit matches expected cash":`Cash ${t.gap>0?"over":"short"} by ${yen(Math.abs(t.gap))}`,d:`Deposited ${yen(t.deposit)} · expected ${yen(t.expected)}`});
   else C.push(R.gap===null?{s:"neutral",t:"Count the register cash",d:`Should be ${yen(R.expected)}`}:{s:R.gap===0?"ok":"bad",t:R.gap===0?"Register cash matches":`Register ${R.gap>0?"over":"short"} by ${yen(Math.abs(R.gap))}`,d:`Counted ${yen(t.counted)} · should be ${yen(R.expected)}`});
   if(d&&t.bagGap!==null)C.push({s:t.bagGap===0?"ok":"bad",t:t.bagGap===0?"Restaurant cash matches":`Restaurant cash ${t.bagGap>0?"over":"short"} by ${yen(Math.abs(t.bagGap))}`,d:`Counted ${yen(t.bagCount)} · should be ${yen(t.storeExtra)}`});
@@ -1025,7 +1027,7 @@ function render(){
   zNote();
   const sb=$("btnSubmit");sb.classList.toggle("done",locked);sb.innerHTML=locked?I.check+"Submitted":cur.submittedAt?"Submit corrected report":"Submit report";
   $("btnEdit").classList.toggle("hidden",!locked);$("edPast").classList.toggle("hidden",!locked);$("subNote").classList.toggle("hidden",!locked);
-  if(locked){const at=new Date(cur.submittedAt),iss=issuesFor(reports(),cur.date,calcForm(cur.form));$("subNote").innerHTML=(iss.length?`<div class="okwarn">${I.alert} Submitted with: ${esc(iss.join(" · "))}</div>`:`<div class="okcirc"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="okt">No mistakes</div>`)+`${esc(BRANCHES[session.branch].name)} · Nippo data for <mark>${dObj(cur.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</mark> submitted<br><small>at ${at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})} on ${at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</small>`}
+  if(locked){const at=new Date(cur.submittedAt),iss=issuesFor(reports(),cur.date,calcForm(cur.form,"",cur.date));$("subNote").innerHTML=(iss.length?`<div class="okwarn">${I.alert} Submitted with: ${esc(iss.join(" · "))}</div>`:`<div class="okcirc"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="okt">No mistakes</div>`)+`${esc(BRANCHES[session.branch].name)} · Nippo data for <mark>${dObj(cur.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</mark> submitted<br><small>at ${at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})} on ${at.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</small>`}
 }
 document.addEventListener("input",e=>{
   const el=e.target,ds=el.dataset;if(!el.closest("#vToday")||el.id==="date")return;
@@ -1079,7 +1081,7 @@ $("btnEdit").onclick=()=>{cur.editing=true;render();toast("Edit the mistakes, th
 $("btnSubmit").onclick=()=>{
   if(cur.submittedAt&&!cur.dirty&&!cur.editing){toast("Already submitted · tap Edit mistakes to change");return}
   {const bn=badNums(cur.form);if(bn.length){showErr({hard:[nanMsg(bn)],cash:[]});return}} // numbers-only BLOCK comes first (user, 2026-12-12)
-  const t=calcForm(cur.form);
+  const t=calcForm(cur.form,"",cur.date);
   if(!t.sales){showErr({hard:["पहिले <b>लन्च र डिनरको बिक्री</b> लेख्नुहोस्।"],cash:[]});return}
   if(cur.date>bizDay()){toast("Can't submit a future date");return}
   if(!cur.dateOk){askDate();return}
@@ -2271,7 +2273,7 @@ const ny=v=>"¥"+Math.abs(Math.round(v)).toLocaleString("en-US");
 function entryErrors(t){const f=cur.form.f,hard=[],cash=[];
   {const m=reqMissing(cur.form);if(m.length){hard.push(`यी बाकस खाली छन्: <b>${m.join(", ")}</b>। केही छैन भने <b>0</b> लेख्नुहोस्।`);return{hard,cash}}
    const mm=clMismatch(cur.form);if(mm.length)hard.push(`क्यासलेसमा <b>संख्या र रकम</b> मिलेन (एउटा 0 छ): <b>${mm.join(", ")}</b>। दुवै सही लेख्नुहोस्।`);}
-  if(t.delIn&&t.takeout<0)hard.push(`टेकआउटमा डेलिभरी (${ny(t.delivery)}) पनि जोड्नुपर्छ। अहिले टेकआउट <b>${ny(t.takeoutIn)}</b> मात्र छ।`);
+  if(t.delIn&&!t.toOk)hard.push(`टेकआउटमा डेलिभरी (${ny(t.delivery)}) पनि जोड्नुपर्छ। अहिले टेकआउट <b>${ny(t.takeoutIn)}</b> मात्र छ।`);
   else if(!t.typeOk)hard.push(`इट-इन + टेकआउट = कुल बिक्री (${ny(t.regSales)}) हुनुपर्छ। अहिले ${ny(t.eatin+t.takeoutIn)} छ — <b>${ny(t.eatin+t.takeoutIn-t.regSales)} फरक</b>। इट-इन ${ny(t.regSales-t.takeoutIn)} हुनुपर्छ।`);
   // bank fell more than Withdrawal says (user, 2026-12-27; BATACHI 12 and 23 Dec). Bag over by the same amount = it was a withdrawal: BLOCK. Otherwise (fee, direct debit) a reason is enough.
   let bankLow="";
