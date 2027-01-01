@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-i0CyZ84G1W+BD+2OEs8GLSQ9GrSZ03EkeSHkpjvM9ys=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lZrGRfRTHS1BxRgxzP+Wcu6WQ4meix9XgRmABp2bSsM=' 'sha256-VSHItXV1lHeAJPnBNWtO64rhf3esdPv2Wqyf4xLto8Q=' 'sha256-WogLfYm91t257+nI7I/qOJ90jjGsSwwcx9E34Nabi4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GB Report App</title>
@@ -2227,7 +2227,7 @@ function showWarn(next){if(bizDay()===NO_ASK)return next();const bg=$("warnBg"),
 // One line per month in which targets change. A month (or a branch) without its own figure keeps the latest earlier one.
 const TARGETS={
   "2026-12":{otaru:5500000,teine:4500000,ishikari:4500000,kushiro:4500000,batachi:2000000,shinhassamu:3500000,iwamizawa:2500000,surya:1000000},
-  "2027-01":{otaru:6400000,teine:5500000,ishikari:5500000,kushiro:5500000,batachi:2000000,shinhassamu:3500000,iwamizawa:3000000}};
+  "2027-01":{otaru:6500000,teine:5500000,ishikari:5500000,kushiro:5500000,batachi:2000000,shinhassamu:3500000,iwamizawa:3000000}};
 const targetsFor=ym=>{const ks=Object.keys(TARGETS).sort();return Object.assign({},...ks.filter((k,i)=>!i||k<=ym).map(k=>TARGETS[k]))};
 let tgtShown=false;
 function tgtCalc(){const ref=bizDay(),ym=ref.slice(0,7),y=+ym.slice(0,4),m=+ym.slice(5,7),dim=new Date(y,m,0).getDate();
