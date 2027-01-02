@@ -90,6 +90,14 @@ service cloud.firestore {
             && request.resource.data.v is int
             && request.resource.data.at is string && request.resource.data.at.size() <= 40
             && request.resource.data.json is string && request.resource.data.json.size() <= 300000;
+      // website visitors from Google Analytics (user, 2027-01-02): written by the daily job with the owner login, read by owner only
+      allow create, update: if isOwner()
+            && id == 'website'
+            && request.resource.data.keys().hasOnly(['v', 'at', 'json'])
+            && request.resource.data.keys().hasAll(['v', 'at', 'json'])
+            && request.resource.data.v is int
+            && request.resource.data.at is string && request.resource.data.at.size() <= 40
+            && request.resource.data.json is string && request.resource.data.json.size() <= 50000;
       allow delete: if isOwner();
     }
     // live tables for the owner's Current occupancy page (user, 2026-12-30): written by the QR app's own login, read by owner only
